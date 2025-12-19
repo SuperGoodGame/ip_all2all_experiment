@@ -1,0 +1,81 @@
+==========================================
+主机 A (节点 0) 启动配置
+==========================================
+分布式配置:
+  MASTER_ADDR: 10.0.14.1
+  MASTER_PORT: 29500
+  NODE_RANK: 0
+  NNODES: 2
+  NPROC_PER_NODE: 2
+  WORLD_SIZE: 4
+
+Mooncake 配置:
+  MASTER_SERVER: 10.0.14.1:50052
+  MC_METADATA_SERVER: http://10.0.14.1:8080/metadata
+  PROTOCOL: tcp
+  LOCAL_HOSTNAME: 10.0.14.1
+  RUN_DURATION: 60
+==========================================
+
+检查 Mooncake master server...
+✅ Mooncake master server 运行正常
+
+准备启动... (3秒后开始)
+================================================================================
+Mixed All2All and KV Cache Test (with LMCache MooncakeConnector)
+================================================================================
+================================================================================
+Mixed All2All and KV Cache Test (with LMCache MooncakeConnector)
+================================================================================
+[Main-0] Distributed setup complete: rank=0/4, device=cuda:0
+[Main-0] Starting worker threads...
+[All2All-0] Worker started
+[KV-0] Setting up MooncakeConnector...[Main-0] Running for 60 seconds...
+
+[Main-1] Distributed setup complete: rank=1/4, device=cuda:1
+[Main-1] Starting worker threads...
+[All2All-1] Worker started
+[KV-1] Setting up MooncakeConnector...[Main-1] Running for 60 seconds...
+
+[KV-0] MooncakeConnector setup completed
+[KV-0] Worker started
+daole put lmcache before check metadata handling mode
+[KV-1] MooncakeConnector setup completed
+[KV-1] Worker started
+[KV-0] Put iteration 0: key=KV_2LTD@test_model@4@0@-f46fa08b5a0e7e6..., size=2.00MB, time=67.13ms
+[KV-0] Get iteration 0: time=2.89ms
+daole put lmcache before check metadata handling mode
+[KV-1] Put iteration 0: key=KV_2LTD@test_model@4@1@-1712e1a9d42e6bb9..., size=2.00MB, time=36.63ms
+[KV-1] Get iteration 0: time=20.39ms
+[All2All-0] Iteration 10: 738.11MB transferred in 235.56ms
+daole put lmcache before check metadata handling mode
+daole put lmcache before check metadata handling mode
+[All2All-0] Iteration 20: 784.73MB transferred in 297.28ms
+[All2All-0] Iteration 30: 645.93MB transferred in 240.51ms
+daole put lmcache before check metadata handling mode
+daole put lmcache before check metadata handling mode
+[All2All-0] Iteration 40: 641.95MB transferred in 217.97ms
+[All2All-0] Iteration 50: 767.36MB transferred in 241.35ms
+daole put lmcache before check metadata handling mode
+daole put lmcache before check metadata handling mode
+[All2All-0] Iteration 60: 860.96MB transferred in 205.22ms
+[All2All-0] Iteration 70: 684.94MB transferred in 279.95ms
+daole put lmcache before check metadata handling mode
+daole put lmcache before check metadata handling mode
+[All2All-0] Iteration 80: 776.64MB transferred in 295.99ms
+[All2All-0] Iteration 90: 598.49MB transferred in 175.40ms
+daole put lmcache before check metadata handling mode
+daole put lmcache before check metadata handling mode
+[All2All-0] Iteration 100: 655.92MB transferred in 220.97ms
+[Main-0] Stopping workers...
+[Main-1] Stopping workers...
+[KV-0] Worker stopped after 6 iterations
+[KV-1] Worker stopped after 6 iterations
+[KV-0] Cleanup completed
+[KV-1] Cleanup completed
+[Main-0] Warning: All2All thread did not stop gracefully
+[Main-1] Warning: All2All thread did not stop gracefully
+
+==========================================
+节点 0 已停止
+==========================================

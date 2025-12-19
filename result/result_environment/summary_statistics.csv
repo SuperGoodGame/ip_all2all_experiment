@@ -1,0 +1,5 @@
+Scenario,Operation,Count,Mean_Latency_us,Median_Latency_us,Std_Latency_us,Min_Latency_us,Max_Latency_us,P95_Latency_us,P99_Latency_us,Mean_Throughput_Gbps,Median_Throughput_Gbps
+all2allunbalance_balance,PUT,335,11051.38,10011.00,7090.35,3580.00,98013.00,18670.00,23758.00,31.58,26.81
+all2allunbalance_balance,GET,335,8402.75,6602.00,10273.24,3008.00,98180.00,11164.00,78146.00,41.40,40.66
+all2allunbalance_baseline,PUT,338,13317.44,12620.00,4318.66,3566.00,26706.00,20578.00,23440.00,22.54,21.27
+all2allunbalance_baseline,GET,338,7233.38,7070.00,2612.72,3092.00,44364.00,10049.00,11686.00,39.76,37.97

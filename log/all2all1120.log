@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/bin/torchrun", line 3, in <module>
+    from torch.distributed.run import main
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/__init__.py", line 2240, in <module>
+    from torch import quantization as quantization  # usort: skip
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/quantization/__init__.py", line 2, in <module>
+    from .fake_quantize import *  # noqa: F403
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/quantization/fake_quantize.py", line 10, in <module>
+    from torch.ao.quantization.fake_quantize import (
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/ao/quantization/__init__.py", line 28, in <module>
+    from .quantization_mappings import *  # noqa: F403 # type: ignore[no-redef]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/ao/quantization/quantization_mappings.py", line 14, in <module>
+    import torch.ao.nn.quantized.reference as nnqr
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/ao/nn/quantized/reference/__init__.py", line 1, in <module>
+    from .modules import *  # noqa: F403
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/ao/nn/quantized/reference/modules/__init__.py", line 1, in <module>
+    from .conv import (
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/ao/nn/quantized/reference/modules/conv.py", line 273, in <module>
+    class ConvTranspose1d(_ConvTransposeNd, nn.ConvTranspose1d):
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/ao/nn/quantized/reference/modules/conv.py", line 288, in ConvTranspose1d
+    weight_qparams: Optional[dict[str, Any]] = None,
+                    ~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/typing.py", line 371, in inner
+    @functools.wraps(func)
+
+KeyboardInterrupt

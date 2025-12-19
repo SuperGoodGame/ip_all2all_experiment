@@ -1,0 +1,250 @@
+==========================================
+主机 A (节点 0) 启动配置
+==========================================
+分布式配置:
+  MASTER_ADDR: 192.168.1.246
+  MASTER_PORT: 29500
+  NODE_RANK: 0
+  NNODES: 2
+  NPROC_PER_NODE: 2
+  WORLD_SIZE: 4
+
+Mooncake 配置:
+  MASTER_SERVER: 192.168.1.246:50052
+  MC_METADATA_SERVER: http://192.168.1.246:8080/metadata
+  PROTOCOL: rdma
+  LOCAL_HOSTNAME: 192.168.1.246
+  RUN_DURATION: 60
+==========================================
+
+检查 Mooncake master server...
+✅ Mooncake master server 运行正常
+
+准备启动... (3秒后开始)
+W1120 13:23:41.654000 3096433 site-packages/torch/distributed/run.py:766] 
+W1120 13:23:41.654000 3096433 site-packages/torch/distributed/run.py:766] *****************************************
+W1120 13:23:41.654000 3096433 site-packages/torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1120 13:23:41.654000 3096433 site-packages/torch/distributed/run.py:766] *****************************************
+================================================================================
+Mixed All2All and KV Cache Test with RDMA Traffic Monitor
+================================================================================
+================================================================================
+Mixed All2All and KV Cache Test with RDMA Traffic Monitor
+================================================================================
+[Main-0] Distributed setup complete: rank=0/4, device=cuda:0
+[Main-0] Warning: Failed to initialize monitor: /home/jiahuawang/test/myfile/monitor/librdma_traffic_monitor.so: cannot open shared object file: No such file or directory
+[Main-0] Starting worker threads...
+[All2All-0] Worker started
+[KV-0] Setting up MooncakeConnector...[Main-0] Running for 60 seconds...
+
+[32;20m[2025-11-20 13:23:59,401] LMCache INFO:[0m Initializing LRUCachePolicy [3m(lru.py:20:lmcache.v1.storage_backend.cache_policy.lru)[0m
+[32;20m[2025-11-20 13:23:59,401] LMCache INFO:[0m NUMA mapping None [3m(local_cpu_backend.py:278:lmcache.v1.storage_backend.local_cpu_backend)[0m
+[Main-1] Distributed setup complete: rank=1/4, device=cuda:1
+[Main-1] Warning: Failed to initialize monitor: /home/jiahuawang/test/myfile/monitor/librdma_traffic_monitor.so: cannot open shared object file: No such file or directory
+[Main-1] Starting worker threads...
+[All2All-1] Worker started
+[KV-1] Setting up MooncakeConnector...[Main-1] Running for 60 seconds...
+
+[32;20m[2025-11-20 13:23:59,626] LMCache INFO:[0m Initializing LRUCachePolicy [3m(lru.py:20:lmcache.v1.storage_backend.cache_policy.lru)[0m
+[32;20m[2025-11-20 13:23:59,626] LMCache INFO:[0m NUMA mapping None [3m(local_cpu_backend.py:278:lmcache.v1.storage_backend.local_cpu_backend)[0m
+[KV-0] Setup or run failed: Please install mooncake by following the instructions at https://github.com/kvcache-ai/Mooncake/blob/main/doc/en/build.md to run vLLM with MooncakeConnector.
+Traceback (most recent call last):
+  File "/home/jiahuawang/test/LMCache/lmcache/v1/storage_backend/connector/mooncakestore_connector.py", line 104, in __init__
+    from mooncake.store import MooncakeDistributedStore, ReplicateConfig
+ImportError: /home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/mooncake/store.cpython-312-x86_64-linux-gnu.so: undefined symbol: _ZNK24RdmaTrafficMonitorClient27selectLeastLoadedDeviceFromERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS6_EE
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jiahuawang/test/myfile/all_to_all/mixed_all2all_kv_with_monitor.py", line 417, in run
+    self.setup_connector()
+  File "/home/jiahuawang/test/myfile/all_to_all/mixed_all2all_kv_with_monitor.py", line 326, in setup_connector
+    self.connector = MooncakestoreConnector(
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jiahuawang/test/LMCache/lmcache/v1/storage_backend/connector/mooncakestore_connector.py", line 106, in __init__
+    raise ImportError(
+ImportError: Please install mooncake by following the instructions at https://github.com/kvcache-ai/Mooncake/blob/main/doc/en/build.md to run vLLM with MooncakeConnector.
+[KV-0] Cleanup completed
+[KV-1] Setup or run failed: Please install mooncake by following the instructions at https://github.com/kvcache-ai/Mooncake/blob/main/doc/en/build.md to run vLLM with MooncakeConnector.
+Traceback (most recent call last):
+  File "/home/jiahuawang/test/LMCache/lmcache/v1/storage_backend/connector/mooncakestore_connector.py", line 104, in __init__
+    from mooncake.store import MooncakeDistributedStore, ReplicateConfig
+ImportError: /home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/mooncake/store.cpython-312-x86_64-linux-gnu.so: undefined symbol: _ZNK24RdmaTrafficMonitorClient27selectLeastLoadedDeviceFromERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS6_EE
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jiahuawang/test/myfile/all_to_all/mixed_all2all_kv_with_monitor.py", line 417, in run
+    self.setup_connector()
+  File "/home/jiahuawang/test/myfile/all_to_all/mixed_all2all_kv_with_monitor.py", line 326, in setup_connector
+    self.connector = MooncakestoreConnector(
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jiahuawang/test/LMCache/lmcache/v1/storage_backend/connector/mooncakestore_connector.py", line 106, in __init__
+    raise ImportError(
+ImportError: Please install mooncake by following the instructions at https://github.com/kvcache-ai/Mooncake/blob/main/doc/en/build.md to run vLLM with MooncakeConnector.
+[KV-1] Cleanup completed
+/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py:4631: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py:4631: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+[All2All-0] Iteration 10: 624.01MB transferred in 258.17ms
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+[All2All-0] Iteration 20: 688.53MB transferred in 265.15ms
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+[All2All-0] Iteration 30: 854.26MB transferred in 335.28ms
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+W1120 13:24:16.604000 3096433 site-packages/torch/distributed/elastic/agent/server/api.py:719] Received 2 death signal, shutting down workers
+W1120 13:24:16.606000 3096433 site-packages/torch/distributed/elastic/multiprocessing/api.py:900] Sending process 3096587 closing signal SIGINT
+
+[Main-0] Received interrupt signal
+[Main-0] Stopping workers...
+W1120 13:24:16.608000 3096433 site-packages/torch/distributed/elastic/multiprocessing/api.py:900] Sending process 3096588 closing signal SIGINT
+
+[Main-1] Received interrupt signal
+[Main-1] Stopping workers...
+All2All loop
+[All2All-0] Worker stopped after 39 iterations
+W1120 13:24:16.765000 3096433 site-packages/torch/distributed/elastic/multiprocessing/api.py:900] Sending process 3096587 closing signal SIGTERM
+W1120 13:24:16.767000 3096433 site-packages/torch/distributed/elastic/multiprocessing/api.py:900] Sending process 3096588 closing signal SIGTERM
+Traceback (most recent call last):
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 711, in run
+    result = self._invoke_run(role)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 870, in _invoke_run
+    time.sleep(monitor_interval)
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 84, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 3096433 got signal: 2
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 720, in run
+    self._shutdown(e.sigval)
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/local_elastic_agent.py", line 372, in _shutdown
+    self._pcontext.close(death_sig)
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 577, in close
+    self._close(death_sig=death_sig, timeout=timeout)
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 912, in _close
+    handler.proc.wait(time_to_wait)
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/subprocess.py", line 2040, in _wait
+    time.sleep(delay)
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 84, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 3096433 got signal: 2
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/bin/torchrun", line 7, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/run.py", line 892, in main
+    run(args)
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/run.py", line 883, in run
+    elastic_launch(
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 139, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 261, in launch_agent
+    result = agent.run()
+             ^^^^^^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/metrics/api.py", line 138, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 725, in run
+    self._shutdown()
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/local_elastic_agent.py", line 372, in _shutdown
+    self._pcontext.close(death_sig)
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 577, in close
+    self._close(death_sig=death_sig, timeout=timeout)
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 912, in _close
+    handler.proc.wait(time_to_wait)
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/subprocess.py", line 2040, in _wait
+    time.sleep(delay)
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 84, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 3096433 got signal: 2

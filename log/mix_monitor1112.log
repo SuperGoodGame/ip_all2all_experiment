@@ -1,0 +1,386 @@
+==========================================
+主机 A (节点 0) 启动配置
+==========================================
+分布式配置:
+  MASTER_ADDR: 10.0.14.1
+  MASTER_PORT: 29500
+  NODE_RANK: 0
+  NNODES: 2
+  NPROC_PER_NODE: 2
+  WORLD_SIZE: 4
+
+Mooncake 配置:
+  MASTER_SERVER: 10.0.14.1:50052
+  MC_METADATA_SERVER: http://10.0.14.1:8080/metadata
+  PROTOCOL: 
+  LOCAL_HOSTNAME: 10.0.14.1
+  RUN_DURATION: 60
+==========================================
+
+检查 Mooncake master server...
+✅ Mooncake master server 运行正常
+
+准备启动... (3秒后开始)
+W1112 13:57:33.220000 2748041 site-packages/torch/distributed/run.py:766] 
+W1112 13:57:33.220000 2748041 site-packages/torch/distributed/run.py:766] *****************************************
+W1112 13:57:33.220000 2748041 site-packages/torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1112 13:57:33.220000 2748041 site-packages/torch/distributed/run.py:766] *****************************************
+================================================================================
+Mixed All2All and KV Cache Test with RDMA Traffic Monitor
+================================================================================
+================================================================================
+Mixed All2All and KV Cache Test with RDMA Traffic Monitor
+================================================================================
+[Main-0] Distributed setup complete: rank=0/4, device=cuda:0
+RdmaTrafficMonitorClient connected
+[Main-0] Connected to monitor: 4 RDMA devices detected
+[Main-0]   Device 0: rocep62s0f1
+[Main-0]   Device 1: rocep26s0f0
+[Main-0]   Device 2: rocep62s0f0
+[Main-0]   Device 3: rocep26s0f1
+[Main-0] Starting worker threads...
+[All2All-0] Worker started
+[All2All-0] Using RDMA device 0: rocep62s0f1
+[KV-0] Setting up MooncakeConnector...
+[KV-0] Using RDMA device 1: rocep26s0f0 for Mooncake
+[Monitor-0] Reporter started (interval=5s)
+[Main-0] Running for 60 seconds...
+[32;20m[2025-11-12 13:57:38,813] LMCache INFO:[0m Initializing LRUCachePolicy [3m(lru.py:20:lmcache.v1.storage_backend.cache_policy.lru)[0m
+[32;20m[2025-11-12 13:57:38,813] LMCache INFO:[0m NUMA mapping None [3m(local_cpu_backend.py:278:lmcache.v1.storage_backend.local_cpu_backend)[0m
+[Main-1] Distributed setup complete: rank=1/4, device=cuda:1
+RdmaTrafficMonitorClient connected
+[Main-1] Connected to monitor: 4 RDMA devices detected
+[Main-1]   Device 0: rocep62s0f1
+[Main-1]   Device 1: rocep26s0f0
+[Main-1]   Device 2: rocep62s0f0
+[Main-1]   Device 3: rocep26s0f1
+[Main-1] Starting worker threads...
+[All2All-1] Worker started[Monitor-1] Reporter started (interval=5s)
+
+[KV-1] Setting up MooncakeConnector...[Main-1] Running for 60 seconds...
+[All2All-1] Using RDMA device 1: rocep26s0f0
+[KV-1] Using RDMA device 1: rocep26s0f0 for Mooncake
+
+[32;20m[2025-11-12 13:57:39,069] LMCache INFO:[0m Initializing LRUCachePolicy [3m(lru.py:20:lmcache.v1.storage_backend.cache_policy.lru)[0m
+[32;20m[2025-11-12 13:57:39,070] LMCache INFO:[0m NUMA mapping None [3m(local_cpu_backend.py:278:lmcache.v1.storage_backend.local_cpu_backend)[0m
+[32;20m[2025-11-12 13:57:41,331] LMCache INFO:[0m Mooncake Configuration loaded. config: MooncakeStoreConfig(local_hostname='10.0.14.1', metadata_server='http://10.0.14.1:8080/metadata', global_segment_size=3355443200, local_buffer_size=536870912, protocol='rdma', device_name='', master_server_address='10.0.14.1:50052', transfer_timeout=5, storage_root_dir='', prefer_local_alloc=False) [3m(mooncakestore_connector.py:128:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-12 13:57:41,331] LMCache INFO:[0m Setting up Mooncake store with parameters: [3m(mooncakestore_connector.py:140:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-12 13:57:41,331] LMCache INFO:[0m   local_hostname: 10.0.14.1 [3m(mooncakestore_connector.py:141:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-12 13:57:41,331] LMCache INFO:[0m   metadata_server: http://10.0.14.1:8080/metadata [3m(mooncakestore_connector.py:142:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-12 13:57:41,332] LMCache INFO:[0m   global_segment_size: 3355443200 [3m(mooncakestore_connector.py:143:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-12 13:57:41,332] LMCache INFO:[0m   local_buffer_size: 536870912 [3m(mooncakestore_connector.py:144:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-12 13:57:41,332] LMCache INFO:[0m   protocol: rdma [3m(mooncakestore_connector.py:145:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-12 13:57:41,332] LMCache INFO:[0m   device_name:  [3m(mooncakestore_connector.py:146:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-12 13:57:41,332] LMCache INFO:[0m   master_server_address: 10.0.14.1:50052 [3m(mooncakestore_connector.py:147:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1112 13:57:41.332160 2748200 client_metric.cpp:76] Client metrics enabled (default enabled)
+I1112 13:57:41.332517 2748200 transfer_engine.cpp:488] Metrics reporting is disabled (set MC_TE_METRIC=1 to enable)
+I1112 13:57:41.332683 2748200 client.cpp:46] client_id=6435183042643926653-1769699333122522016
+I1112 13:57:41.332691 2748200 client.cpp:54] Client metrics enabled but reporting disabled (interval=0)
+I1112 13:57:41.334983 2748200 client.cpp:370] Storage root directory is not set. persisting data is disabled.
+I1112 13:57:41.335002 2748200 client.cpp:246] Set auto discovery ON by default for RDMA protocol, since no device names provided
+I1112 13:57:41.335043 2748200 transfer_engine.cpp:91] Transfer Engine parseHostNameWithPort. server_name: 10.0.14.1 port: 12984
+I1112 13:57:41.335777 2748200 transfer_metadata_plugin.cpp:1100] Found active interface eno1 with IP 192.168.1.246
+I1112 13:57:41.335790 2748200 transfer_metadata_plugin.cpp:1100] Found active interface rdma0 with IP 10.0.14.1
+I1112 13:57:41.335795 2748200 transfer_metadata_plugin.cpp:1100] Found active interface rdma2 with IP 10.2.14.1
+I1112 13:57:41.335799 2748200 transfer_metadata_plugin.cpp:1089] Skipping interface docker0 (not UP or not RUNNING)
+I1112 13:57:41.335803 2748200 transfer_metadata_plugin.cpp:1100] Found active interface flannel.1 with IP 10.244.1.0
+I1112 13:57:41.335808 2748200 transfer_metadata_plugin.cpp:1100] Found active interface cni0 with IP 10.244.1.1
+I1112 13:57:41.335822 2748200 transfer_engine.cpp:146] Transfer Engine RPC using new RPC mapping, listening on 192.168.1.246:16691
+I1112 13:57:41.336270 2748200 transfer_engine.cpp:185] Auto-discovering topology...
+I1112 13:57:41.338150 2748200 transfer_engine.cpp:200] Topology discovery complete. Found 4 HCAs.
+I1112 13:57:41.363906 2748200 rdma_context.cpp:513] Find best gid index: 3 on rocep26s0f0/
+I1112 13:57:41.365995 2748200 rdma_context.cpp:133] RDMA device: rocep26s0f0, LID: 0, GID: (GID_Index 3) 00:00:00:00:00:00:00:00:00:00:ff:ff:0a:00:0e:01
+W1112 13:57:41.391381 2748200 rdma_context.cpp:455] Device rocep26s0f1 port not active
+E1112 13:57:41.391913 2748200 rdma_context.cpp:74] Failed to open device rocep26s0f1 on port  with GID 0
+W1112 13:57:41.391969 2748200 rdma_transport.cpp:536] Disable device rocep26s0f1
+I1112 13:57:41.398331 2748200 rdma_context.cpp:513] Find best gid index: 3 on rocep62s0f0/
+I1112 13:57:41.399747 2748200 rdma_context.cpp:133] RDMA device: rocep62s0f0, LID: 0, GID: (GID_Index 3) 00:00:00:00:00:00:00:00:00:00:ff:ff:0a:02:0e:01
+W1112 13:57:41.427271 2748200 rdma_context.cpp:455] Device rocep62s0f1 port not active
+E1112 13:57:41.427778 2748200 rdma_context.cpp:74] Failed to open device rocep62s0f1 on port  with GID 0
+W1112 13:57:41.427827 2748200 rdma_transport.cpp:536] Disable device rocep62s0f1
+I1112 13:57:41.428826 2748200 rdma_transport.cpp:90] [Monitor] Attempting to initialize monitor client, pid=2748138
+I1112 13:57:41.428882 2748200 rdma_transport.cpp:93] [Monitor] Creating new monitor client instance
+RdmaTrafficMonitorClient connected
+I1112 13:57:41.428977 2748200 rdma_transport.cpp:97] [Monitor] Connected to traffic monitor successfully
+I1112 13:57:41.428995 2748200 client.cpp:263] Transfer engine auto discovery is enabled for protocol: rdma
+[32;20m[2025-11-12 13:57:41,465] LMCache INFO:[0m Mooncake Configuration loaded. config: MooncakeStoreConfig(local_hostname='10.0.14.1', metadata_server='http://10.0.14.1:8080/metadata', global_segment_size=3355443200, local_buffer_size=536870912, protocol='rdma', device_name='', master_server_address='10.0.14.1:50052', transfer_timeout=5, storage_root_dir='', prefer_local_alloc=False) [3m(mooncakestore_connector.py:128:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-12 13:57:41,466] LMCache INFO:[0m Setting up Mooncake store with parameters: [3m(mooncakestore_connector.py:140:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-12 13:57:41,466] LMCache INFO:[0m   local_hostname: 10.0.14.1 [3m(mooncakestore_connector.py:141:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-12 13:57:41,466] LMCache INFO:[0m   metadata_server: http://10.0.14.1:8080/metadata [3m(mooncakestore_connector.py:142:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-12 13:57:41,466] LMCache INFO:[0m   global_segment_size: 3355443200 [3m(mooncakestore_connector.py:143:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-12 13:57:41,466] LMCache INFO:[0m   local_buffer_size: 536870912 [3m(mooncakestore_connector.py:144:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-12 13:57:41,466] LMCache INFO:[0m   protocol: rdma [3m(mooncakestore_connector.py:145:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-12 13:57:41,466] LMCache INFO:[0m   device_name:  [3m(mooncakestore_connector.py:146:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-12 13:57:41,466] LMCache INFO:[0m   master_server_address: 10.0.14.1:50052 [3m(mooncakestore_connector.py:147:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1112 13:57:41.466951 2748205 client_metric.cpp:76] Client metrics enabled (default enabled)
+I1112 13:57:41.467280 2748205 transfer_engine.cpp:488] Metrics reporting is disabled (set MC_TE_METRIC=1 to enable)
+I1112 13:57:41.467492 2748205 client.cpp:46] client_id=10035297579902068190-7761007881030398375
+I1112 13:57:41.467501 2748205 client.cpp:54] Client metrics enabled but reporting disabled (interval=0)
+I1112 13:57:41.469498 2748205 client.cpp:370] Storage root directory is not set. persisting data is disabled.
+I1112 13:57:41.469516 2748205 client.cpp:246] Set auto discovery ON by default for RDMA protocol, since no device names provided
+I1112 13:57:41.469532 2748205 transfer_engine.cpp:91] Transfer Engine parseHostNameWithPort. server_name: 10.0.14.1 port: 13463
+I1112 13:57:41.470435 2748205 transfer_metadata_plugin.cpp:1100] Found active interface eno1 with IP 192.168.1.246
+I1112 13:57:41.470451 2748205 transfer_metadata_plugin.cpp:1100] Found active interface rdma0 with IP 10.0.14.1
+I1112 13:57:41.470458 2748205 transfer_metadata_plugin.cpp:1100] Found active interface rdma2 with IP 10.2.14.1
+I1112 13:57:41.470463 2748205 transfer_metadata_plugin.cpp:1089] Skipping interface docker0 (not UP or not RUNNING)
+I1112 13:57:41.470466 2748205 transfer_metadata_plugin.cpp:1100] Found active interface flannel.1 with IP 10.244.1.0
+I1112 13:57:41.470470 2748205 transfer_metadata_plugin.cpp:1100] Found active interface cni0 with IP 10.244.1.1
+I1112 13:57:41.470485 2748205 transfer_engine.cpp:146] Transfer Engine RPC using new RPC mapping, listening on 192.168.1.246:15828
+I1112 13:57:41.471062 2748205 transfer_engine.cpp:185] Auto-discovering topology...
+I1112 13:57:41.473575 2748205 transfer_engine.cpp:200] Topology discovery complete. Found 4 HCAs.
+I1112 13:57:41.498457 2748205 rdma_context.cpp:513] Find best gid index: 3 on rocep26s0f0/
+I1112 13:57:41.500043 2748205 rdma_context.cpp:133] RDMA device: rocep26s0f0, LID: 0, GID: (GID_Index 3) 00:00:00:00:00:00:00:00:00:00:ff:ff:0a:00:0e:01
+W1112 13:57:41.529656 2748205 rdma_context.cpp:455] Device rocep26s0f1 port not active
+E1112 13:57:41.530036 2748205 rdma_context.cpp:74] Failed to open device rocep26s0f1 on port  with GID 0
+W1112 13:57:41.530058 2748205 rdma_transport.cpp:536] Disable device rocep26s0f1
+I1112 13:57:41.554319 2748205 rdma_context.cpp:513] Find best gid index: 3 on rocep62s0f0/
+I1112 13:57:41.555796 2748205 rdma_context.cpp:133] RDMA device: rocep62s0f0, LID: 0, GID: (GID_Index 3) 00:00:00:00:00:00:00:00:00:00:ff:ff:0a:02:0e:01
+W1112 13:57:41.593828 2748205 rdma_context.cpp:455] Device rocep62s0f1 port not active
+E1112 13:57:41.594285 2748205 rdma_context.cpp:74] Failed to open device rocep62s0f1 on port  with GID 0
+W1112 13:57:41.594323 2748205 rdma_transport.cpp:536] Disable device rocep62s0f1
+I1112 13:57:41.595249 2748205 rdma_transport.cpp:90] [Monitor] Attempting to initialize monitor client, pid=2748144
+I1112 13:57:41.595275 2748205 rdma_transport.cpp:93] [Monitor] Creating new monitor client instance
+RdmaTrafficMonitorClient connected
+I1112 13:57:41.595359 2748205 rdma_transport.cpp:97] [Monitor] Connected to traffic monitor successfully
+I1112 13:57:41.595376 2748205 client.cpp:263] Transfer engine auto discovery is enabled for protocol: rdma
+I1112 13:57:41.697791 2748200 pybind_client.cpp:217] Mounting segment: 3355443200 bytes, 3355443200 of 3355443200
+I1112 13:57:41.697872 2748200 pybind_client.cpp:221] finish allocate_buffer_allocator_memory
+I1112 13:57:41.808465 2748205 pybind_client.cpp:217] Mounting segment: 3355443200 bytes, 3355443200 of 3355443200
+I1112 13:57:41.808516 2748205 pybind_client.cpp:221] finish allocate_buffer_allocator_memory
+[32;20m[2025-11-12 13:57:43,017] LMCache INFO:[0m Mooncake store setup completed successfully [3m(mooncakestore_connector.py:158:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-12 13:57:43,087] LMCache INFO:[0m Mooncake store setup completed successfully [3m(mooncakestore_connector.py:158:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py:4631: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py:4631: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+[32;20m[2025-11-12 13:57:43,503] LMCache INFO:[0m Registered: 0x7f550a000000, 5368709120 bytes [3m(mooncakestore_connector.py:212:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-12 13:57:43,503] LMCache INFO:[0m MooncakeConnector initialized successfully. [3m(mooncakestore_connector.py:182:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-12 13:57:43,503] LMCache INFO:[0m init remote connector metadata info, shape: torch.Size([2, 32, 256, 1024]), dtype: torch.float16, fmt: MemoryFormat.KV_2LTD, full chunk size: 33554432, single token size: 131072 [3m(base_connector.py:67:lmcache.v1.storage_backend.connector.base_connector)[0m
+[32;20m[2025-11-12 13:57:43,503] LMCache INFO:[0m MooncakeConnector using optimized mode [3m(mooncakestore_connector.py:193:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[KV-0] MooncakeConnector setup completed
+[KV-0] Worker started
+[32;20m[2025-11-12 13:57:43,515] LMCache INFO:[0m Registered: 0x7f81aa000000, 5368709120 bytes [3m(mooncakestore_connector.py:212:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-12 13:57:43,516] LMCache INFO:[0m MooncakeConnector initialized successfully. [3m(mooncakestore_connector.py:182:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-12 13:57:43,517] LMCache INFO:[0m init remote connector metadata info, shape: torch.Size([2, 32, 256, 1024]), dtype: torch.float16, fmt: MemoryFormat.KV_2LTD, full chunk size: 33554432, single token size: 131072 [3m(base_connector.py:67:lmcache.v1.storage_backend.connector.base_connector)[0m
+[32;20m[2025-11-12 13:57:43,517] LMCache INFO:[0m MooncakeConnector using optimized mode [3m(mooncakestore_connector.py:193:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[KV-1] MooncakeConnector setup completed
+[KV-1] Worker started
+daole put lmcache before check metadata handling mode
+W1112 13:57:43.567492 2748527 transfer_task.cpp:392] WRITE
+W1112 13:57:43.567811 2748527 transfer_task.cpp:568] memcpy_enabled_=1
+W1112 13:57:43.567832 2748527 transfer_task.cpp:586] local_ep=10.0.14.1:12984
+W1112 13:57:43.567845 2748527 transfer_task.cpp:588] h.transport_endpoint_=10.0.14.1:12984
+W1112 13:57:43.568616 2748527 client.cpp:714] Put time: 1174 us
+[32;20m[2025-11-12 13:57:43,569] LMCache INFO:[0m Put time for key KV_2LTD@test_model@4@0@339412d6b5c882aa: 3000 us [3m(mooncakestore_connector.py:446:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[KV-0] Put iteration 0: key=KV_2LTD@test_model@4@0@339412d6b5c882aa..., size=2.00MB, time=3.13ms
+W1112 13:57:43.569905 2748527 transfer_task.cpp:394] READ
+W1112 13:57:43.569929 2748527 transfer_task.cpp:568] memcpy_enabled_=1
+W1112 13:57:43.569940 2748527 transfer_task.cpp:586] local_ep=10.0.14.1:12984
+W1112 13:57:43.569950 2748527 transfer_task.cpp:588] h.transport_endpoint_=10.0.14.1:12984
+[KV-0] Get iteration 0: time=1.32ms
+daole put lmcache before check metadata handling mode
+W1112 13:57:43.588160 2748528 transfer_task.cpp:392] WRITE
+W1112 13:57:43.588225 2748528 transfer_task.cpp:568] memcpy_enabled_=1
+W1112 13:57:43.588241 2748528 transfer_task.cpp:586] local_ep=10.0.14.1:13463
+W1112 13:57:43.588266 2748528 transfer_task.cpp:588] h.transport_endpoint_=10.0.14.1:13463
+W1112 13:57:43.589012 2748528 client.cpp:714] Put time: 892 us
+[32;20m[2025-11-12 13:57:43,590] LMCache INFO:[0m Put time for key KV_2LTD@test_model@4@1@-567eef6a2951a1b: 4452 us [3m(mooncakestore_connector.py:446:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[KV-1] Put iteration 0: key=KV_2LTD@test_model@4@1@-567eef6a2951a1b..., size=2.00MB, time=4.67ms
+W1112 13:57:43.591394 2748528 transfer_task.cpp:394] READ
+W1112 13:57:43.591429 2748528 transfer_task.cpp:568] memcpy_enabled_=1
+W1112 13:57:43.591442 2748528 transfer_task.cpp:586] local_ep=10.0.14.1:13463
+W1112 13:57:43.591454 2748528 transfer_task.cpp:588] h.transport_endpoint_=10.0.14.1:13463
+[KV-1] Get iteration 0: time=1.79ms
+
+================================================================================
+[Monitor-0] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=     14.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=    870.89 GB, Rate=  11.627 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23803.10 GB, Rate=  10.742 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+
+================================================================================
+[Monitor-1] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=     14.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=    870.89 GB, Rate=  11.627 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23803.10 GB, Rate=  10.742 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+[All2All-0] Iteration 10: 728.58MB transferred in 279.04ms
+[All2All-0] Iteration 20: 667.92MB transferred in 216.20ms
+
+================================================================================
+[Monitor-0] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=     14.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=    878.11 GB, Rate=  11.374 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23810.69 GB, Rate=  14.476 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+
+================================================================================
+[Monitor-1] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=     14.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=    878.11 GB, Rate=  11.374 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23810.69 GB, Rate=  14.476 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+[All2All-0] Iteration 30: 735.70MB transferred in 196.67ms
+[All2All-0] Iteration 40: 823.06MB transferred in 237.75ms
+daole put lmcache before check metadata handling mode
+W1112 13:57:53.624341 2748527 transfer_task.cpp:392] WRITE
+W1112 13:57:53.624405 2748527 transfer_task.cpp:568] memcpy_enabled_=1
+W1112 13:57:53.624423 2748527 transfer_task.cpp:586] local_ep=10.0.14.1:12984
+W1112 13:57:53.624436 2748527 transfer_task.cpp:588] h.transport_endpoint_=10.0.14.1:12984
+W1112 13:57:53.625129 2748527 client.cpp:714] Put time: 782 us
+[32;20m[2025-11-12 13:57:53,625] LMCache INFO:[0m Put time for key KV_2LTD@test_model@4@0@-1188750e976c8329: 2229 us [3m(mooncakestore_connector.py:446:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+W1112 13:57:53.626159 2748527 transfer_task.cpp:394] READ
+W1112 13:57:53.626186 2748527 transfer_task.cpp:568] memcpy_enabled_=1
+W1112 13:57:53.626205 2748527 transfer_task.cpp:586] local_ep=10.0.14.1:12984
+W1112 13:57:53.626237 2748527 transfer_task.cpp:588] h.transport_endpoint_=10.0.14.1:12984
+daole put lmcache before check metadata handling mode
+W1112 13:57:53.673337 2748528 transfer_task.cpp:392] WRITE
+W1112 13:57:53.673405 2748528 transfer_task.cpp:568] memcpy_enabled_=1
+W1112 13:57:53.673424 2748528 transfer_task.cpp:586] local_ep=10.0.14.1:13463
+W1112 13:57:53.673439 2748528 transfer_task.cpp:588] h.transport_endpoint_=10.0.14.2:13672
+I1112 13:57:53.675043 2748528 rdma_transport.cpp:347] submitTransferTask
+I1112 13:57:53.675769 2748528 rdma_transport.cpp:565] RdmaTransport::selectDevice called with offset 140194879635456 length 2097152 hint  retry_count 0
+I1112 13:57:53.675814 2748528 topology.cpp:388] getAvailableDevices for storage_type: cpu:0, found 2 devices (preferred: 2, available: 0)
+
+================================================================================
+[Monitor-0] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=     16.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=    885.85 GB, Rate=  12.913 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23817.90 GB, Rate=   8.708 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+W1112 13:57:56.180000 2748041 site-packages/torch/distributed/elastic/multiprocessing/api.py:900] Sending process 2748138 closing signal SIGTERM
+E1112 13:57:58.714000 2748041 site-packages/torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: -11) local_rank: 1 (pid: 2748144) of binary: /home/jiahuawang/miniconda3/envs/lmcache_env/bin/python3.12
+Traceback (most recent call last):
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/bin/torchrun", line 7, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/run.py", line 892, in main
+    run(args)
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/run.py", line 883, in run
+    elastic_launch(
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 139, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 270, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+=========================================================
+mixed_all2all_kv_with_monitor.py FAILED
+---------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+---------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2025-11-12_13:57:56
+  host      : gpu14.maas
+  rank      : 1 (local_rank: 1)
+  exitcode  : -11 (pid: 2748144)
+  error_file: <N/A>
+  traceback : Signal 11 (SIGSEGV) received by PID 2748144
+=========================================================
+
+==========================================
+节点 0 已停止
+==========================================

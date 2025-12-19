@@ -1,0 +1,64 @@
+# LMCache Mooncake 配置示例
+# 用于 mixed_all2all_kv_connector.py
+
+# 基本配置
+chunk_size: 256
+local_cpu: False
+remote_url: "mooncakestore://127.0.0.1:50051"  # 格式: mooncakestore://host:port
+remote_serde: "naive"
+
+# Mooncake 特定配置
+extra_config:
+  # 本地主机名和端口（每个实例不同）
+  local_hostname: "localhost:12345"
+  
+  # Metadata 服务器地址
+  metadata_server: "http://127.0.0.1:8080/metadata"
+  
+  # 网络协议 (tcp 或 rdma)
+  protocol: "tcp"
+  
+  # 网络设备名称（tcp 模式可以为空，rdma 模式需要指定）
+  device_name: ""
+  # device_name: "rocep26s0f0,rocep62s0f0"  # RDMA 多网卡示例
+  
+  # Master 服务器地址（必须与 remote_url 中的地址一致）
+  master_server_address: "127.0.0.1:50051"
+  
+  # 全局段大小（字节）
+  global_segment_size: 3355443200  # 约 3200 MB
+  
+  # 本地缓冲区大小（字节）
+  local_buffer_size: 1073741824  # 约 1024 MB
+  
+  # 传输超时时间（秒）
+  transfer_timeout: 5
+  
+  # 存储根目录（可选）
+  storage_root_dir: ""
+  
+  # 是否优先本地分配
+  prefer_local_alloc: False
+  
+  # 是否保存 chunk 元数据（False 可获得更好性能）
+  save_chunk_meta: False
+
+
+# ========================================
+# 生产环境配置示例（RDMA）
+# ========================================
+# chunk_size: 1
+# local_cpu: False
+# remote_url: "mooncakestore://10.0.14.1:50052"
+# remote_serde: "naive"
+# 
+# extra_config:
+#   local_hostname: "10.0.14.1"
+#   metadata_server: "http://10.0.14.1:8080/metadata"
+#   protocol: "rdma"
+#   device_name: "rocep26s0f0,rocep62s0f0"
+#   master_server_address: "10.0.14.1:50052"
+#   global_segment_size: 32212254720  # 30GB
+#   local_buffer_size: 1073741824     # 1GB
+#   transfer_timeout: 1
+#   save_chunk_meta: False

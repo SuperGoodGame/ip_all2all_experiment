@@ -1,0 +1,989 @@
+begin
+cuda:0
+Rank 1: 流量生成器已启动，开始循环执行 all_to_all...
+gpu14:327393:327393 [0] NCCL INFO cudaDriverVersion 12060
+gpu14:327393:327393 [0] NCCL INFO Bootstrap: Using eno1:192.168.1.246<0>
+gpu14:327393:327393 [0] NCCL INFO NCCL version 2.26.2+cuda12.2
+gpu14:327393:327393 [0] NCCL INFO init.cc:1670 Cuda Host Alloc Size 4 pointer 0x7f50fa400000
+gpu14:327393:327393 [0] NCCL INFO Comm config Blocking set to 1
+gpu14:327393:327549 [0] NCCL INFO NET/Plugin: Could not find: libnccl-net.so. Using internal net plugin.
+gpu14:327393:327549 [0] NCCL INFO NET/IB : Made virtual device [0] name=rocep26s0f0 speed=100000 ndevs=1
+gpu14:327393:327549 [0] NCCL INFO NET/IB : Made virtual device [1] name=rocep62s0f0 speed=100000 ndevs=1
+gpu14:327393:327549 [0] NCCL INFO NET/IB : Using [0]rocep26s0f0:1/RoCE [1]rocep62s0f0:1/RoCE [RO]; OOB eno1:192.168.1.246<0>
+gpu14:327393:327549 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so. 
+gpu14:327393:327549 [0] NCCL INFO Using network IB
+gpu14:327393:327549 [0] NCCL INFO ncclCommInitRankConfig comm 0x35ba9170 rank 1 nranks 2 cudaDev 0 nvmlDev 0 busId 1b000 commId 0xcd4310b7c1fdb261 - Init START
+gpu14:327393:327549 [0] NCCL INFO RAS network listening socket at 192.168.1.246<51843>
+gpu14:327393:327549 [0] NCCL INFO RAS client listening socket at ::1<28028>
+gpu14:327393:327549 [0] NCCL INFO Mem Realloc old size 0, new size 256 pointer 0x7f50eb37dcd0
+gpu14:327393:327623 [0] NCCL INFO RAS thread started
+gpu14:327393:327623 [0] NCCL INFO Mem Realloc old size 0, new size 32 pointer 0x7f50cc004e10
+gpu14:327393:327549 [0] NCCL INFO Bootstrap timings total 0.002272 (create 0.000025, send 0.000356, recv 0.000827, ring 0.000518, delay 0.000000)
+gpu14:327393:327623 [0] NCCL INFO RAS handling local addRanks request (old nRasPeers 0)
+gpu14:327393:327623 [0] NCCL INFO RAS finished local processing of addRanks request (new nRasPeers 2, nRankPeers 2)
+gpu14:327393:327623 [0] NCCL INFO RAS link 1: calculated deferred primary connection with 192.168.1.243<53199>
+gpu14:327393:327623 [0] NCCL INFO RAS link -1: calculated deferred primary connection with 192.168.1.243<53199>
+gpu14:327393:327623 [0] NCCL INFO RAS new incoming socket connection from 192.168.1.243<42172>
+gpu14:327393:327623 [0] NCCL INFO RAS handling connInit from 192.168.1.243<42172> (version 22602, listeningAddr 192.168.1.243<53199>, peersHash 0x5fd1190e52f6d52a, deadPeersHash 0x0)
+gpu14:327393:327549 [0] NCCL INFO TOPO/NET : Importing network plugins to topology
+gpu14:327393:327549 [0] NCCL INFO Retrieving state for IB
+gpu14:327393:327549 [0] NCCL INFO Initialized state 0 for IB
+gpu14:327393:327549 [0] NCCL INFO NET/IB : GPU Direct RDMA Disabled for HCA 0 'rocep26s0f0'
+gpu14:327393:327549 [0] NCCL INFO ncclTopoPopulateNics : Filled rocep26s0f0 in topo with pciPath=/sys/devices/pci0000:17/0000:17:00.0/0000:18:00.0/0000:19:04.0/0000:1a:00.0 keep=1 coll=(null)
+gpu14:327393:327549 [0] NCCL INFO NET/IB : GPU Direct RDMA Disabled for HCA 1 'rocep62s0f0'
+gpu14:327393:327549 [0] NCCL INFO ncclTopoPopulateNics : Filled rocep62s0f0 in topo with pciPath=/sys/devices/pci0000:3a/0000:3a:00.0/0000:3b:00.0/0000:3c:08.0/0000:3e:00.0 keep=1 coll=(null)
+gpu14:327393:327549 [0] NCCL INFO NET/IB : Made virtual device [2] name=rocep26s0f0 speed=100000 ndevs=1
+gpu14:327393:327549 [0] NCCL INFO TOPO/NET : Made vNic 2
+gpu14:327393:327549 [0] NCCL INFO NET/IB : Made virtual device [3] name=rocep62s0f0 speed=100000 ndevs=1
+gpu14:327393:327549 [0] NCCL INFO TOPO/NET : Made vNic 3
+gpu14:327393:327549 [0] NCCL INFO NET/IB : GPU Direct RDMA Disabled for HCA 0 'rocep26s0f0'
+gpu14:327393:327549 [0] NCCL INFO ncclTopoPopulateNics : Filled rocep26s0f0 in topo with pciPath=/sys/devices/pci0000:17/0000:17:00.0/0000:18:00.0/0000:19:04.0/0000:1a:00.0 keep=0 coll=(null)
+gpu14:327393:327549 [0] NCCL INFO NET/IB : GPU Direct RDMA Disabled for HCA 1 'rocep62s0f0'
+gpu14:327393:327549 [0] NCCL INFO ncclTopoPopulateNics : Filled rocep62s0f0 in topo with pciPath=/sys/devices/pci0000:3a/0000:3a:00.0/0000:3b:00.0/0000:3c:08.0/0000:3e:00.0 keep=0 coll=(null)
+gpu14:327393:327549 [0] NCCL INFO NET/IB : GPU Direct RDMA Disabled for HCA 2 'rocep26s0f0'
+gpu14:327393:327549 [0] NCCL INFO ncclTopoPopulateNics : Filled rocep26s0f0 in topo with pciPath=/sys/devices/pci0000:17/0000:17:00.0/0000:18:00.0/0000:19:04.0/0000:1a:00.0 keep=1 coll=(null)
+gpu14:327393:327549 [0] NCCL INFO NET/IB : GPU Direct RDMA Disabled for HCA 3 'rocep62s0f0'
+gpu14:327393:327549 [0] NCCL INFO ncclTopoPopulateNics : Filled rocep62s0f0 in topo with pciPath=/sys/devices/pci0000:3a/0000:3a:00.0/0000:3b:00.0/0000:3c:08.0/0000:3e:00.0 keep=1 coll=(null)
+gpu14:327393:327549 [0] NCCL INFO === System : maxBw 12.0 totalBw 12.0 ===
+gpu14:327393:327549 [0] NCCL INFO CPU/0-0 (1/1/2)
+gpu14:327393:327549 [0] NCCL INFO + PCI[12.0] - PCI/0-18000 (10b5979710b59797)
+gpu14:327393:327549 [0] NCCL INFO               + PCI[12.0] - NIC/0-1a000
+gpu14:327393:327549 [0] NCCL INFO                             + NET[12.5] - NET/0-2 (0/a8477f0003f6ceb8/1/12.500000)
+gpu14:327393:327549 [0] NCCL INFO               + PCI[12.0] - GPU/0-1b000 (1)
+gpu14:327393:327549 [0] NCCL INFO + PCI[12.0] - PCI/0-3b000 (10b5979710b59797)
+gpu14:327393:327549 [0] NCCL INFO               + PCI[12.0] - NIC/0-3e000
+gpu14:327393:327549 [0] NCCL INFO                             + NET[12.5] - NET/0-3 (0/28287f0003f6ceb8/1/12.500000)
+gpu14:327393:327549 [0] NCCL INFO ==========================================
+gpu14:327393:327549 [0] NCCL INFO GPU/0-1b000 :GPU/0-1b000 (0/5000.0/LOC) CPU/0-0 (2/12.0/PHB) NET/0-2 (5/12.0/PHB) NET/0-3 (5/12.0/PHB) 
+gpu14:327393:327549 [0] NCCL INFO NET/0-2 :GPU/0-1b000 (5/12.0/PHB) CPU/0-0 (3/12.0/PHB) NET/0-2 (0/5000.0/LOC) NET/0-3 (6/12.0/PHB) 
+gpu14:327393:327549 [0] NCCL INFO NET/0-3 :GPU/0-1b000 (5/12.0/PHB) CPU/0-0 (3/12.0/PHB) NET/0-2 (6/12.0/PHB) NET/0-3 (0/5000.0/LOC) 
+gpu14:327393:327549 [0] NCCL INFO Setting affinity for GPU 0 to 0fffff00,000fffff
+gpu14:327393:327549 [0] NCCL INFO Pattern 4, crossNic 0, nChannels 1, bw 10.000000/10.000000, type LOC/PHB, sameChannels 1
+gpu14:327393:327549 [0] NCCL INFO  0 : NET/0-3 GPU/1 NET/0-3
+gpu14:327393:327549 [0] NCCL INFO Pattern 3, crossNic 0, nChannels 1, bw 20.000000/10.000000, type LOC/PHB, sameChannels 1
+gpu14:327393:327549 [0] NCCL INFO  0 : NET/0-3 GPU/1 NET/0-3
+gpu14:327393:327549 [0] NCCL INFO comm 0x35ba9170 rank 1 nRanks 2 nNodes 2 localRanks 1 localRank 0 MNNVL 0
+gpu14:327393:327549 [0] NCCL INFO Tree 0 : 0 -> 1 -> -1/-1/-1
+gpu14:327393:327549 [0] NCCL INFO Tree 1 : -1 -> 1 -> 0/-1/-1
+gpu14:327393:327549 [0] NCCL INFO Ring 00 : 0 -> 1 -> 0
+gpu14:327393:327549 [0] NCCL INFO Ring 01 : 0 -> 1 -> 0
+gpu14:327393:327549 [0] NCCL INFO Trees [0] -1/-1/-1->1->0 [1] 0/-1/-1->1->-1
+gpu14:327393:327549 [0] NCCL INFO P2P Chunksize set to 131072
+gpu14:327393:327549 [0] NCCL INFO UDS: Creating service thread comm 0x35ba9170 rank 1
+gpu14:327393:327549 [0] NCCL INFO misc/utils.cc:233 memory stack hunk malloc(65536)
+gpu14:327393:327624 [0] NCCL INFO [Proxy Service] Device 0 CPU core 1
+gpu14:327393:327625 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 43
+gpu14:327393:327549 [0] NCCL INFO channel.cc:42 Cuda Alloc Size 1216 pointer 0x7f50e0c00000
+gpu14:327393:327549 [0] NCCL INFO channel.cc:45 Cuda Alloc Size 32 pointer 0x7f50e0e00000
+gpu14:327393:327549 [0] NCCL INFO channel.cc:56 Cuda Alloc Size 8 pointer 0x7f50e1000000
+gpu14:327393:327549 [0] NCCL INFO channel.cc:42 Cuda Alloc Size 1216 pointer 0x7f50e1200000
+gpu14:327393:327549 [0] NCCL INFO channel.cc:45 Cuda Alloc Size 32 pointer 0x7f50e1400000
+gpu14:327393:327549 [0] NCCL INFO channel.cc:56 Cuda Alloc Size 8 pointer 0x7f50e1600000
+gpu14:327393:327549 [0] NCCL INFO threadThresholds 8/8/64 | 16/8/64 | 512 | 512
+gpu14:327393:327549 [0] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 2 p2p channels per peer
+gpu14:327393:327549 [0] NCCL INFO init.cc:436 Cuda Alloc Size 23648 pointer 0x7f50e1800000
+gpu14:327393:327549 [0] NCCL INFO init.cc:438 Cuda Alloc Size 8 pointer 0x7f50e1a00000
+gpu14:327393:327549 [0] NCCL INFO init.cc:480 Cuda Host Alloc Size 1048576 pointer 0x7f50fa400200
+gpu14:327393:327549 [0] NCCL INFO init.cc:485 Cuda Host Alloc Size 256 pointer 0x7f50fa500200
+gpu14:327393:327549 [0] NCCL INFO init.cc:492 Cuda Host Alloc Size 512 pointer 0x7f50fa500400
+gpu14:327393:327549 [0] NCCL INFO init.cc:493 Cuda Host Alloc Size 512 pointer 0x7f50fa500600
+gpu14:327393:327549 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+gpu14:327393:327549 [0] NCCL INFO ncclCommInitRankConfig comm 0x35ba9170 rank 1 nranks 2 cudaDev 0 nvmlDev 0 busId 1b000 commId 0xcd4310b7c1fdb261 - Init COMPLETE
+gpu14:327393:327549 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 1 nranks 2 total 0.26 (kernels 0.17, alloc 0.07, bootstrap 0.00, allgathers 0.00, topo 0.01, graphs 0.00, connections 0.00, rest 0.00)
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 0 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO misc/utils.cc:233 memory stack hunk malloc(65536)
+gpu14:327393:327624 [0] NCCL INFO Mem Realloc old size 0, new size 8 pointer 0x7f50c4004f20
+gpu14:327393:327624 [0] NCCL INFO Allocated 33030532 bytes of shared memory in /dev/shm/nccl-QHg10j
+gpu14:327393:327624 [0] NCCL INFO New proxy recv connection 0 from local rank 0, transport 2
+gpu14:327393:327624 [0] NCCL INFO proxyProgressAsync opId=0x7f50eb37e780 op.type=1 op.reqBuff=0x7f50c4004ee0 op.respSize=16 done
+gpu14:327393:327624 [0] NCCL INFO Received and initiated operation=Init res=0
+gpu14:327393:327626 [0] NCCL INFO ncclPollProxyResponse Received new opId=0x7f50eb37e780
+gpu14:327393:327626 [0] NCCL INFO resp.opId=0x7f50eb37e780 matches expected opId=0x7f50eb37e780
+gpu14:327393:327626 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f50c4004f40
+gpu14:327393:327627 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 42
+gpu14:327393:327624 [0] NCCL INFO proxyProgressAsync opId=0x7f50eb37e780 op.type=3 op.reqBuff=0x7f50c4008e40 op.respSize=128 done
+gpu14:327393:327626 [0] NCCL INFO ncclPollProxyResponse Received new opId=0x7f50eb37e780
+gpu14:327393:327624 [0] NCCL INFO Received and initiated operation=Setup res=0
+gpu14:327393:327626 [0] NCCL INFO resp.opId=0x7f50eb37e780 matches expected opId=0x7f50eb37e780
+gpu14:327393:327626 [0] NCCL INFO Channel 00/0 : 0[2] -> 1[0] [receive] via NET/IB/3
+gpu14:327393:327624 [0] NCCL INFO New proxy recv connection 1 from local rank 0, transport 2
+gpu14:327393:327624 [0] NCCL INFO proxyProgressAsync opId=0x7f50eb37e780 op.type=1 op.reqBuff=0x7f50c40095f0 op.respSize=16 done
+gpu14:327393:327626 [0] NCCL INFO ncclPollProxyResponse Received new opId=0x7f50eb37e780
+gpu14:327393:327624 [0] NCCL INFO Received and initiated operation=Init res=0
+gpu14:327393:327626 [0] NCCL INFO resp.opId=0x7f50eb37e780 matches expected opId=0x7f50eb37e780
+gpu14:327393:327626 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f50c4004fb8
+gpu14:327393:327624 [0] NCCL INFO proxyProgressAsync opId=0x7f50eb37e780 op.type=3 op.reqBuff=0x7f50c4009630 op.respSize=128 done
+gpu14:327393:327626 [0] NCCL INFO ncclPollProxyResponse Received new opId=0x7f50eb37e780
+gpu14:327393:327624 [0] NCCL INFO Received and initiated operation=Setup res=0
+gpu14:327393:327626 [0] NCCL INFO resp.opId=0x7f50eb37e780 matches expected opId=0x7f50eb37e780
+gpu14:327393:327626 [0] NCCL INFO Channel 01/0 : 0[2] -> 1[0] [receive] via NET/IB/3
+gpu14:327393:327624 [0] NCCL INFO New proxy send connection 2 from local rank 0, transport 2
+gpu14:327393:327624 [0] NCCL INFO proxyProgressAsync opId=0x7f50eb37e780 op.type=1 op.reqBuff=0x7f50c4009d50 op.respSize=16 done
+gpu14:327393:327626 [0] NCCL INFO ncclPollProxyResponse Received new opId=0x7f50eb37e780
+gpu14:327393:327624 [0] NCCL INFO Received and initiated operation=Init res=0
+gpu14:327393:327626 [0] NCCL INFO resp.opId=0x7f50eb37e780 matches expected opId=0x7f50eb37e780
+gpu14:327393:327626 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f50c4005030
+gpu14:327393:327624 [0] NCCL INFO proxyProgressAsync opId=0x7f50eb37e780 op.type=3 op.reqBuff=0x7f50c4009d90 op.respSize=0 done
+gpu14:327393:327624 [0] NCCL INFO Received and initiated operation=Setup res=0
+gpu14:327393:327626 [0] NCCL INFO ncclPollProxyResponse Received new opId=0x7f50eb37e780
+gpu14:327393:327626 [0] NCCL INFO resp.opId=0x7f50eb37e780 matches expected opId=0x7f50eb37e780
+gpu14:327393:327626 [0] NCCL INFO Channel 00/0 : 1[0] -> 0[2] [send] via NET/IB/3
+gpu14:327393:327624 [0] NCCL INFO New proxy send connection 3 from local rank 0, transport 2
+gpu14:327393:327624 [0] NCCL INFO proxyProgressAsync opId=0x7f50eb37e780 op.type=1 op.reqBuff=0x7f50c400a400 op.respSize=16 done
+gpu14:327393:327626 [0] NCCL INFO ncclPollProxyResponse Received new opId=0x7f50eb37e780
+gpu14:327393:327624 [0] NCCL INFO Received and initiated operation=Init res=0
+gpu14:327393:327626 [0] NCCL INFO resp.opId=0x7f50eb37e780 matches expected opId=0x7f50eb37e780
+gpu14:327393:327626 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f50c40050a8
+gpu14:327393:327624 [0] NCCL INFO proxyProgressAsync opId=0x7f50eb37e780 op.type=3 op.reqBuff=0x7f50c400a440 op.respSize=0 done
+gpu14:327393:327624 [0] NCCL INFO Received and initiated operation=Setup res=0
+gpu14:327393:327626 [0] NCCL INFO ncclPollProxyResponse Received new opId=0x7f50eb37e780
+gpu14:327393:327626 [0] NCCL INFO resp.opId=0x7f50eb37e780 matches expected opId=0x7f50eb37e780
+gpu14:327393:327626 [0] NCCL INFO Channel 01/0 : 1[0] -> 0[2] [send] via NET/IB/3
+gpu14:327393:327626 [0] NCCL INFO sendConnect ncclProxyCallAsync opId=0x7f50eb563230
+gpu14:327393:327626 [0] NCCL INFO recvConnect ncclProxyCallAsync opId=0x7f50eb5633e0 &recv->proxyConn=0x7f50eb5633e8 connectInfo=0x7f50eb570950
+gpu14:327393:327626 [0] NCCL INFO sendConnect ncclProxyCallAsync opId=0x7f50eb5677e0
+gpu14:327393:327626 [0] NCCL INFO recvConnect ncclProxyCallAsync opId=0x7f50eb567990 &recv->proxyConn=0x7f50eb567998 connectInfo=0x7f50eb570a50
+gpu14:327393:327624 [0] NCCL INFO transport/net_ib.cc:1213 Ib Alloc Size 190080 pointer 0x7f50c400c000
+gpu14:327393:327624 [0] NCCL INFO transport/net_ib.cc:1238 Ib Alloc Size 3584 pointer 0x7f50c403c000
+gpu14:327393:327624 [0] NCCL INFO Received and initiated operation=Connect res=0
+gpu14:327393:327624 [0] NCCL INFO transport/net_ib.cc:1514 Ib Alloc Size 173024 pointer 0x7f50c403e000
+gpu14:327393:327624 [0] NCCL INFO transport/net_ib.cc:1524 Ib Alloc Size 3584 pointer 0x7f50c406a000
+gpu14:327393:327624 [0] NCCL INFO Received and initiated operation=Connect res=0
+gpu14:327393:327624 [0] NCCL INFO transport/net_ib.cc:1213 Ib Alloc Size 190080 pointer 0x7f50c406c000
+gpu14:327393:327624 [0] NCCL INFO transport/net_ib.cc:1238 Ib Alloc Size 3584 pointer 0x7f50c409c000
+gpu14:327393:327624 [0] NCCL INFO Received and initiated operation=Connect res=0
+gpu14:327393:327624 [0] NCCL INFO transport/net_ib.cc:1514 Ib Alloc Size 173024 pointer 0x7f50c409e000
+gpu14:327393:327624 [0] NCCL INFO transport/net_ib.cc:1524 Ib Alloc Size 3584 pointer 0x7f50c40ca000
+gpu14:327393:327624 [0] NCCL INFO Received and initiated operation=Connect res=0
+gpu14:327393:327624 [0] NCCL INFO NET/IB: NCCL Dev 3 IbDev 1 Port 1 qpn 4164 mtu 3 query_ece={supported=1, vendor_id=0x15b3, options=0x30000000, comp_mask=0x0} GID 3 (0/10E020AFFFF0000) fifoRkey=0x17904f fifoLkey=0x17904f
+gpu14:327393:327624 [0] NCCL INFO transport/net_ib.cc:1718 Ib Alloc Size 3584 pointer 0x7f50c4176000
+gpu14:327393:327624 [0] NCCL INFO NET/IB: NCCL Dev 3 IbDev 1 Port 1 qpn 4167 mtu 3 query_ece={supported=1, vendor_id=0x15b3, options=0x30000000, comp_mask=0x0} GID 3 (0/10E020AFFFF0000) fifoRkey=0x17f3b2 fifoLkey=0x17f3b2
+gpu14:327393:327624 [0] NCCL INFO transport/net_ib.cc:1718 Ib Alloc Size 3584 pointer 0x7f50c4218000
+gpu14:327393:327624 [0] NCCL INFO NET/IB: IbDev 1 Port 1 qpn 874 set_ece={supported=1, vendor_id=0x15b3, options=0x0, comp_mask=0x0}
+gpu14:327393:327624 [0] NCCL INFO transport/net.cc:805 Cuda Host Alloc Size 9641984 pointer 0x7f50eec00000
+gpu14:327393:327624 [0] NCCL INFO Mem Realloc old size 0, new size 1024 pointer 0x7f50c41f5250
+gpu14:327393:327624 [0] NCCL INFO proxyProgressAsync opId=0x7f50eb563230 op.type=4 op.reqBuff=0x7f50c400aab0 op.respSize=1400 done
+gpu14:327393:327626 [0] NCCL INFO ncclPollProxyResponse Received new opId=0x7f50eb563230
+gpu14:327393:327626 [0] NCCL INFO Queuing opId=0x7f50eb563230 respBuff=0x7f50eb57a2e0 respSize=1400
+gpu14:327393:327626 [0] NCCL INFO ncclPollProxyResponse Dequeued cached opId=0x7f50eb563230
+gpu14:327393:327626 [0] NCCL INFO sendConnect ncclPollProxyResponse opId=0x7f50eb563230
+gpu14:327393:327624 [0] NCCL INFO transport/net.cc:958 Cuda Host Alloc Size 9641984 pointer 0x7f50ef600000
+gpu14:327393:327624 [0] NCCL INFO proxyProgressAsync opId=0x7f50eb5633e0 op.type=4 op.reqBuff=0x7f50c400a420 op.respSize=1400 done
+gpu14:327393:327626 [0] NCCL INFO ncclPollProxyResponse Received new opId=0x7f50eb5633e0
+gpu14:327393:327626 [0] NCCL INFO Queuing opId=0x7f50eb5633e0 respBuff=0x7f50eb43c050 respSize=1400
+gpu14:327393:327626 [0] NCCL INFO ncclPollProxyResponse Dequeued cached opId=0x7f50eb5633e0
+gpu14:327393:327626 [0] NCCL INFO recvConnect ncclPollProxyResponse opId=0x7f50eb5633e0
+gpu14:327393:327624 [0] NCCL INFO transport/net.cc:958 Cuda Host Alloc Size 9641984 pointer 0x7f50f0000000
+gpu14:327393:327624 [0] NCCL INFO proxyProgressAsync opId=0x7f50eb567990 op.type=4 op.reqBuff=0x7f50c403bd50 op.respSize=1400 done
+gpu14:327393:327626 [0] NCCL INFO ncclPollProxyResponse Received new opId=0x7f50eb567990
+gpu14:327393:327626 [0] NCCL INFO Queuing opId=0x7f50eb567990 respBuff=0x7f50eb43c050 respSize=1400
+gpu14:327393:327626 [0] NCCL INFO ncclPollProxyResponse Dequeued cached opId=0x7f50eb567990
+gpu14:327393:327626 [0] NCCL INFO recvConnect ncclPollProxyResponse opId=0x7f50eb567990
+gpu14:327393:327624 [0] NCCL INFO NET/IB: IbDev 1 Port 1 qpn 876 set_ece={supported=1, vendor_id=0x15b3, options=0x0, comp_mask=0x0}
+gpu14:327393:327624 [0] NCCL INFO transport/net.cc:805 Cuda Host Alloc Size 9641984 pointer 0x7f50f0a00000
+gpu14:327393:327624 [0] NCCL INFO proxyProgressAsync opId=0x7f50eb5677e0 op.type=4 op.reqBuff=0x7f50c403b700 op.respSize=1400 done
+gpu14:327393:327626 [0] NCCL INFO ncclPollProxyResponse Received new opId=0x7f50eb5677e0
+gpu14:327393:327626 [0] NCCL INFO resp.opId=0x7f50eb5677e0 matches expected opId=0x7f50eb5677e0
+gpu14:327393:327626 [0] NCCL INFO sendConnect ncclPollProxyResponse opId=0x7f50eb5677e0
+gpu14:327393:327626 [0] NCCL INFO Connected all rings, use ring PXN 0 GDR 0
+Rank 1: My planned sends (output_splits): [127140033, 125256963]
+Rank 1: My expected receives (input_splits): [109075161, 125256963]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 1 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 2 sendbuff (nil) recvbuff 0x7f502c000000 count 109075161 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 2 sendbuff (nil) recvbuff 0x7f5064000000 count 127140033 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 2 sendbuff (nil) recvbuff 0x7f5046016b64 count 125256963 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 2 sendbuff (nil) recvbuff 0x7f5082500304 count 125256963 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327624 [0] NCCL INFO New proxy recv connection 4 from local rank 0, transport 2
+gpu14:327393:327624 [0] NCCL INFO proxyProgressAsync opId=0x7f50eb37e780 op.type=1 op.reqBuff=0x7f50c409b720 op.respSize=16 done
+gpu14:327393:327628 [0] NCCL INFO ncclPollProxyResponse Received new opId=0x7f50eb37e780
+gpu14:327393:327624 [0] NCCL INFO Received and initiated operation=Init res=0
+gpu14:327393:327628 [0] NCCL INFO resp.opId=0x7f50eb37e780 matches expected opId=0x7f50eb37e780
+gpu14:327393:327628 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f50c4005120
+gpu14:327393:327624 [0] NCCL INFO proxyProgressAsync opId=0x7f50eb37e780 op.type=3 op.reqBuff=0x7f50c403b790 op.respSize=128 done
+gpu14:327393:327628 [0] NCCL INFO ncclPollProxyResponse Received new opId=0x7f50eb37e780
+gpu14:327393:327624 [0] NCCL INFO Received and initiated operation=Setup res=0
+gpu14:327393:327628 [0] NCCL INFO resp.opId=0x7f50eb37e780 matches expected opId=0x7f50eb37e780
+gpu14:327393:327628 [0] NCCL INFO Channel 00/1 : 0[2] -> 1[0] [receive] via NET/IB/2/Shared
+gpu14:327393:327624 [0] NCCL INFO New proxy recv connection 5 from local rank 0, transport 2
+gpu14:327393:327624 [0] NCCL INFO proxyProgressAsync opId=0x7f50eb37e780 op.type=1 op.reqBuff=0x7f50c409b720 op.respSize=16 done
+gpu14:327393:327628 [0] NCCL INFO ncclPollProxyResponse Received new opId=0x7f50eb37e780
+gpu14:327393:327624 [0] NCCL INFO Received and initiated operation=Init res=0
+gpu14:327393:327628 [0] NCCL INFO resp.opId=0x7f50eb37e780 matches expected opId=0x7f50eb37e780
+gpu14:327393:327628 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f50c4005198
+gpu14:327393:327624 [0] NCCL INFO proxyProgressAsync opId=0x7f50eb37e780 op.type=3 op.reqBuff=0x7f50c41b2be0 op.respSize=128 done
+gpu14:327393:327628 [0] NCCL INFO ncclPollProxyResponse Received new opId=0x7f50eb37e780
+gpu14:327393:327624 [0] NCCL INFO Received and initiated operation=Setup res=0
+gpu14:327393:327628 [0] NCCL INFO resp.opId=0x7f50eb37e780 matches expected opId=0x7f50eb37e780
+gpu14:327393:327628 [0] NCCL INFO Channel 01/1 : 0[2] -> 1[0] [receive] via NET/IB/3/Shared
+gpu14:327393:327624 [0] NCCL INFO New proxy send connection 6 from local rank 0, transport 2
+gpu14:327393:327624 [0] NCCL INFO proxyProgressAsync opId=0x7f50eb37e780 op.type=1 op.reqBuff=0x7f50c409b720 op.respSize=16 done
+gpu14:327393:327628 [0] NCCL INFO ncclPollProxyResponse Received new opId=0x7f50eb37e780
+gpu14:327393:327624 [0] NCCL INFO Received and initiated operation=Init res=0
+gpu14:327393:327628 [0] NCCL INFO resp.opId=0x7f50eb37e780 matches expected opId=0x7f50eb37e780
+gpu14:327393:327628 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f50c4005210
+gpu14:327393:327624 [0] NCCL INFO proxyProgressAsync opId=0x7f50eb37e780 op.type=3 op.reqBuff=0x7f50c41b2ca0 op.respSize=0 done
+gpu14:327393:327628 [0] NCCL INFO ncclPollProxyResponse Received new opId=0x7f50eb37e780
+gpu14:327393:327628 [0] NCCL INFO resp.opId=0x7f50eb37e780 matches expected opId=0x7f50eb37e780
+gpu14:327393:327624 [0] NCCL INFO Received and initiated operation=Setup res=0
+gpu14:327393:327628 [0] NCCL INFO Channel 00/1 : 1[0] -> 0[2] [send] via NET/IB/2/Shared
+gpu14:327393:327624 [0] NCCL INFO New proxy send connection 7 from local rank 0, transport 2
+gpu14:327393:327624 [0] NCCL INFO proxyProgressAsync opId=0x7f50eb37e780 op.type=1 op.reqBuff=0x7f50c409b720 op.respSize=16 done
+gpu14:327393:327628 [0] NCCL INFO ncclPollProxyResponse Received new opId=0x7f50eb37e780
+gpu14:327393:327624 [0] NCCL INFO Received and initiated operation=Init res=0
+gpu14:327393:327628 [0] NCCL INFO resp.opId=0x7f50eb37e780 matches expected opId=0x7f50eb37e780
+gpu14:327393:327628 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f50c4005288
+gpu14:327393:327624 [0] NCCL INFO proxyProgressAsync opId=0x7f50eb37e780 op.type=3 op.reqBuff=0x7f50c403dde0 op.respSize=0 done
+gpu14:327393:327628 [0] NCCL INFO ncclPollProxyResponse Received new opId=0x7f50eb37e780
+gpu14:327393:327628 [0] NCCL INFO resp.opId=0x7f50eb37e780 matches expected opId=0x7f50eb37e780
+gpu14:327393:327624 [0] NCCL INFO Received and initiated operation=Setup res=0
+gpu14:327393:327628 [0] NCCL INFO Channel 01/1 : 1[0] -> 0[2] [send] via NET/IB/3/Shared
+gpu14:327393:327628 [0] NCCL INFO sendConnect ncclProxyCallAsync opId=0x7f50eb563308
+gpu14:327393:327628 [0] NCCL INFO recvConnect ncclProxyCallAsync opId=0x7f50eb5634b8 &recv->proxyConn=0x7f50eb5634c0 connectInfo=0x7f50eb570950
+gpu14:327393:327628 [0] NCCL INFO sendConnect ncclProxyCallAsync opId=0x7f50eb5678b8
+gpu14:327393:327628 [0] NCCL INFO recvConnect ncclProxyCallAsync opId=0x7f50eb567a68 &recv->proxyConn=0x7f50eb567a70 connectInfo=0x7f50eb570a50
+gpu14:327393:327624 [0] NCCL INFO transport/net_ib.cc:1213 Ib Alloc Size 190080 pointer 0x7f50c421a000
+gpu14:327393:327624 [0] NCCL INFO transport/net_ib.cc:1238 Ib Alloc Size 3584 pointer 0x7f50c424a000
+gpu14:327393:327624 [0] NCCL INFO Received and initiated operation=Connect res=0
+gpu14:327393:327624 [0] NCCL INFO transport/net_ib.cc:1514 Ib Alloc Size 173024 pointer 0x7f50c424c000
+gpu14:327393:327624 [0] NCCL INFO transport/net_ib.cc:1524 Ib Alloc Size 3584 pointer 0x7f50c4278000
+gpu14:327393:327624 [0] NCCL INFO Received and initiated operation=Connect res=0
+gpu14:327393:327624 [0] NCCL INFO NET/IB: NCCL Dev 2 IbDev 0 Port 1 qpn 2167 mtu 3 query_ece={supported=1, vendor_id=0x15b3, options=0x30000000, comp_mask=0x0} GID 3 (0/10E000AFFFF0000) fifoRkey=0x1820df fifoLkey=0x1820df
+gpu14:327393:327624 [0] NCCL INFO transport/net_ib.cc:1213 Ib Alloc Size 190080 pointer 0x7f50c42bf000
+gpu14:327393:327624 [0] NCCL INFO transport/net_ib.cc:1238 Ib Alloc Size 3584 pointer 0x7f50c42ef000
+gpu14:327393:327624 [0] NCCL INFO Received and initiated operation=Connect res=0
+gpu14:327393:327624 [0] NCCL INFO transport/net_ib.cc:1718 Ib Alloc Size 3584 pointer 0x7f50c4356000
+gpu14:327393:327624 [0] NCCL INFO NET/IB: NCCL Dev 3 IbDev 1 Port 1 qpn 4170 mtu 3 query_ece={supported=1, vendor_id=0x15b3, options=0x30000000, comp_mask=0x0} GID 3 (0/10E020AFFFF0000) fifoRkey=0x163af9 fifoLkey=0x163af9
+gpu14:327393:327624 [0] NCCL INFO transport/net_ib.cc:1514 Ib Alloc Size 173024 pointer 0x7f50c4393000
+gpu14:327393:327624 [0] NCCL INFO transport/net_ib.cc:1524 Ib Alloc Size 3584 pointer 0x7f50c43bf000
+gpu14:327393:327624 [0] NCCL INFO Received and initiated operation=Connect res=0
+gpu14:327393:327624 [0] NCCL INFO NET/IB: IbDev 0 Port 1 qpn 755 set_ece={supported=1, vendor_id=0x15b3, options=0x0, comp_mask=0x0}
+gpu14:327393:327624 [0] NCCL INFO transport/net.cc:558 Cuda Host Alloc Size 4194304 pointer 0x7f50a0400000
+gpu14:327393:327624 [0] NCCL INFO transport/net.cc:805 Cuda Host Alloc Size 8192 pointer 0x7f50fa500800
+gpu14:327393:327624 [0] NCCL INFO Mem Realloc old size 0, new size 1024 pointer 0x7f50c4219ae0
+gpu14:327393:327624 [0] NCCL INFO proxyProgressAsync opId=0x7f50eb563308 op.type=4 op.reqBuff=0x7f50c403de10 op.respSize=1400 done
+gpu14:327393:327628 [0] NCCL INFO ncclPollProxyResponse Received new opId=0x7f50eb563308
+gpu14:327393:327628 [0] NCCL INFO resp.opId=0x7f50eb563308 matches expected opId=0x7f50eb563308
+gpu14:327393:327628 [0] NCCL INFO sendConnect ncclPollProxyResponse opId=0x7f50eb563308
+gpu14:327393:327624 [0] NCCL INFO transport/net.cc:558 Cuda Host Alloc Size 4194304 pointer 0x7f50a0800000
+gpu14:327393:327624 [0] NCCL INFO transport/net.cc:958 Cuda Host Alloc Size 8192 pointer 0x7f50fa502800
+gpu14:327393:327624 [0] NCCL INFO proxyProgressAsync opId=0x7f50eb5634b8 op.type=4 op.reqBuff=0x7f50c403dea0 op.respSize=1400 done
+gpu14:327393:327628 [0] NCCL INFO ncclPollProxyResponse Received new opId=0x7f50eb5634b8
+gpu14:327393:327628 [0] NCCL INFO resp.opId=0x7f50eb5634b8 matches expected opId=0x7f50eb5634b8
+gpu14:327393:327628 [0] NCCL INFO recvConnect ncclPollProxyResponse opId=0x7f50eb5634b8
+gpu14:327393:327624 [0] NCCL INFO transport/net_ib.cc:1718 Ib Alloc Size 3584 pointer 0x7f50c4426000
+gpu14:327393:327624 [0] NCCL INFO NET/IB: IbDev 1 Port 1 qpn 879 set_ece={supported=1, vendor_id=0x15b3, options=0x0, comp_mask=0x0}
+gpu14:327393:327624 [0] NCCL INFO transport/net.cc:805 Cuda Host Alloc Size 8192 pointer 0x7f50fa504800
+gpu14:327393:327624 [0] NCCL INFO proxyProgressAsync opId=0x7f50eb5678b8 op.type=4 op.reqBuff=0x7f50c41b2f20 op.respSize=1400 done
+gpu14:327393:327628 [0] NCCL INFO ncclPollProxyResponse Received new opId=0x7f50eb5678b8
+gpu14:327393:327628 [0] NCCL INFO Queuing opId=0x7f50eb5678b8 respBuff=0x7f50eb579d60 respSize=1400
+gpu14:327393:327628 [0] NCCL INFO ncclPollProxyResponse Dequeued cached opId=0x7f50eb5678b8
+gpu14:327393:327628 [0] NCCL INFO sendConnect ncclPollProxyResponse opId=0x7f50eb5678b8
+gpu14:327393:327624 [0] NCCL INFO transport/net.cc:958 Cuda Host Alloc Size 8192 pointer 0x7f50fa506800
+gpu14:327393:327624 [0] NCCL INFO proxyProgressAsync opId=0x7f50eb567a68 op.type=4 op.reqBuff=0x7f50c428afe0 op.respSize=1400 done
+gpu14:327393:327628 [0] NCCL INFO ncclPollProxyResponse Received new opId=0x7f50eb567a68
+gpu14:327393:327628 [0] NCCL INFO resp.opId=0x7f50eb567a68 matches expected opId=0x7f50eb567a68
+gpu14:327393:327628 [0] NCCL INFO recvConnect ncclPollProxyResponse opId=0x7f50eb567a68
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 3 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [125303205, 112727107]
+Rank 1: My expected receives (input_splits): [117742014, 112727107]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 4 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 5 sendbuff (nil) recvbuff 0x7f5064000000 count 117742014 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 5 sendbuff (nil) recvbuff 0x7f4fde000000 count 125303205 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 5 sendbuff (nil) recvbuff 0x7f50801266f8 count 112727107 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 5 sendbuff (nil) recvbuff 0x7f4ffbdfe694 count 112727107 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 6 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [113855691, 115179334]
+Rank 1: My expected receives (input_splits): [117537222, 115179334]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 7 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 8 sendbuff (nil) recvbuff 0x7f4fde000000 count 117537222 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 8 sendbuff (nil) recvbuff 0x7f502c000000 count 113855691 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 8 sendbuff (nil) recvbuff 0x7f4ffa05e718 count 115179334 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 8 sendbuff (nil) recvbuff 0x7f504725332c count 115179334 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 9 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [123668898, 121278371]
+Rank 1: My expected receives (input_splits): [128878056, 121278371]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount a sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount b sendbuff (nil) recvbuff 0x7f4fa2000000 count 128878056 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount b sendbuff (nil) recvbuff 0x7f5064000000 count 123668898 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount b sendbuff (nil) recvbuff 0x7f4fc0ba17a0 count 121278371 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount b sendbuff (nil) recvbuff 0x7f50817c2688 count 121278371 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount c sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [122675817, 113061887]
+Rank 1: My expected receives (input_splits): [108809120, 113061887]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount d sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount e sendbuff (nil) recvbuff 0x7f502c000000 count 108809120 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount e sendbuff (nil) recvbuff 0x7f4fde000000 count 122675817 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount e sendbuff (nil) recvbuff 0x7f5045f12e80 count 113061887 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount e sendbuff (nil) recvbuff 0x7f4ffb3f89a4 count 113061887 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount f sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [122263543, 128827219]
+Rank 1: My expected receives (input_splits): [115849589, 128827219]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 10 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 11 sendbuff (nil) recvbuff 0x7f4fa2000000 count 115849589 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 11 sendbuff (nil) recvbuff 0x7f5064000000 count 122263543 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 11 sendbuff (nil) recvbuff 0x7f4fbd9ee5d4 count 128827219 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 11 sendbuff (nil) recvbuff 0x7f5081265fdc count 128827219 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 12 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [108240168, 108792802]
+Rank 1: My expected receives (input_splits): [131001489, 108792802]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 13 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 14 sendbuff (nil) recvbuff 0x7f5064000000 count 131001489 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 14 sendbuff (nil) recvbuff 0x7f502c000000 count 108240168 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 14 sendbuff (nil) recvbuff 0x7f50833bb244 count 108792802 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 14 sendbuff (nil) recvbuff 0x7f5045ce74a0 count 108792802 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 15 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [122409590, 110827995]
+Rank 1: My expected receives (input_splits): [111844522, 110827995]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 16 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 17 sendbuff (nil) recvbuff 0x7f502c000000 count 111844522 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 17 sendbuff (nil) recvbuff 0x7f4fde000000 count 122409590 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 17 sendbuff (nil) recvbuff 0x7f5046aa72a8 count 110827995 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 17 sendbuff (nil) recvbuff 0x7f4ffb2f49d8 count 110827995 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 18 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [133019355, 115040798]
+Rank 1: My expected receives (input_splits): [112051032, 115040798]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 19 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 1a sendbuff (nil) recvbuff 0x7f4fde000000 count 112051032 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 1a sendbuff (nil) recvbuff 0x7f4fa2000000 count 133019355 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 1a sendbuff (nil) recvbuff 0x7f4ff8b70d60 count 115040798 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 1a sendbuff (nil) recvbuff 0x7f4fc1b6db6c count 115040798 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 1b sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [128280992, 122728546]
+Rank 1: My expected receives (input_splits): [118867677, 122728546]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 1c sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 1d sendbuff (nil) recvbuff 0x7f4fa2000000 count 118867677 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 1d sendbuff (nil) recvbuff 0x7f5064000000 count 128280992 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 1d sendbuff (nil) recvbuff 0x7f4fbe571b74 count 122728546 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 1d sendbuff (nil) recvbuff 0x7f508295a680 count 122728546 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 1e sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [112545627, 110097246]
+Rank 1: My expected receives (input_splits): [115143890, 110097246]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 1f sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 20 sendbuff (nil) recvbuff 0x7f4fde000000 count 115143890 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 20 sendbuff (nil) recvbuff 0x7f502c000000 count 112545627 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 20 sendbuff (nil) recvbuff 0x7f4ff973d348 count 110097246 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 20 sendbuff (nil) recvbuff 0x7f5046d53d6c count 110097246 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 21 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [122416576, 115437620]
+Rank 1: My expected receives (input_splits): [120808712, 115437620]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 22 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 23 sendbuff (nil) recvbuff 0x7f5064000000 count 120808712 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 23 sendbuff (nil) recvbuff 0x7f4fa2000000 count 122416576 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 23 sendbuff (nil) recvbuff 0x7f5080cd9420 count 115437620 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 23 sendbuff (nil) recvbuff 0x7f4fbf2fb700 count 115437620 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 24 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [111207016, 116797861]
+Rank 1: My expected receives (input_splits): [111935329, 116797861]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 25 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 26 sendbuff (nil) recvbuff 0x7f4fde000000 count 111935329 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 26 sendbuff (nil) recvbuff 0x7f502c000000 count 111207016 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 26 sendbuff (nil) recvbuff 0x7f4ff8affd84 count 116797861 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 26 sendbuff (nil) recvbuff 0x7f50468389a0 count 116797861 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 27 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [128918472, 122939182]
+Rank 1: My expected receives (input_splits): [115533653, 122939182]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 28 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 29 sendbuff (nil) recvbuff 0x7f4fa2000000 count 115533653 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 29 sendbuff (nil) recvbuff 0x7f5064000000 count 128918472 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 29 sendbuff (nil) recvbuff 0x7f4fbd8b9d54 count 122939182 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 29 sendbuff (nil) recvbuff 0x7f5082bc8f20 count 122939182 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 2a sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [108854466, 123276652]
+Rank 1: My expected receives (input_splits): [120010015, 123276652]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 2b sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 2c sendbuff (nil) recvbuff 0x7f5064000000 count 120010015 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 2c sendbuff (nil) recvbuff 0x7f502c000000 count 108854466 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 2c sendbuff (nil) recvbuff 0x7f50809cd47c count 123276652 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 2c sendbuff (nil) recvbuff 0x7f5045f3f308 count 123276652 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 2d sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [125566688, 133404165]
+Rank 1: My expected receives (input_splits): [127327094, 133404165]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 2e sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 2f sendbuff (nil) recvbuff 0x7f4f24000000 count 127327094 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 2f sendbuff (nil) recvbuff 0x7f4f64000000 count 125566688 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 2f sendbuff (nil) recvbuff 0x7f4f425b6dd8 count 133404165 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 2f sendbuff (nil) recvbuff 0x7f4f81effb80 count 133404165 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 30 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [115386836, 120255498]
+Rank 1: My expected receives (input_splits): [120544669, 120255498]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 31 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 32 sendbuff (nil) recvbuff 0x7f4fa2000000 count 120544669 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 32 sendbuff (nil) recvbuff 0x7f4fde000000 count 115386836 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 32 sendbuff (nil) recvbuff 0x7f4fbebd7674 count 120255498 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 32 sendbuff (nil) recvbuff 0x7f4ff982a750 count 120255498 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 33 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [109105742, 114736164]
+Rank 1: My expected receives (input_splits): [108524565, 114736164]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 34 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 35 sendbuff (nil) recvbuff 0x7f4fde000000 count 108524565 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 35 sendbuff (nil) recvbuff 0x7f502c000000 count 109105742 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 35 sendbuff (nil) recvbuff 0x7f4ff7dfd054 count 114736164 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 35 sendbuff (nil) recvbuff 0x7f5046034938 count 114736164 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 36 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [113314106, 120850913]
+Rank 1: My expected receives (input_splits): [110050530, 120850913]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 37 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 38 sendbuff (nil) recvbuff 0x7f502c000000 count 110050530 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 38 sendbuff (nil) recvbuff 0x7f4fa2000000 count 113314106 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 38 sendbuff (nil) recvbuff 0x7f50463cf388 count 120850913 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 38 sendbuff (nil) recvbuff 0x7f4fbd0424e8 count 120850913 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 39 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [130291433, 120361571]
+Rank 1: My expected receives (input_splits): [131682792, 120361571]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 3a sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 3b sendbuff (nil) recvbuff 0x7f4f64000000 count 131682792 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 3b sendbuff (nil) recvbuff 0x7f5064000000 count 130291433 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 3b sendbuff (nil) recvbuff 0x7f4f836547a0 count 120361571 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 3b sendbuff (nil) recvbuff 0x7f5083105ba4 count 120361571 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 3c sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [121768019, 116255955]
+Rank 1: My expected receives (input_splits): [128714005, 116255955]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 3d sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 3e sendbuff (nil) recvbuff 0x7f4fa2000000 count 128714005 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 3e sendbuff (nil) recvbuff 0x7f4fde000000 count 121768019 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 3e sendbuff (nil) recvbuff 0x7f4fc0b01454 count 116255955 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 3e sendbuff (nil) recvbuff 0x7f4ffb08214c count 116255955 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 3f sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [109112830, 128278788]
+Rank 1: My expected receives (input_splits): [107061426, 128278788]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 40 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 41 sendbuff (nil) recvbuff 0x7f4fde000000 count 107061426 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 41 sendbuff (nil) recvbuff 0x7f5064000000 count 109112830 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 41 sendbuff (nil) recvbuff 0x7f4ff78682c8 count 128278788 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 41 sendbuff (nil) recvbuff 0x7f507e03b7f8 count 128278788 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 42 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [111211444, 114125744]
+Rank 1: My expected receives (input_splits): [133399883, 114125744]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 43 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 44 sendbuff (nil) recvbuff 0x7f4fa2000000 count 133399883 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 44 sendbuff (nil) recvbuff 0x7f502c000000 count 111211444 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 44 sendbuff (nil) recvbuff 0x7f4fc1ce152c count 114125744 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 44 sendbuff (nil) recvbuff 0x7f504683ced0 count 114125744 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 45 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [106138029, 115502641]
+Rank 1: My expected receives (input_splits): [110438187, 115502641]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 46 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 47 sendbuff (nil) recvbuff 0x7f502c000000 count 110438187 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 47 sendbuff (nil) recvbuff 0x7f4fde000000 count 106138029 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 47 sendbuff (nil) recvbuff 0x7f5046549cac count 115502641 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 47 sendbuff (nil) recvbuff 0x7f4ff74e26b4 count 115502641 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 48 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [128712523, 129288505]
+Rank 1: My expected receives (input_splits): [124114420, 129288505]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 49 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 4a sendbuff (nil) recvbuff 0x7f4f24000000 count 124114420 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 4a sendbuff (nil) recvbuff 0x7f4f64000000 count 128712523 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 4a sendbuff (nil) recvbuff 0x7f4f419757d0 count 129288505 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 4a sendbuff (nil) recvbuff 0x7f4f82affd2c count 129288505 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 4b sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [129560968, 117032185]
+Rank 1: My expected receives (input_splits): [118010880, 117032185]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 4c sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 4d sendbuff (nil) recvbuff 0x7f4fde000000 count 118010880 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 4d sendbuff (nil) recvbuff 0x7f4fa2000000 count 129560968 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 4d sendbuff (nil) recvbuff 0x7f4ffa22d000 count 117032185 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 4d sendbuff (nil) recvbuff 0x7f4fc0e3c620 count 117032185 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 4e sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [126311431, 117893862]
+Rank 1: My expected receives (input_splits): [111137149, 117893862]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 4f sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 50 sendbuff (nil) recvbuff 0x7f502c000000 count 111137149 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 50 sendbuff (nil) recvbuff 0x7f5064000000 count 126311431 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 50 sendbuff (nil) recvbuff 0x7f50467f45f4 count 117893862 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 50 sendbuff (nil) recvbuff 0x7f50821d701c count 117893862 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 51 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [111939565, 130140805]
+Rank 1: My expected receives (input_splits): [113383386, 130140805]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 52 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 53 sendbuff (nil) recvbuff 0x7f5064000000 count 113383386 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 53 sendbuff (nil) recvbuff 0x7f4fa2000000 count 111939565 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 53 sendbuff (nil) recvbuff 0x7f507f085f68 count 130140805 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 53 sendbuff (nil) recvbuff 0x7f4fbcb03fb4 count 130140805 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 54 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [130008370, 124407720]
+Rank 1: My expected receives (input_splits): [106868650, 124407720]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 55 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 56 sendbuff (nil) recvbuff 0x7f502c000000 count 106868650 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 56 sendbuff (nil) recvbuff 0x7f4f64000000 count 130008370 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 56 sendbuff (nil) recvbuff 0x7f50457abea8 count 124407720 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 56 sendbuff (nil) recvbuff 0x7f4f82ff14c8 count 124407720 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 57 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [128643635, 123444371]
+Rank 1: My expected receives (input_splits): [131601271, 123444371]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 58 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 59 sendbuff (nil) recvbuff 0x7f4f64000000 count 131601271 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 59 sendbuff (nil) recvbuff 0x7f5064000000 count 128643635 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 59 sendbuff (nil) recvbuff 0x7f4f83604ddc count 123444371 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 59 sendbuff (nil) recvbuff 0x7f5082abc8cc count 123444371 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 5a sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [110860629, 118364116]
+Rank 1: My expected receives (input_splits): [128504277, 118364116]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 5b sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 5c sendbuff (nil) recvbuff 0x7f4fa2000000 count 128504277 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 5c sendbuff (nil) recvbuff 0x7f502c000000 count 110860629 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 5c sendbuff (nil) recvbuff 0x7f4fc0a34754 count 118364116 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 5c sendbuff (nil) recvbuff 0x7f50466e6554 count 118364116 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 5d sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [131008013, 127884231]
+Rank 1: My expected receives (input_splits): [115502961, 127884231]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 5e sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 5f sendbuff (nil) recvbuff 0x7f5064000000 count 115502961 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 5f sendbuff (nil) recvbuff 0x7f4f64000000 count 131008013 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 5f sendbuff (nil) recvbuff 0x7f507f89bdc4 count 127884231 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 5f sendbuff (nil) recvbuff 0x7f4f833c1834 count 127884231 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 60 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [130112510, 130347385]
+Rank 1: My expected receives (input_splits): [132360057, 130347385]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 61 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 62 sendbuff (nil) recvbuff 0x7f4ee4000000 count 132360057 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 62 sendbuff (nil) recvbuff 0x7f4f24000000 count 130112510 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 62 sendbuff (nil) recvbuff 0x7f4f038e9de4 count 130347385 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 62 sendbuff (nil) recvbuff 0x7f4f43056ff8 count 130347385 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 63 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [124877259, 130463772]
+Rank 1: My expected receives (input_splits): [132944879, 130463772]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 64 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 65 sendbuff (nil) recvbuff 0x7f4ea4000000 count 132944879 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 65 sendbuff (nil) recvbuff 0x7f4f64000000 count 124877259 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 65 sendbuff (nil) recvbuff 0x7f4ec3b24fbc count 130463772 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 65 sendbuff (nil) recvbuff 0x7f4f81c5e72c count 130463772 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 66 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [123664278, 125949022]
+Rank 1: My expected receives (input_splits): [130015464, 125949022]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 67 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 68 sendbuff (nil) recvbuff 0x7f4f64000000 count 130015464 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 68 sendbuff (nil) recvbuff 0x7f4fa2000000 count 123664278 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 68 sendbuff (nil) recvbuff 0x7f4f82ff83a0 count 125949022 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 68 sendbuff (nil) recvbuff 0x7f4fbf7bde58 count 125949022 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 69 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [108002119, 122747771]
+Rank 1: My expected receives (input_splits): [131091916, 122747771]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 6a sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 6b sendbuff (nil) recvbuff 0x7f4f24000000 count 131091916 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 6b sendbuff (nil) recvbuff 0x7f502c000000 count 108002119 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 6b sendbuff (nil) recvbuff 0x7f4f43413730 count 122747771 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 6b sendbuff (nil) recvbuff 0x7f5045bfed1c count 122747771 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 6c sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [130852595, 129799933]
+Rank 1: My expected receives (input_splits): [122022591, 129799933]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 6d sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 6e sendbuff (nil) recvbuff 0x7f5064000000 count 122022591 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 6e sendbuff (nil) recvbuff 0x7f4ee4000000 count 130852595 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 6e sendbuff (nil) recvbuff 0x7f508117aafc count 129799933 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 6e sendbuff (nil) recvbuff 0x7f4f03329bcc count 129799933 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 6f sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [108777285, 113418076]
+Rank 1: My expected receives (input_splits): [133832603, 113418076]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 70 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 71 sendbuff (nil) recvbuff 0x7f4fa2000000 count 133832603 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 71 sendbuff (nil) recvbuff 0x7f502c000000 count 108777285 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 71 sendbuff (nil) recvbuff 0x7f4fc1e87e6c count 113418076 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 71 sendbuff (nil) recvbuff 0x7f5045ef3d14 count 113418076 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 72 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [119186359, 123693419]
+Rank 1: My expected receives (input_splits): [114762490, 123693419]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 73 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 74 sendbuff (nil) recvbuff 0x7f4fde000000 count 114762490 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 74 sendbuff (nil) recvbuff 0x7f5064000000 count 119186359 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 74 sendbuff (nil) recvbuff 0x7f4ff95c8be8 count 123693419 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 74 sendbuff (nil) recvbuff 0x7f50806a8edc count 123693419 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 75 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [125332561, 116511372]
+Rank 1: My expected receives (input_splits): [117381860, 116511372]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 76 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 77 sendbuff (nil) recvbuff 0x7f502c000000 count 117381860 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 77 sendbuff (nil) recvbuff 0x7f4fa2000000 count 125332561 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 77 sendbuff (nil) recvbuff 0x7f5047fc6b90 count 116511372 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 77 sendbuff (nil) recvbuff 0x7f4fbfe1b144 count 116511372 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 78 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [114340518, 128218122]
+Rank 1: My expected receives (input_splits): [113250299, 128218122]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 79 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 7a sendbuff (nil) recvbuff 0x7f4fa2000000 count 113250299 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 7a sendbuff (nil) recvbuff 0x7f5064000000 count 114340518 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 7a sendbuff (nil) recvbuff 0x7f4fbd003fec count 128218122 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 7a sendbuff (nil) recvbuff 0x7f507f42ca98 count 128218122 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 7b sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [125862087, 128287097]
+Rank 1: My expected receives (input_splits): [121339657, 128287097]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 7c sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 7d sendbuff (nil) recvbuff 0x7f5064000000 count 121339657 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 7d sendbuff (nil) recvbuff 0x7f4f64000000 count 125862087 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 7d sendbuff (nil) recvbuff 0x7f5080edfc24 count 128287097 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 7d sendbuff (nil) recvbuff 0x7f4f8202031c count 128287097 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 7e sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [132083040, 132892945]
+Rank 1: My expected receives (input_splits): [118130511, 132892945]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 7f sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 80 sendbuff (nil) recvbuff 0x7f4f64000000 count 118130511 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 80 sendbuff (nil) recvbuff 0x7f4e64000000 count 132083040 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 80 sendbuff (nil) recvbuff 0x7f4f802a1d3c count 132892945 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 80 sendbuff (nil) recvbuff 0x7f4e837db580 count 132892945 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 81 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [121830915, 109624079]
+Rank 1: My expected receives (input_splits): [112578015, 109624079]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 82 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 83 sendbuff (nil) recvbuff 0x7f4fde000000 count 112578015 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 83 sendbuff (nil) recvbuff 0x7f502c000000 count 121830915 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 83 sendbuff (nil) recvbuff 0x7f4ff8d7377c count 109624079 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 83 sendbuff (nil) recvbuff 0x7f50490bf80c count 109624079 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 84 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [124591959, 127278306]
+Rank 1: My expected receives (input_splits): [119733206, 127278306]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 85 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 86 sendbuff (nil) recvbuff 0x7f4fa2000000 count 119733206 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 86 sendbuff (nil) recvbuff 0x7f5064000000 count 124591959 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 86 sendbuff (nil) recvbuff 0x7f4fbe8bef58 count 127278306 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 86 sendbuff (nil) recvbuff 0x7f5081b47d5c count 127278306 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 87 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [130910100, 131205111]
+Rank 1: My expected receives (input_splits): [117783179, 131205111]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 88 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 89 sendbuff (nil) recvbuff 0x7f5064000000 count 117783179 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 89 sendbuff (nil) recvbuff 0x7f4ee4000000 count 130910100 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 89 sendbuff (nil) recvbuff 0x7f508014ea2c count 131205111 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 89 sendbuff (nil) recvbuff 0x7f4f03361e50 count 131205111 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 8a sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [128503838, 128166779]
+Rank 1: My expected receives (input_splits): [131281285, 128166779]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 8b sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 8c sendbuff (nil) recvbuff 0x7f4f24000000 count 131281285 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 8c sendbuff (nil) recvbuff 0x7f4f64000000 count 128503838 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 8c sendbuff (nil) recvbuff 0x7f4f434cc614 count 128166779 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 8c sendbuff (nil) recvbuff 0x7f4f82a34078 count 128166779 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 8d sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [125247408, 107700213]
+Rank 1: My expected receives (input_splits): [116058535, 107700213]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 8e sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 8f sendbuff (nil) recvbuff 0x7f4fde000000 count 116058535 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 8f sendbuff (nil) recvbuff 0x7f502c000000 count 125247408 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 8f sendbuff (nil) recvbuff 0x7f4ff9aba69c count 107700213 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 8f sendbuff (nil) recvbuff 0x7f5049dc7ec0 count 107700213 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 90 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [125184223, 128847788]
+Rank 1: My expected receives (input_splits): [116116622, 128847788]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 91 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 92 sendbuff (nil) recvbuff 0x7f4fa2000000 count 116116622 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 92 sendbuff (nil) recvbuff 0x7f4f64000000 count 125184223 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 92 sendbuff (nil) recvbuff 0x7f4fbdaf3238 count 128847788 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 92 sendbuff (nil) recvbuff 0x7f4f81d8a37c count 128847788 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 93 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [128697756, 109460254]
+Rank 1: My expected receives (input_splits): [109641780, 109460254]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 94 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 95 sendbuff (nil) recvbuff 0x7f502c000000 count 109641780 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 95 sendbuff (nil) recvbuff 0x7f4fde000000 count 128697756 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 95 sendbuff (nil) recvbuff 0x7f50462400d0 count 109460254 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 95 sendbuff (nil) recvbuff 0x7f4ffcaf1670 count 109460254 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 96 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [134173210, 107951332]
+Rank 1: My expected receives (input_splits): [120927680, 107951332]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 97 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 98 sendbuff (nil) recvbuff 0x7f4fde000000 count 120927680 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 98 sendbuff (nil) recvbuff 0x7f4fa2000000 count 134173210 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 98 sendbuff (nil) recvbuff 0x7f4ffad4d700 count 107951332 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 98 sendbuff (nil) recvbuff 0x7f4fc1fd4868 count 107951332 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 99 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [118100239, 116781613]
+Rank 1: My expected receives (input_splits): [110685127, 116781613]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 9a sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 9b sendbuff (nil) recvbuff 0x7f502c000000 count 110685127 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 9b sendbuff (nil) recvbuff 0x7f5064000000 count 118100239 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 9b sendbuff (nil) recvbuff 0x7f504663af1c count 116781613 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 9b sendbuff (nil) recvbuff 0x7f508028443c count 116781613 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 9c sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [105806358, 123434057]
+Rank 1: My expected receives (input_splits): [128264791, 123434057]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 9d sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 9e sendbuff (nil) recvbuff 0x7f5064000000 count 128264791 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 9e sendbuff (nil) recvbuff 0x7f4fde000000 count 105806358 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 9e sendbuff (nil) recvbuff 0x7f508294a95c count 123434057 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 9e sendbuff (nil) recvbuff 0x7f4ff739e858 count 123434057 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 9f sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [113280133, 113316742]
+Rank 1: My expected receives (input_splits): [109077956, 113316742]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount a0 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount a1 sendbuff (nil) recvbuff 0x7f4fde000000 count 109077956 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount a1 sendbuff (nil) recvbuff 0x7f502c000000 count 113280133 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount a1 sendbuff (nil) recvbuff 0x7f4ff8019710 count 113316742 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount a1 sendbuff (nil) recvbuff 0x7f5047021214 count 113316742 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount a2 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [131453107, 133404988]
+Rank 1: My expected receives (input_splits): [108625635, 133404988]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount a3 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount a4 sendbuff (nil) recvbuff 0x7f4fa2000000 count 108625635 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount a4 sendbuff (nil) recvbuff 0x7f4e64000000 count 131453107 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount a4 sendbuff (nil) recvbuff 0x7f4fbbe5fb8c count 133404988 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount a4 sendbuff (nil) recvbuff 0x7f4e835742cc count 133404988 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount a5 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [107450153, 107029044]
+Rank 1: My expected receives (input_splits): [126524136, 107029044]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount a6 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount a7 sendbuff (nil) recvbuff 0x7f4fde000000 count 126524136 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount a7 sendbuff (nil) recvbuff 0x7f502c000000 count 107450153 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount a7 sendbuff (nil) recvbuff 0x7f4ffc2a6ba0 count 107029044 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount a7 sendbuff (nil) recvbuff 0x7f50459e3ca4 count 107029044 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount a8 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [108475643, 130496698]
+Rank 1: My expected receives (input_splits): [110782294, 130496698]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount a9 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount aa sendbuff (nil) recvbuff 0x7f5064000000 count 110782294 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount aa sendbuff (nil) recvbuff 0x7f4fa2000000 count 108475643 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount aa sendbuff (nil) recvbuff 0x7f507e699d58 count 130496698 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount aa sendbuff (nil) recvbuff 0x7f4fbbdcd3ec count 130496698 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount ab sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [127793618, 109327550]
+Rank 1: My expected receives (input_splits): [130018403, 109327550]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount ac sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount ad sendbuff (nil) recvbuff 0x7f4fa2000000 count 130018403 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount ad sendbuff (nil) recvbuff 0x7f4fde000000 count 127793618 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount ad sendbuff (nil) recvbuff 0x7f4fc0ffb18c count 109327550 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount ad sendbuff (nil) recvbuff 0x7f4ffc77e748 count 109327550 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount ae sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [124461107, 121454880]
+Rank 1: My expected receives (input_splits): [119825185, 121454880]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount af sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount b0 sendbuff (nil) recvbuff 0x7f4f64000000 count 119825185 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount b0 sendbuff (nil) recvbuff 0x7f5064000000 count 124461107 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount b0 sendbuff (nil) recvbuff 0x7f4f80918c84 count 121454880 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount b0 sendbuff (nil) recvbuff 0x7f5081ac80cc count 121454880 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount b1 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [126185631, 111544505]
+Rank 1: My expected receives (input_splits): [118941501, 111544505]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount b2 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount b3 sendbuff (nil) recvbuff 0x7f502c000000 count 118941501 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount b3 sendbuff (nil) recvbuff 0x7f4fde000000 count 126185631 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount b3 sendbuff (nil) recvbuff 0x7f50485b9cf4 count 111544505 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount b3 sendbuff (nil) recvbuff 0x7f4ffc15c27c count 111544505 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount b4 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [108856864, 131631396]
+Rank 1: My expected receives (input_splits): [126408410, 131631396]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount b5 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount b6 sendbuff (nil) recvbuff 0x7f4f64000000 count 126408410 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount b6 sendbuff (nil) recvbuff 0x7f4fa2000000 count 108856864 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount b6 sendbuff (nil) recvbuff 0x7f4f82235b68 count 131631396 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount b6 sendbuff (nil) recvbuff 0x7f4fbbf41880 count 131631396 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount b7 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [133490087, 115117844]
+Rank 1: My expected receives (input_splits): [134032351, 115117844]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount b8 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount b9 sendbuff (nil) recvbuff 0x7f4fa2000000 count 134032351 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount b9 sendbuff (nil) recvbuff 0x7f5064000000 count 133490087 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount b9 sendbuff (nil) recvbuff 0x7f4fc1f4af7c count 115117844 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount b9 sendbuff (nil) recvbuff 0x7f5083d3969c count 115117844 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount ba sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [133648499, 133594967]
+Rank 1: My expected receives (input_splits): [123360729, 133594967]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount bb sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount bc sendbuff (nil) recvbuff 0x7f4f64000000 count 123360729 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount bc sendbuff (nil) recvbuff 0x7f4e24000000 count 133648499 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount bc sendbuff (nil) recvbuff 0x7f4f81695764 count 133594967 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount bc sendbuff (nil) recvbuff 0x7f4e43dd41cc count 133594967 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount bd sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [120525911, 113270071]
+Rank 1: My expected receives (input_splits): [132086307, 113270071]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount be sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount bf sendbuff (nil) recvbuff 0x7f4fa2000000 count 132086307 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount bf sendbuff (nil) recvbuff 0x7f502c000000 count 120525911 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount bf sendbuff (nil) recvbuff 0x7f4fc17de88c count 113270071 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount bf sendbuff (nil) recvbuff 0x7f5048bc515c count 113270071 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount c0 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [111837793, 124072827]
+Rank 1: My expected receives (input_splits): [116653878, 124072827]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount c1 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount c2 sendbuff (nil) recvbuff 0x7f5064000000 count 116653878 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount c2 sendbuff (nil) recvbuff 0x7f4fde000000 count 111837793 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount c2 sendbuff (nil) recvbuff 0x7f507fcffcd8 count 124072827 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount c2 sendbuff (nil) recvbuff 0x7f4ff8aa0984 count 124072827 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount c3 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [118403313, 106221668]
+Rank 1: My expected receives (input_splits): [111223313, 106221668]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount c4 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount c5 sendbuff (nil) recvbuff 0x7f4fde000000 count 111223313 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount c5 sendbuff (nil) recvbuff 0x7f502c000000 count 118403313 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount c5 sendbuff (nil) recvbuff 0x7f4ff8848844 count 106221668 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount c5 sendbuff (nil) recvbuff 0x7f50483ac3c4 count 106221668 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount c6 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [121202697, 123695775]
+Rank 1: My expected receives (input_splits): [109702612, 123695775]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount c7 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount c8 sendbuff (nil) recvbuff 0x7f502c000000 count 109702612 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount c8 sendbuff (nil) recvbuff 0x7f4fa2000000 count 121202697 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount c8 sendbuff (nil) recvbuff 0x7f504627b750 count 123695775 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount c8 sendbuff (nil) recvbuff 0x7f4fbee5a024 count 123695775 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount c9 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [120644352, 134089652]
+Rank 1: My expected receives (input_splits): [126767942, 134089652]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount ca sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount cb sendbuff (nil) recvbuff 0x7f4f24000000 count 126767942 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount cb sendbuff (nil) recvbuff 0x7f4f64000000 count 120644352 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount cb sendbuff (nil) recvbuff 0x7f4f42394d18 count 134089652 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount cb sendbuff (nil) recvbuff 0x7f4f80c38c00 count 134089652 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount cc sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [126799163, 130112822]
+Rank 1: My expected receives (input_splits): [133639572, 130112822]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount cd sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount ce sendbuff (nil) recvbuff 0x7f4e64000000 count 133639572 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount ce sendbuff (nil) recvbuff 0x7f4ee4000000 count 126799163 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount ce sendbuff (nil) recvbuff 0x7f4e83dcb650 count 130112822 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount ce sendbuff (nil) recvbuff 0x7f4f023b34ec count 130112822 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount cf sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [122107083, 122538469]
+Rank 1: My expected receives (input_splits): [104982255, 122538469]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount d0 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount d1 sendbuff (nil) recvbuff 0x7f502c000000 count 104982255 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount d1 sendbuff (nil) recvbuff 0x7f4fa2000000 count 122107083 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount d1 sendbuff (nil) recvbuff 0x7f5045079bbc count 122538469 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount d1 sendbuff (nil) recvbuff 0x7f4fbf1cd32c count 122538469 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount d2 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [128290265, 113134784]
+Rank 1: My expected receives (input_splits): [129185758, 113134784]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount d3 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount d4 sendbuff (nil) recvbuff 0x7f4fa2000000 count 129185758 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount d4 sendbuff (nil) recvbuff 0x7f5064000000 count 128290265 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount d4 sendbuff (nil) recvbuff 0x7f4fc0ccdf78 count 113134784 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount d4 sendbuff (nil) recvbuff 0x7f5082963764 count 113134784 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount d5 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [108594123, 128674436]
+Rank 1: My expected receives (input_splits): [111732493, 128674436]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount d6 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount d7 sendbuff (nil) recvbuff 0x7f5064000000 count 111732493 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount d7 sendbuff (nil) recvbuff 0x7f4fde000000 count 108594123 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount d7 sendbuff (nil) recvbuff 0x7f507ea39c34 count 128674436 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount d7 sendbuff (nil) recvbuff 0x7f4ff7e40f2c count 128674436 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount d8 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [132143659, 133689786]
+Rank 1: My expected receives (input_splits): [108737235, 133689786]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount d9 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount da sendbuff (nil) recvbuff 0x7f4fa2000000 count 108737235 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount da sendbuff (nil) recvbuff 0x7f4e24000000 count 132143659 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount da sendbuff (nil) recvbuff 0x7f4fbbeccb4c count 133689786 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount da sendbuff (nil) recvbuff 0x7f4e438168ac count 133689786 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount db sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [116288948, 108343582]
+Rank 1: My expected receives (input_splits): [107331566, 108343582]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount dc sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount dd sendbuff (nil) recvbuff 0x7f4fde000000 count 107331566 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount dd sendbuff (nil) recvbuff 0x7f502c000000 count 116288948 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount dd sendbuff (nil) recvbuff 0x7f4ff796ffb8 count 108343582 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount dd sendbuff (nil) recvbuff 0x7f5047b9b6d0 count 108343582 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount de sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [126048188, 131085791]
+Rank 1: My expected receives (input_splits): [126483922, 131085791]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount df sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount e0 sendbuff (nil) recvbuff 0x7f4f24000000 count 126483922 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount e0 sendbuff (nil) recvbuff 0x7f4f64000000 count 126048188 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount e0 sendbuff (nil) recvbuff 0x7f4f4227f748 count 131085791 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount e0 sendbuff (nil) recvbuff 0x7f4f820d5ef0 count 131085791 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount e1 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [118027076, 117691618]
+Rank 1: My expected receives (input_splits): [114697309, 117691618]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount e2 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount e3 sendbuff (nil) recvbuff 0x7f502c000000 count 114697309 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount e3 sendbuff (nil) recvbuff 0x7f4fde000000 count 118027076 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount e3 sendbuff (nil) recvbuff 0x7f5047589174 count 117691618 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount e3 sendbuff (nil) recvbuff 0x7f4ffa23cd10 count 117691618 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount e4 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [107973668, 114812571]
+Rank 1: My expected receives (input_splits): [115950218, 114812571]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount e5 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount e6 sendbuff (nil) recvbuff 0x7f4fde000000 count 115950218 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount e6 sendbuff (nil) recvbuff 0x7f4fa2000000 count 107973668 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount e6 sendbuff (nil) recvbuff 0x7f4ff9a50a28 count 114812571 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount e6 sendbuff (nil) recvbuff 0x7f4fbbbe3090 count 114812571 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount e7 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [127725020, 107291580]
+Rank 1: My expected receives (input_splits): [128225613, 107291580]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount e8 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount e9 sendbuff (nil) recvbuff 0x7f4fa2000000 count 128225613 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount e9 sendbuff (nil) recvbuff 0x7f5064000000 count 127725020 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount e9 sendbuff (nil) recvbuff 0x7f4fc0924534 count 107291580 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount e9 sendbuff (nil) recvbuff 0x7f508273b770 count 107291580 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount ea sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [120787027, 117782469]
+Rank 1: My expected receives (input_splits): [106578877, 117782469]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount eb sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount ec sendbuff (nil) recvbuff 0x7f502c000000 count 106578877 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount ec sendbuff (nil) recvbuff 0x7f4f64000000 count 120787027 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount ec sendbuff (nil) recvbuff 0x7f5045690ef4 count 117782469 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount ec sendbuff (nil) recvbuff 0x7f4f80cc414c count 117782469 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount ed sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [121985094, 122381036]
+Rank 1: My expected receives (input_splits): [108036998, 122381036]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount ee sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount ef sendbuff (nil) recvbuff 0x7f4fde000000 count 108036998 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount ef sendbuff (nil) recvbuff 0x7f4fa2000000 count 121985094 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount ef sendbuff (nil) recvbuff 0x7f4ff7c20e18 count 122381036 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount ef sendbuff (nil) recvbuff 0x7f4fbf156118 count 122381036 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount f0 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [109313680, 108430626]
+Rank 1: My expected receives (input_splits): [116426910, 108430626]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount f1 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount f2 sendbuff (nil) recvbuff 0x7f4fa2000000 count 116426910 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount f2 sendbuff (nil) recvbuff 0x7f502c000000 count 109313680 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount f2 sendbuff (nil) recvbuff 0x7f4fbdc22278 count 108430626 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount f2 sendbuff (nil) recvbuff 0x7f50460ffa40 count 108430626 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount f3 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [132688566, 108431018]
+Rank 1: My expected receives (input_splits): [106976839, 108431018]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount f4 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount f5 sendbuff (nil) recvbuff 0x7f502c000000 count 106976839 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount f5 sendbuff (nil) recvbuff 0x7f5064000000 count 132688566 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount f5 sendbuff (nil) recvbuff 0x7f504581591c count 108431018 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount f5 sendbuff (nil) recvbuff 0x7f5083a2aad8 count 108431018 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount f6 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [123961181, 131995057]
+Rank 1: My expected receives (input_splits): [115739482, 131995057]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount f7 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount f8 sendbuff (nil) recvbuff 0x7f4fa2000000 count 115739482 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount f8 sendbuff (nil) recvbuff 0x7f4f64000000 count 123961181 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount f8 sendbuff (nil) recvbuff 0x7f4fbd982d68 count 131995057 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount f8 sendbuff (nil) recvbuff 0x7f4f818dfd74 count 131995057 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount f9 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [110530217, 125890079]
+Rank 1: My expected receives (input_splits): [112563562, 125890079]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount fa sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount fb sendbuff (nil) recvbuff 0x7f5064000000 count 112563562 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount fb sendbuff (nil) recvbuff 0x7f4fde000000 count 110530217 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount fb sendbuff (nil) recvbuff 0x7f507ed655a8 count 125890079 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount fb sendbuff (nil) recvbuff 0x7f4ff85a3aa4 count 125890079 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount fc sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [116201278, 131405151]
+Rank 1: My expected receives (input_splits): [122134814, 131405151]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount fd sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount fe sendbuff (nil) recvbuff 0x7f4f64000000 count 122134814 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount fe sendbuff (nil) recvbuff 0x7f4fa2000000 count 116201278 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount fe sendbuff (nil) recvbuff 0x7f4f811e8478 count 131405151 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount fe sendbuff (nil) recvbuff 0x7f4fbdb45cf8 count 131405151 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount ff sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [128892669, 108860887]
+Rank 1: My expected receives (input_splits): [130710688, 108860887]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 100 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 101 sendbuff (nil) recvbuff 0x7f4fa2000000 count 130710688 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 101 sendbuff (nil) recvbuff 0x7f4fde000000 count 128892669 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 101 sendbuff (nil) recvbuff 0x7f4fc129f280 count 108860887 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 101 sendbuff (nil) recvbuff 0x7f4ffcbafbf4 count 108860887 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 102 sendbuff 0x7f50fa200200 recvbuff 0x7f50fa200200 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [113566066, 121410064]
+Rank 1: My expected receives (input_splits): [115212030, 121410064]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 103 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 104 sendbuff (nil) recvbuff 0x7f4fde000000 count 115212030 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 104 sendbuff (nil) recvbuff 0x7f5064000000 count 113566066 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 104 sendbuff (nil) recvbuff 0x7f4ff977fbf8 count 121410064 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 104 sendbuff (nil) recvbuff 0x7f507f1385c8 count 121410064 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Broadcast: opCount 105 sendbuff 0x7f50fa200000 recvbuff 0x7f50fa200000 count 4 datatype 4 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+Rank 1: My planned sends (output_splits): [116721343, 119504959]
+Rank 1: My expected receives (input_splits): [106780569, 119504959]
+gpu14:327393:327393 [0] NCCL INFO AllReduce: opCount 106 sendbuff 0x7f50fa200400 recvbuff 0x7f50fa200400 count 1 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 107 sendbuff (nil) recvbuff 0x7f502c000000 count 106780569 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 107 sendbuff (nil) recvbuff 0x7f4fa2000000 count 116721343 datatype 7 op 0 root 0 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Send: opCount 107 sendbuff (nil) recvbuff 0x7f5045755e64 count 119504959 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:327393 [0] NCCL INFO Recv: opCount 107 sendbuff (nil) recvbuff 0x7f4fbdd41afc count 119504959 datatype 7 op 0 root 1 comm 0x35ba9170 [nranks=2] stream 0x353791e0
+gpu14:327393:329809 [0] NCCL INFO socketProgressOpt: abort called
+gpu14:327393:329809 [0] NCCL INFO misc/socket.cc:64 -> 3
+gpu14:327393:329809 [0] NCCL INFO misc/socket.cc:80 -> 3
+gpu14:327393:329809 [0] NCCL INFO misc/socket.cc:829 -> 3
+gpu14:327393:327624 [0] NCCL INFO socketProgressOpt: abort called
+gpu14:327393:327624 [0] NCCL INFO misc/socket.cc:881 -> 3
+gpu14:327393:327625 [0] NCCL INFO [Proxy Service UDS] exit: stop 1 abortFlag 1
+gpu14:327393:329809 [0] NCCL INFO comm 0x35ba9170 rank 1 nranks 2 cudaDev 0 busId 1b000 - Abort COMPLETE

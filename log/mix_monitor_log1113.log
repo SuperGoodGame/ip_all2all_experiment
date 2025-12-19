@@ -1,0 +1,1417 @@
+==========================================
+主机 A (节点 0) 启动配置
+==========================================
+分布式配置:
+  MASTER_ADDR: 10.0.14.1
+  MASTER_PORT: 29500
+  NODE_RANK: 0
+  NNODES: 2
+  NPROC_PER_NODE: 2
+  WORLD_SIZE: 4
+
+Mooncake 配置:
+  MASTER_SERVER: 10.0.14.1:50052
+  MC_METADATA_SERVER: http://10.0.14.1:8080/metadata
+  PROTOCOL: rdma
+  LOCAL_HOSTNAME: 10.0.14.1
+  RUN_DURATION: 60
+==========================================
+
+检查 Mooncake master server...
+✅ Mooncake master server 运行正常
+
+准备启动... (3秒后开始)
+W1113 14:49:08.372000 3424940 site-packages/torch/distributed/run.py:766] 
+W1113 14:49:08.372000 3424940 site-packages/torch/distributed/run.py:766] *****************************************
+W1113 14:49:08.372000 3424940 site-packages/torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1113 14:49:08.372000 3424940 site-packages/torch/distributed/run.py:766] *****************************************
+================================================================================
+Mixed All2All and KV Cache Test with RDMA Traffic Monitor
+================================================================================
+================================================================================
+Mixed All2All and KV Cache Test with RDMA Traffic Monitor
+================================================================================
+[Main-0] Distributed setup complete: rank=0/4, device=cuda:0
+RdmaTrafficMonitorClient connected
+[Main-0] Connected to monitor: 4 RDMA devices detected
+[Main-0]   Device 0: rocep62s0f1
+[Main-0]   Device 1: rocep26s0f0
+[Main-0]   Device 2: rocep62s0f0
+[Main-0]   Device 3: rocep26s0f1
+[Main-0] Starting worker threads...
+[All2All-0] Worker started
+[All2All-0] Using RDMA device 0: rocep62s0f1
+[KV-0] Setting up MooncakeConnector...
+[KV-0] Using RDMA device 1: rocep26s0f0 for Mooncake[Monitor-0] Reporter started (interval=5s)
+[Main-0] Running for 60 seconds...
+
+[32;20m[2025-11-13 14:50:22,017] LMCache INFO:[0m Initializing LRUCachePolicy [3m(lru.py:20:lmcache.v1.storage_backend.cache_policy.lru)[0m
+[32;20m[2025-11-13 14:50:22,017] LMCache INFO:[0m NUMA mapping None [3m(local_cpu_backend.py:278:lmcache.v1.storage_backend.local_cpu_backend)[0m
+[Main-1] Distributed setup complete: rank=1/4, device=cuda:1
+RdmaTrafficMonitorClient connected
+[Main-1] Connected to monitor: 4 RDMA devices detected
+[Main-1]   Device 0: rocep62s0f1
+[Main-1]   Device 1: rocep26s0f0
+[Main-1]   Device 2: rocep62s0f0
+[Main-1]   Device 3: rocep26s0f1
+[Main-1] Starting worker threads...
+[All2All-1] Worker started
+[All2All-1] Using RDMA device 1: rocep26s0f0
+[KV-1] Setting up MooncakeConnector...
+[KV-1] Using RDMA device 1: rocep26s0f0 for Mooncake
+[Monitor-1] Reporter started (interval=5s)[Main-1] Running for 60 seconds...
+[32;20m[2025-11-13 14:50:22,322] LMCache INFO:[0m Initializing LRUCachePolicy [3m(lru.py:20:lmcache.v1.storage_backend.cache_policy.lru)[0m
+[32;20m[2025-11-13 14:50:22,322] LMCache INFO:[0m NUMA mapping None [3m(local_cpu_backend.py:278:lmcache.v1.storage_backend.local_cpu_backend)[0m
+
+[32;20m[2025-11-13 14:50:24,576] LMCache INFO:[0m Mooncake Configuration loaded. config: MooncakeStoreConfig(local_hostname='10.0.14.1', metadata_server='http://10.0.14.1:8080/metadata', global_segment_size=3355443200, local_buffer_size=536870912, protocol='rdma', device_name='', master_server_address='10.0.14.1:50052', transfer_timeout=5, storage_root_dir='', prefer_local_alloc=False) [3m(mooncakestore_connector.py:128:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-13 14:50:24,576] LMCache INFO:[0m Setting up Mooncake store with parameters: [3m(mooncakestore_connector.py:140:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-13 14:50:24,576] LMCache INFO:[0m   local_hostname: 10.0.14.1 [3m(mooncakestore_connector.py:141:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-13 14:50:24,576] LMCache INFO:[0m   metadata_server: http://10.0.14.1:8080/metadata [3m(mooncakestore_connector.py:142:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-13 14:50:24,576] LMCache INFO:[0m   global_segment_size: 3355443200 [3m(mooncakestore_connector.py:143:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-13 14:50:24,576] LMCache INFO:[0m   local_buffer_size: 536870912 [3m(mooncakestore_connector.py:144:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-13 14:50:24,576] LMCache INFO:[0m   protocol: rdma [3m(mooncakestore_connector.py:145:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-13 14:50:24,576] LMCache INFO:[0m   device_name:  [3m(mooncakestore_connector.py:146:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-13 14:50:24,576] LMCache INFO:[0m   master_server_address: 10.0.14.1:50052 [3m(mooncakestore_connector.py:147:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1113 14:50:24.576922 3425802 client_metric.cpp:76] Client metrics enabled (default enabled)
+I1113 14:50:24.577224 3425802 transfer_engine.cpp:488] Metrics reporting is disabled (set MC_TE_METRIC=1 to enable)
+I1113 14:50:24.577400 3425802 client.cpp:46] client_id=16519621207050008482-6512273852704252058
+I1113 14:50:24.577411 3425802 client.cpp:54] Client metrics enabled but reporting disabled (interval=0)
+I1113 14:50:24.579560 3425802 client.cpp:370] Storage root directory is not set. persisting data is disabled.
+I1113 14:50:24.579635 3425802 client.cpp:246] Set auto discovery ON by default for RDMA protocol, since no device names provided
+I1113 14:50:24.579665 3425802 transfer_engine.cpp:91] Transfer Engine parseHostNameWithPort. server_name: 10.0.14.1 port: 12878
+I1113 14:50:24.581827 3425802 transfer_metadata_plugin.cpp:1100] Found active interface eno1 with IP 192.168.1.246
+I1113 14:50:24.581869 3425802 transfer_metadata_plugin.cpp:1100] Found active interface rdma0 with IP 10.0.14.1
+I1113 14:50:24.581887 3425802 transfer_metadata_plugin.cpp:1100] Found active interface rdma2 with IP 10.2.14.1
+I1113 14:50:24.581899 3425802 transfer_metadata_plugin.cpp:1089] Skipping interface docker0 (not UP or not RUNNING)
+I1113 14:50:24.581913 3425802 transfer_metadata_plugin.cpp:1100] Found active interface flannel.1 with IP 10.244.1.0
+I1113 14:50:24.581928 3425802 transfer_metadata_plugin.cpp:1100] Found active interface cni0 with IP 10.244.1.1
+I1113 14:50:24.581977 3425802 transfer_engine.cpp:146] Transfer Engine RPC using new RPC mapping, listening on 192.168.1.246:15215
+I1113 14:50:24.583281 3425802 transfer_engine.cpp:185] Auto-discovering topology...
+I1113 14:50:24.589496 3425802 transfer_engine.cpp:200] Topology discovery complete. Found 4 HCAs.
+I1113 14:50:24.597841 3425802 rdma_context.cpp:513] Find best gid index: 3 on rocep26s0f0/
+I1113 14:50:24.599812 3425802 rdma_context.cpp:133] RDMA device: rocep26s0f0, LID: 0, GID: (GID_Index 3) 00:00:00:00:00:00:00:00:00:00:ff:ff:0a:00:0e:01
+W1113 14:50:24.603981 3425802 rdma_context.cpp:455] Device rocep26s0f1 port not active
+E1113 14:50:24.604455 3425802 rdma_context.cpp:74] Failed to open device rocep26s0f1 on port  with GID 0
+W1113 14:50:24.604480 3425802 rdma_transport.cpp:559] Disable device rocep26s0f1
+I1113 14:50:24.610738 3425802 rdma_context.cpp:513] Find best gid index: 3 on rocep62s0f0/
+I1113 14:50:24.612426 3425802 rdma_context.cpp:133] RDMA device: rocep62s0f0, LID: 0, GID: (GID_Index 3) 00:00:00:00:00:00:00:00:00:00:ff:ff:0a:02:0e:01
+W1113 14:50:24.643168 3425802 rdma_context.cpp:455] Device rocep62s0f1 port not active
+E1113 14:50:24.643574 3425802 rdma_context.cpp:74] Failed to open device rocep62s0f1 on port  with GID 0
+W1113 14:50:24.643595 3425802 rdma_transport.cpp:559] Disable device rocep62s0f1
+RdmaTrafficMonitorClient connected
+I1113 14:50:24.644228 3425802 rdma_transport.cpp:96] [Monitor] Connected to traffic monitor successfully
+I1113 14:50:24.644236 3425802 multi_transport.cpp:256] Successfully installed transport: rdma
+I1113 14:50:24.644243 3425802 client.cpp:263] Transfer engine auto discovery is enabled for protocol: rdma
+[32;20m[2025-11-13 14:50:24,739] LMCache INFO:[0m Mooncake Configuration loaded. config: MooncakeStoreConfig(local_hostname='10.0.14.1', metadata_server='http://10.0.14.1:8080/metadata', global_segment_size=3355443200, local_buffer_size=536870912, protocol='rdma', device_name='', master_server_address='10.0.14.1:50052', transfer_timeout=5, storage_root_dir='', prefer_local_alloc=False) [3m(mooncakestore_connector.py:128:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-13 14:50:24,739] LMCache INFO:[0m Setting up Mooncake store with parameters: [3m(mooncakestore_connector.py:140:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-13 14:50:24,739] LMCache INFO:[0m   local_hostname: 10.0.14.1 [3m(mooncakestore_connector.py:141:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-13 14:50:24,739] LMCache INFO:[0m   metadata_server: http://10.0.14.1:8080/metadata [3m(mooncakestore_connector.py:142:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-13 14:50:24,739] LMCache INFO:[0m   global_segment_size: 3355443200 [3m(mooncakestore_connector.py:143:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-13 14:50:24,739] LMCache INFO:[0m   local_buffer_size: 536870912 [3m(mooncakestore_connector.py:144:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-13 14:50:24,739] LMCache INFO:[0m   protocol: rdma [3m(mooncakestore_connector.py:145:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-13 14:50:24,739] LMCache INFO:[0m   device_name:  [3m(mooncakestore_connector.py:146:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-13 14:50:24,739] LMCache INFO:[0m   master_server_address: 10.0.14.1:50052 [3m(mooncakestore_connector.py:147:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1113 14:50:24.739943 3425809 client_metric.cpp:76] Client metrics enabled (default enabled)
+I1113 14:50:24.740285 3425809 transfer_engine.cpp:488] Metrics reporting is disabled (set MC_TE_METRIC=1 to enable)
+I1113 14:50:24.740486 3425809 client.cpp:46] client_id=164816297167278738-3184689047904384681
+I1113 14:50:24.740496 3425809 client.cpp:54] Client metrics enabled but reporting disabled (interval=0)
+I1113 14:50:24.742332 3425809 client.cpp:370] Storage root directory is not set. persisting data is disabled.
+I1113 14:50:24.742344 3425809 client.cpp:246] Set auto discovery ON by default for RDMA protocol, since no device names provided
+I1113 14:50:24.742357 3425809 transfer_engine.cpp:91] Transfer Engine parseHostNameWithPort. server_name: 10.0.14.1 port: 13966
+I1113 14:50:24.743903 3425809 transfer_metadata_plugin.cpp:1100] Found active interface eno1 with IP 192.168.1.246
+I1113 14:50:24.743920 3425809 transfer_metadata_plugin.cpp:1100] Found active interface rdma0 with IP 10.0.14.1
+I1113 14:50:24.743937 3425809 transfer_metadata_plugin.cpp:1100] Found active interface rdma2 with IP 10.2.14.1
+I1113 14:50:24.743940 3425809 transfer_metadata_plugin.cpp:1089] Skipping interface docker0 (not UP or not RUNNING)
+I1113 14:50:24.743944 3425809 transfer_metadata_plugin.cpp:1100] Found active interface flannel.1 with IP 10.244.1.0
+I1113 14:50:24.743948 3425809 transfer_metadata_plugin.cpp:1100] Found active interface cni0 with IP 10.244.1.1
+I1113 14:50:24.743964 3425809 transfer_engine.cpp:146] Transfer Engine RPC using new RPC mapping, listening on 192.168.1.246:16758
+I1113 14:50:24.744786 3425809 transfer_engine.cpp:185] Auto-discovering topology...
+I1113 14:50:24.750908 3425809 transfer_engine.cpp:200] Topology discovery complete. Found 4 HCAs.
+I1113 14:50:24.757762 3425809 rdma_context.cpp:513] Find best gid index: 3 on rocep26s0f0/
+I1113 14:50:24.759035 3425809 rdma_context.cpp:133] RDMA device: rocep26s0f0, LID: 0, GID: (GID_Index 3) 00:00:00:00:00:00:00:00:00:00:ff:ff:0a:00:0e:01
+W1113 14:50:24.782244 3425809 rdma_context.cpp:455] Device rocep26s0f1 port not active
+E1113 14:50:24.782711 3425809 rdma_context.cpp:74] Failed to open device rocep26s0f1 on port  with GID 0
+W1113 14:50:24.782760 3425809 rdma_transport.cpp:559] Disable device rocep26s0f1
+I1113 14:50:24.788985 3425809 rdma_context.cpp:513] Find best gid index: 3 on rocep62s0f0/
+I1113 14:50:24.790282 3425809 rdma_context.cpp:133] RDMA device: rocep62s0f0, LID: 0, GID: (GID_Index 3) 00:00:00:00:00:00:00:00:00:00:ff:ff:0a:02:0e:01
+W1113 14:50:24.851249 3425809 rdma_context.cpp:455] Device rocep62s0f1 port not active
+E1113 14:50:24.851764 3425809 rdma_context.cpp:74] Failed to open device rocep62s0f1 on port  with GID 0
+W1113 14:50:24.851823 3425809 rdma_transport.cpp:559] Disable device rocep62s0f1
+RdmaTrafficMonitorClient connected
+I1113 14:50:24.852651 3425809 rdma_transport.cpp:96] [Monitor] Connected to traffic monitor successfully
+I1113 14:50:24.852659 3425809 multi_transport.cpp:256] Successfully installed transport: rdma
+I1113 14:50:24.852667 3425809 client.cpp:263] Transfer engine auto discovery is enabled for protocol: rdma
+I1113 14:50:24.912781 3425802 pybind_client.cpp:217] Mounting segment: 3355443200 bytes, 3355443200 of 3355443200
+I1113 14:50:24.912874 3425802 pybind_client.cpp:221] finish allocate_buffer_allocator_memory
+I1113 14:50:25.145970 3425809 pybind_client.cpp:217] Mounting segment: 3355443200 bytes, 3355443200 of 3355443200
+I1113 14:50:25.146047 3425809 pybind_client.cpp:221] finish allocate_buffer_allocator_memory
+[32;20m[2025-11-13 14:50:26,232] LMCache INFO:[0m Mooncake store setup completed successfully [3m(mooncakestore_connector.py:158:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-13 14:50:26,407] LMCache INFO:[0m Mooncake store setup completed successfully [3m(mooncakestore_connector.py:158:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-13 14:50:26,557] LMCache INFO:[0m Registered: 0x7f9f62000000, 5368709120 bytes [3m(mooncakestore_connector.py:212:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-13 14:50:26,557] LMCache INFO:[0m MooncakeConnector initialized successfully. [3m(mooncakestore_connector.py:182:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-13 14:50:26,558] LMCache INFO:[0m init remote connector metadata info, shape: torch.Size([2, 32, 256, 1024]), dtype: torch.float16, fmt: MemoryFormat.KV_2LTD, full chunk size: 33554432, single token size: 131072 [3m(base_connector.py:67:lmcache.v1.storage_backend.connector.base_connector)[0m
+[32;20m[2025-11-13 14:50:26,558] LMCache INFO:[0m MooncakeConnector using optimized mode [3m(mooncakestore_connector.py:193:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[KV-0] MooncakeConnector setup completed
+[KV-0] Worker started
+daole put lmcache before check metadata handling mode
+W1113 14:50:26.632407 3426096 transfer_task.cpp:392] WRITE
+W1113 14:50:26.632476 3426096 transfer_task.cpp:589] local_ep=10.0.14.1:12878
+W1113 14:50:26.632490 3426096 transfer_task.cpp:591] h.transport_endpoint_=10.0.14.1:13966
+I1113 14:50:26.633687 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.633800 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.633819 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.633836 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.633850 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.633864 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.633908 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.633924 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.633937 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.633951 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.633966 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.633981 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.633996 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.634011 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.634024 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.634038 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.634052 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.634065 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.634080 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.634094 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.634109 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.634122 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.634136 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.634150 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.634164 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.634178 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.634192 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.634207 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.634222 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.634235 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.634249 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.634263 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.634277 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.641748 3425912 worker_pool.cpp:244] daole performPostSend, endpoint=10.0.14.1:13966@rocep26s0f0, connected=0, active=1
+I1113 14:50:26.641798 3425912 worker_pool.cpp:248] Worker[0]: Endpoint not connected, calling setupConnectionsByActive for 10.0.14.1:13966@rocep26s0f0
+I1113 14:50:26.641810 3425912 rdma_endpoint.cpp:114] setupConnectionsByActive10.0.14.1:13966@rocep26s0f0
+I1113 14:50:26.641819 3425912 rdma_endpoint.cpp:116] setupConnectionsByActive210.0.14.1:13966@rocep26s0f0
+I1113 14:50:26.641831 3425912 rdma_endpoint.cpp:135] setupConnectionsByActive310.0.14.1:13966@rocep26s0f0
+I1113 14:50:26.641844 3425912 rdma_endpoint.cpp:147] setupConnectionsByActive4: calling sendHandshake, peer_nic_path=10.0.14.1:13966@rocep26s0f0, peer_server_name=10.0.14.1:13966, local_desc.local_nic_path=10.0.14.1:12878@rocep26s0f0, local_desc.peer_nic_path=10.0.14.1:13966@rocep26s0f0, local_desc.qp_num.size=2
+I1113 14:50:26.641855 3425912 transfer_metadata.cpp:713] sendHandshake: peer_server_name=10.0.14.1:13966
+I1113 14:50:26.641865 3425912 transfer_metadata.cpp:659] getRpcMetaEntry: not in cache, server_name=10.0.14.1:13966, p2p_mode=0
+I1113 14:50:26.642742 3425912 transfer_metadata.cpp:675] getRpcMetaEntry: got from metadata server, ip=192.168.1.246, port=16758
+I1113 14:50:26.642784 3425912 transfer_metadata.cpp:678] getRpcMetaEntry: caching result, server_name=10.0.14.1:13966, ip=192.168.1.246, port=16758
+I1113 14:50:26.642798 3425912 transfer_metadata.cpp:719] sendHandshake: will connect to 192.168.1.246:16758
+I1113 14:50:26.642817 3425912 transfer_metadata.cpp:723] sendHandshake: calling handshake_plugin_->send()...
+I1113 14:50:26.654059 3425912 transfer_metadata.cpp:726] sendHandshake: handshake_plugin_->send() returned: 0
+I1113 14:50:26.654100 3425912 rdma_endpoint.cpp:156] sendHandshake returned normally: rc=0, peer_nic_path=10.0.14.1:13966@rocep26s0f0
+I1113 14:50:26.654109 3425912 rdma_endpoint.cpp:178] Checking peer_desc.reply_msg, empty=1
+I1113 14:50:26.654116 3425912 rdma_endpoint.cpp:186] setupConnectionsByActive510.0.14.1:13966@rocep26s0f0
+I1113 14:50:26.654124 3425912 rdma_endpoint.cpp:197] OK request  local.local_nic_path: 10.0.14.1:12878@rocep26s0f0, local.peer_nic_path: 10.0.14.1:13966@rocep26s0f0, peer.local_nic_path: 10.0.14.1:13966@rocep26s0f0, peer.peer_nic_path: 10.0.14.1:12878@rocep26s0f0
+I1113 14:50:26.654130 3425912 rdma_endpoint.cpp:204] setupConnectionsByActive610.0.14.1:13966@rocep26s0f0
+I1113 14:50:26.655951 3425912 worker_pool.cpp:250] Worker[0]: setupConnectionsByActive returned: 0
+I1113 14:50:26.655963 3425912 worker_pool.cpp:273] Worker[0]: Submitting 32 slices to endpoint 10.0.14.1:13966@rocep26s0f0 (total submitted: 1)
+W1113 14:50:26.656523 3426096 client.cpp:714] Put time: 24165 us
+[32;20m[2025-11-13 14:50:26,657] LMCache INFO:[0m Put time for key KV_2LTD@test_model@4@0@2247b354d28bdaae: 26647 us [3m(mooncakestore_connector.py:446:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[KV-0] Put iteration 0: key=KV_2LTD@test_model@4@0@2247b354d28bdaae..., size=2.00MB, time=26.98ms
+W1113 14:50:26.659017 3426096 transfer_task.cpp:394] READ
+W1113 14:50:26.659067 3426096 transfer_task.cpp:589] local_ep=10.0.14.1:12878
+W1113 14:50:26.659082 3426096 transfer_task.cpp:591] h.transport_endpoint_=10.0.14.1:13966
+I1113 14:50:26.659113 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659157 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659164 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659170 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659176 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659181 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659186 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659193 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659197 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659202 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659207 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659212 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659219 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659224 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659228 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659233 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659238 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659243 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659261 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659266 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659271 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659276 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659281 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659287 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659292 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659297 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659302 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659308 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659313 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659318 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659324 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659329 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659334 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:26.659456 3425912 worker_pool.cpp:244] daole performPostSend, endpoint=10.0.14.1:13966@rocep26s0f0, connected=1, active=1
+I1113 14:50:26.659504 3425912 worker_pool.cpp:268] Worker[0]: Endpoint already connected: 10.0.14.1:13966@rocep26s0f0
+I1113 14:50:26.659520 3425912 worker_pool.cpp:273] Worker[0]: Submitting 32 slices to endpoint 10.0.14.1:13966@rocep26s0f0 (total submitted: 2)
+[KV-0] Get iteration 0: time=2.19ms
+[32;20m[2025-11-13 14:50:26,695] LMCache INFO:[0m Registered: 0x7f74a6000000, 5368709120 bytes [3m(mooncakestore_connector.py:212:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-13 14:50:26,695] LMCache INFO:[0m MooncakeConnector initialized successfully. [3m(mooncakestore_connector.py:182:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-13 14:50:26,696] LMCache INFO:[0m init remote connector metadata info, shape: torch.Size([2, 32, 256, 1024]), dtype: torch.float16, fmt: MemoryFormat.KV_2LTD, full chunk size: 33554432, single token size: 131072 [3m(base_connector.py:67:lmcache.v1.storage_backend.connector.base_connector)[0m
+[32;20m[2025-11-13 14:50:26,696] LMCache INFO:[0m MooncakeConnector using optimized mode [3m(mooncakestore_connector.py:193:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[KV-1] MooncakeConnector setup completed
+[KV-1] Worker started
+daole put lmcache before check metadata handling mode
+W1113 14:50:26.778893 3426097 transfer_task.cpp:392] WRITE
+W1113 14:50:26.778924 3426097 transfer_task.cpp:589] local_ep=10.0.14.1:13966
+W1113 14:50:26.778930 3426097 transfer_task.cpp:591] h.transport_endpoint_=10.0.14.1:13966
+W1113 14:50:26.779244 3426097 client.cpp:714] Put time: 383 us
+[32;20m[2025-11-13 14:50:26,780] LMCache INFO:[0m Put time for key KV_2LTD@test_model@4@1@f2693af35652cbb: 3025 us [3m(mooncakestore_connector.py:446:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[KV-1] Put iteration 0: key=KV_2LTD@test_model@4@1@f2693af35652cbb..., size=2.00MB, time=3.50ms
+W1113 14:50:26.781713 3426097 transfer_task.cpp:394] READ
+W1113 14:50:26.781728 3426097 transfer_task.cpp:589] local_ep=10.0.14.1:13966
+W1113 14:50:26.781733 3426097 transfer_task.cpp:591] h.transport_endpoint_=10.0.14.1:13966
+[KV-1] Get iteration 0: time=1.89ms
+
+================================================================================
+[Monitor-0] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=    536.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=    885.99 GB, Rate=   0.018 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23818.02 GB, Rate=   0.018 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+
+================================================================================
+[Monitor-1] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=    536.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=    885.99 GB, Rate=   0.000 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23818.02 GB, Rate=   0.000 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+
+================================================================================
+[Monitor-0] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=    536.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=    885.99 GB, Rate=   0.000 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23818.02 GB, Rate=   0.000 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+
+================================================================================
+[Monitor-1] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=    536.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=    885.99 GB, Rate=   0.000 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23818.02 GB, Rate=   0.000 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+daole put lmcache before check metadata handling mode
+W1113 14:50:36.741454 3426096 transfer_task.cpp:392] WRITE
+W1113 14:50:36.741559 3426096 transfer_task.cpp:589] local_ep=10.0.14.1:12878
+W1113 14:50:36.741576 3426096 transfer_task.cpp:591] h.transport_endpoint_=10.0.13.1:13311
+I1113 14:50:36.741665 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.741714 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.741739 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.741753 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.741768 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.741781 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.741796 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.741809 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.741823 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.741837 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.741853 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.741868 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.741881 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.741895 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.741909 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.741922 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.741936 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.741950 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.741964 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.741978 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.741993 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.742007 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.742020 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.742034 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.742048 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.742061 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.742075 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.742089 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.742102 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.742116 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.742130 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.742144 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.742157 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.742465 3425913 worker_pool.cpp:244] daole performPostSend, endpoint=10.0.13.1:13311@rocep26s0f0, connected=1, active=1
+I1113 14:50:36.742532 3425913 worker_pool.cpp:268] Worker[1]: Endpoint already connected: 10.0.13.1:13311@rocep26s0f0
+I1113 14:50:36.742547 3425913 worker_pool.cpp:273] Worker[1]: Submitting 32 slices to endpoint 10.0.13.1:13311@rocep26s0f0 (total submitted: 3)
+W1113 14:50:36.742982 3426096 client.cpp:714] Put time: 1550 us
+[32;20m[2025-11-13 14:50:36,744] LMCache INFO:[0m Put time for key KV_2LTD@test_model@4@0@604714b56e065384: 3604 us [3m(mooncakestore_connector.py:446:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+W1113 14:50:36.744953 3426096 transfer_task.cpp:394] READ
+W1113 14:50:36.744984 3426096 transfer_task.cpp:589] local_ep=10.0.14.1:12878
+W1113 14:50:36.744997 3426096 transfer_task.cpp:591] h.transport_endpoint_=10.0.13.1:13311
+I1113 14:50:36.745019 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745049 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745064 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745078 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745092 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745106 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745121 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745136 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745148 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745162 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745177 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745189 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745203 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745216 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745230 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745244 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745257 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745271 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745286 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745301 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745313 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745327 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745342 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745354 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745368 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745381 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745395 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745409 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745424 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745436 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745450 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745464 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745478 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.745604 3425913 worker_pool.cpp:244] daole performPostSend, endpoint=10.0.13.1:13311@rocep26s0f0, connected=1, active=1
+I1113 14:50:36.745656 3425913 worker_pool.cpp:268] Worker[1]: Endpoint already connected: 10.0.13.1:13311@rocep26s0f0
+I1113 14:50:36.745672 3425913 worker_pool.cpp:273] Worker[1]: Submitting 32 slices to endpoint 10.0.13.1:13311@rocep26s0f0 (total submitted: 4)
+daole put lmcache before check metadata handling mode
+W1113 14:50:36.864629 3426097 transfer_task.cpp:392] WRITE
+W1113 14:50:36.864703 3426097 transfer_task.cpp:589] local_ep=10.0.14.1:13966
+W1113 14:50:36.864717 3426097 transfer_task.cpp:591] h.transport_endpoint_=10.0.13.1:12778
+I1113 14:50:36.865825 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.865927 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.865944 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.865957 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.865970 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.865983 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.865996 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.866008 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.866021 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.866034 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.866046 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.866060 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.866072 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.866086 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.866098 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.866110 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.866123 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.866135 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.866148 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.866161 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.866173 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.866185 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.866199 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.866210 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.866225 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.866237 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.866250 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.866262 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.866274 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.866287 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.866299 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.866312 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.866344 3426097 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:36.868571 3426022 worker_pool.cpp:244] daole performPostSend, endpoint=10.0.13.1:12778@rocep26s0f0, connected=0, active=1
+I1113 14:50:36.868625 3426022 worker_pool.cpp:248] Worker[1]: Endpoint not connected, calling setupConnectionsByActive for 10.0.13.1:12778@rocep26s0f0
+I1113 14:50:36.868644 3426022 rdma_endpoint.cpp:114] setupConnectionsByActive10.0.13.1:12778@rocep26s0f0
+I1113 14:50:36.868660 3426022 rdma_endpoint.cpp:116] setupConnectionsByActive210.0.13.1:12778@rocep26s0f0
+I1113 14:50:36.868685 3426022 rdma_endpoint.cpp:135] setupConnectionsByActive310.0.13.1:12778@rocep26s0f0
+I1113 14:50:36.868707 3426022 rdma_endpoint.cpp:147] setupConnectionsByActive4: calling sendHandshake, peer_nic_path=10.0.13.1:12778@rocep26s0f0, peer_server_name=10.0.13.1:12778, local_desc.local_nic_path=10.0.14.1:13966@rocep26s0f0, local_desc.peer_nic_path=10.0.13.1:12778@rocep26s0f0, local_desc.qp_num.size=2
+I1113 14:50:36.868727 3426022 transfer_metadata.cpp:713] sendHandshake: peer_server_name=10.0.13.1:12778
+I1113 14:50:36.868747 3426022 transfer_metadata.cpp:659] getRpcMetaEntry: not in cache, server_name=10.0.13.1:12778, p2p_mode=0
+I1113 14:50:36.869761 3426022 transfer_metadata.cpp:675] getRpcMetaEntry: got from metadata server, ip=172.20.0.1, port=15729
+I1113 14:50:36.869797 3426022 transfer_metadata.cpp:678] getRpcMetaEntry: caching result, server_name=10.0.13.1:12778, ip=172.20.0.1, port=15729
+I1113 14:50:36.869822 3426022 transfer_metadata.cpp:719] sendHandshake: will connect to 172.20.0.1:15729
+I1113 14:50:36.869863 3426022 transfer_metadata.cpp:723] sendHandshake: calling handshake_plugin_->send()...
+
+================================================================================
+[Monitor-0] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=    538.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=    885.99 GB, Rate=   0.017 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23818.02 GB, Rate=   0.017 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+
+================================================================================
+[Monitor-1] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=    538.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=    885.99 GB, Rate=   0.000 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23818.02 GB, Rate=   0.000 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+[33;20m[2025-11-13 14:50:41,869] LMCache WARNING:[0m Timeout when putting key KV_2LTD@test_model@4@1@-3919b959adaaef42 using put_from. Decode instance may redo prefill. [3m(mooncakestore_connector.py:470:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-13 14:50:41,870] LMCache INFO:[0m Put time for key KV_2LTD@test_model@4@1@-3919b959adaaef42: 5007091 us [3m(mooncakestore_connector.py:446:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+E1113 14:50:41.873684 3426311 pybind_client.cpp:1018] Query failed for key 'KV_2LTD@test_model@4@1@-3919b959adaaef42': REPLICA_IS_NOT_READY
+[33;20m[2025-11-13 14:50:41,874] LMCache WARNING:[0m batch_get_into failed for key CacheEngineKey(fmt='KV_2LTD', model_name='test_model', world_size=4, worker_id=1, chunk_hash=-4114523529396547394, request_configs=None) (code=-703) [3m(mooncakestore_connector.py:324:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[KV-1] Get failed for key
+
+================================================================================
+[Monitor-0] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=    540.00 MB, Rate=   0.164 Gbit/s
+  Hardware : Total=    885.99 GB, Rate=   0.000 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23818.02 GB, Rate=   0.000 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+
+================================================================================
+[Monitor-1] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=    540.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=    885.99 GB, Rate=   0.000 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23818.02 GB, Rate=   0.000 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+daole put lmcache before check metadata handling mode
+W1113 14:50:46.821277 3426096 transfer_task.cpp:392] WRITE
+W1113 14:50:46.821363 3426096 transfer_task.cpp:589] local_ep=10.0.14.1:12878
+W1113 14:50:46.821378 3426096 transfer_task.cpp:591] h.transport_endpoint_=10.0.13.1:13311
+I1113 14:50:46.821426 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821472 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821497 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821512 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821527 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821540 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821554 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821568 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821583 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821621 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821635 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821650 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821663 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821676 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821692 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821707 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821722 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821734 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821749 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821763 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821776 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821790 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821805 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821818 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821832 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821846 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821859 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821873 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821887 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821899 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821914 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821928 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.821941 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.822098 3425913 worker_pool.cpp:244] daole performPostSend, endpoint=10.0.13.1:13311@rocep26s0f0, connected=1, active=1
+I1113 14:50:46.822165 3425913 worker_pool.cpp:268] Worker[1]: Endpoint already connected: 10.0.13.1:13311@rocep26s0f0
+I1113 14:50:46.822189 3425913 worker_pool.cpp:273] Worker[1]: Submitting 32 slices to endpoint 10.0.13.1:13311@rocep26s0f0 (total submitted: 5)
+W1113 14:50:46.822513 3426096 client.cpp:714] Put time: 1257 us
+[32;20m[2025-11-13 14:50:46,823] LMCache INFO:[0m Put time for key KV_2LTD@test_model@4@0@-73bb91f0790cc8ad: 3243 us [3m(mooncakestore_connector.py:446:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+W1113 14:50:46.824077 3426096 transfer_task.cpp:394] READ
+W1113 14:50:46.824107 3426096 transfer_task.cpp:589] local_ep=10.0.14.1:12878
+W1113 14:50:46.824120 3426096 transfer_task.cpp:591] h.transport_endpoint_=10.0.13.1:13311
+I1113 14:50:46.824143 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824172 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824188 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824203 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824216 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824247 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824285 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824299 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824312 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824326 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824340 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824353 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824368 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824381 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824394 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824407 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824421 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824434 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824450 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824465 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824479 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824492 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824506 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824519 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824533 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824546 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824560 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824573 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824587 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824600 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824615 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824628 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824642 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:46.824759 3425913 worker_pool.cpp:244] daole performPostSend, endpoint=10.0.13.1:13311@rocep26s0f0, connected=1, active=1
+I1113 14:50:46.824807 3425913 worker_pool.cpp:268] Worker[1]: Endpoint already connected: 10.0.13.1:13311@rocep26s0f0
+I1113 14:50:46.824822 3425913 worker_pool.cpp:273] Worker[1]: Submitting 32 slices to endpoint 10.0.13.1:13311@rocep26s0f0 (total submitted: 6)
+
+================================================================================
+[Monitor-0] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=    542.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=    886.00 GB, Rate=   0.052 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23818.02 GB, Rate=   0.017 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+
+================================================================================
+[Monitor-1] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=    542.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=    886.00 GB, Rate=   0.000 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23818.02 GB, Rate=   0.000 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+daole put lmcache before check metadata handling mode
+W1113 14:50:51.931859 3426311 transfer_task.cpp:392] WRITE
+W1113 14:50:51.931962 3426311 transfer_task.cpp:589] local_ep=10.0.14.1:13966
+W1113 14:50:51.931979 3426311 transfer_task.cpp:591] h.transport_endpoint_=10.0.13.1:13311
+I1113 14:50:51.932097 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932224 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932245 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932279 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932297 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932312 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932327 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932340 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932354 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932368 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932384 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932397 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932411 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932425 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932438 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932452 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932466 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932480 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932495 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932510 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932524 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932538 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932551 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932585 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932600 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932614 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932629 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932648 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932663 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932677 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932690 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932703 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932718 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.932792 3426021 worker_pool.cpp:244] daole performPostSend, endpoint=10.0.13.1:13311@rocep26s0f0, connected=1, active=1
+I1113 14:50:51.932827 3426021 worker_pool.cpp:268] Worker[0]: Endpoint already connected: 10.0.13.1:13311@rocep26s0f0
+I1113 14:50:51.932832 3426021 worker_pool.cpp:273] Worker[0]: Submitting 32 slices to endpoint 10.0.13.1:13311@rocep26s0f0 (total submitted: 1)
+W1113 14:50:51.933168 3426311 client.cpp:714] Put time: 1387 us
+[32;20m[2025-11-13 14:50:51,933] LMCache INFO:[0m Put time for key KV_2LTD@test_model@4@1@572b9a1bf2a9d53: 3389 us [3m(mooncakestore_connector.py:446:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+W1113 14:50:51.934645 3426311 transfer_task.cpp:394] READ
+W1113 14:50:51.934661 3426311 transfer_task.cpp:589] local_ep=10.0.14.1:13966
+W1113 14:50:51.934665 3426311 transfer_task.cpp:591] h.transport_endpoint_=10.0.13.1:13311
+I1113 14:50:51.934677 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934689 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934695 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934698 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934701 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934705 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934707 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934710 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934713 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934716 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934720 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934723 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934726 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934729 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934732 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934736 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934738 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934741 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934746 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934756 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934759 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934762 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934765 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934768 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934772 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934774 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934777 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934780 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934783 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934787 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934789 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934793 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934798 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:51.934804 3426021 worker_pool.cpp:244] daole performPostSend, endpoint=10.0.13.1:13311@rocep26s0f0, connected=1, active=1
+I1113 14:50:51.934813 3426021 worker_pool.cpp:268] Worker[0]: Endpoint already connected: 10.0.13.1:13311@rocep26s0f0
+I1113 14:50:51.934815 3426021 worker_pool.cpp:273] Worker[0]: Submitting 32 slices to endpoint 10.0.13.1:13311@rocep26s0f0 (total submitted: 2)
+
+================================================================================
+[Monitor-0] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=    544.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=    886.00 GB, Rate=   0.035 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23818.02 GB, Rate=   0.000 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+
+================================================================================
+[Monitor-1] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=    544.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=    886.00 GB, Rate=   0.000 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23818.02 GB, Rate=   0.000 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+daole put lmcache before check metadata handling mode
+W1113 14:50:56.879379 3426096 transfer_task.cpp:392] WRITE
+W1113 14:50:56.879494 3426096 transfer_task.cpp:589] local_ep=10.0.14.1:12878
+W1113 14:50:56.879510 3426096 transfer_task.cpp:591] h.transport_endpoint_=10.0.13.1:13311
+I1113 14:50:56.879552 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879601 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879624 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879639 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879653 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879666 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879681 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879694 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879709 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879722 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879736 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879750 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879765 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879778 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879792 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879806 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879819 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879833 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879848 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879861 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879875 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879889 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879904 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879917 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879931 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879944 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879958 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879972 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879985 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.879998 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.880013 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.880026 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.880041 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.880218 3425913 worker_pool.cpp:244] daole performPostSend, endpoint=10.0.13.1:13311@rocep26s0f0, connected=1, active=1
+I1113 14:50:56.880299 3425913 worker_pool.cpp:268] Worker[1]: Endpoint already connected: 10.0.13.1:13311@rocep26s0f0
+I1113 14:50:56.880318 3425913 worker_pool.cpp:273] Worker[1]: Submitting 32 slices to endpoint 10.0.13.1:13311@rocep26s0f0 (total submitted: 7)
+W1113 14:50:56.880673 3426096 client.cpp:714] Put time: 1316 us
+[32;20m[2025-11-13 14:50:56,881] LMCache INFO:[0m Put time for key KV_2LTD@test_model@4@0@269038bcc7c85495: 3047 us [3m(mooncakestore_connector.py:446:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+W1113 14:50:56.882158 3426096 transfer_task.cpp:394] READ
+W1113 14:50:56.882189 3426096 transfer_task.cpp:589] local_ep=10.0.14.1:12878
+W1113 14:50:56.882202 3426096 transfer_task.cpp:591] h.transport_endpoint_=10.0.13.1:13311
+I1113 14:50:56.882225 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882256 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882272 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882287 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882300 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882313 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882328 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882342 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882356 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882369 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882382 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882396 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882409 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882423 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882437 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882452 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882467 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882479 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882493 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882506 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882519 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882534 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882546 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882563 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882577 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882591 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882604 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882618 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882632 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882645 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882658 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882671 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882686 3426096 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:50:56.882820 3425913 worker_pool.cpp:244] daole performPostSend, endpoint=10.0.13.1:13311@rocep26s0f0, connected=1, active=1
+I1113 14:50:56.882869 3425913 worker_pool.cpp:268] Worker[1]: Endpoint already connected: 10.0.13.1:13311@rocep26s0f0
+I1113 14:50:56.882884 3425913 worker_pool.cpp:273] Worker[1]: Submitting 32 slices to endpoint 10.0.13.1:13311@rocep26s0f0 (total submitted: 8)
+
+================================================================================
+[Monitor-0] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=    546.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=    886.00 GB, Rate=   0.000 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23818.02 GB, Rate=   0.000 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+
+================================================================================
+[Monitor-1] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=    546.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=    886.00 GB, Rate=   0.000 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23818.03 GB, Rate=   0.000 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+
+================================================================================
+[Monitor-0] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=    546.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=    886.00 GB, Rate=   0.000 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23818.03 GB, Rate=   0.000 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+daole put lmcache before check metadata handling mode
+W1113 14:51:02.016614 3426311 transfer_task.cpp:392] WRITE
+W1113 14:51:02.016693 3426311 transfer_task.cpp:589] local_ep=10.0.14.1:13966
+W1113 14:51:02.016708 3426311 transfer_task.cpp:591] h.transport_endpoint_=10.0.13.1:12778
+I1113 14:51:02.016755 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.016832 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.016857 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.016894 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.016908 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.016923 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.016937 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.016950 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.016964 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.016978 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.016992 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.017005 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.017019 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.017032 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.017046 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.017060 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.017074 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.017087 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.017102 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.017114 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.017128 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.017141 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.017155 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.017170 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.017184 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.017197 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.017210 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.017223 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.017237 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.017251 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.017264 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.017279 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:02.017292 3426311 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+
+================================================================================
+[Monitor-1] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=    546.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=    886.00 GB, Rate=   0.000 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23818.03 GB, Rate=   0.000 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+daole put lmcache before check metadata handling mode
+W1113 14:51:06.939213 3426096 transfer_task.cpp:392] WRITE
+W1113 14:51:06.939285 3426096 transfer_task.cpp:589] local_ep=10.0.14.1:12878
+W1113 14:51:06.939301 3426096 transfer_task.cpp:591] h.transport_endpoint_=10.0.14.1:12878
+W1113 14:51:06.939939 3426096 client.cpp:714] Put time: 747 us
+[32;20m[2025-11-13 14:51:06,940] LMCache INFO:[0m Put time for key KV_2LTD@test_model@4@0@-1bbfc95f9b10f91c: 2594 us [3m(mooncakestore_connector.py:446:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+W1113 14:51:06.942385 3426096 transfer_task.cpp:394] READ
+W1113 14:51:06.942432 3426096 transfer_task.cpp:589] local_ep=10.0.14.1:12878
+W1113 14:51:06.942446 3426096 transfer_task.cpp:591] h.transport_endpoint_=10.0.14.1:12878
+
+================================================================================
+[Monitor-0] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=    548.00 MB, Rate=   0.166 Gbit/s
+  Hardware : Total=    886.00 GB, Rate=   0.000 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23818.03 GB, Rate=   0.000 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+[33;20m[2025-11-13 14:51:07,021] LMCache WARNING:[0m Timeout when putting key KV_2LTD@test_model@4@1@-a520d2d111b3af using put_from. Decode instance may redo prefill. [3m(mooncakestore_connector.py:470:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-13 14:51:07,022] LMCache INFO:[0m Put time for key KV_2LTD@test_model@4@1@-a520d2d111b3af: 5006650 us [3m(mooncakestore_connector.py:446:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+E1113 14:51:07.024443 3426427 pybind_client.cpp:1018] Query failed for key 'KV_2LTD@test_model@4@1@-a520d2d111b3af': REPLICA_IS_NOT_READY
+[33;20m[2025-11-13 14:51:07,026] LMCache WARNING:[0m batch_get_into failed for key CacheEngineKey(fmt='KV_2LTD', model_name='test_model', world_size=4, worker_id=1, chunk_hash=-46479460980077487, request_configs=None) (code=-703) [3m(mooncakestore_connector.py:324:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[KV-1] Get failed for key
+
+================================================================================
+[Monitor-1] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=    550.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=    886.00 GB, Rate=   0.000 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23818.03 GB, Rate=   0.000 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+
+================================================================================
+[Monitor-0] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=    550.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=    886.00 GB, Rate=   0.000 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23818.03 GB, Rate=   0.000 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+
+================================================================================
+[Monitor-1] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=    550.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=    886.00 GB, Rate=   0.000 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23818.03 GB, Rate=   0.000 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+daole put lmcache before check metadata handling mode
+W1113 14:51:16.999564 3426096 transfer_task.cpp:392] WRITE
+W1113 14:51:16.999625 3426096 transfer_task.cpp:589] local_ep=10.0.14.1:12878
+W1113 14:51:16.999637 3426096 transfer_task.cpp:591] h.transport_endpoint_=10.0.14.1:12878
+W1113 14:51:17.000180 3426096 client.cpp:714] Put time: 635 us
+[32;20m[2025-11-13 14:51:17,000] LMCache INFO:[0m Put time for key KV_2LTD@test_model@4@0@-2cb848c1454e2dc1: 2330 us [3m(mooncakestore_connector.py:446:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+W1113 14:51:17.001348 3426096 transfer_task.cpp:394] READ
+W1113 14:51:17.001372 3426096 transfer_task.cpp:589] local_ep=10.0.14.1:12878
+W1113 14:51:17.001384 3426096 transfer_task.cpp:591] h.transport_endpoint_=10.0.14.1:12878
+
+================================================================================
+[Monitor-0] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=    552.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=    886.00 GB, Rate=   0.000 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23818.03 GB, Rate=   0.000 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+daole put lmcache before check metadata handling mode
+W1113 14:51:17.085650 3426427 transfer_task.cpp:392] WRITE
+W1113 14:51:17.085716 3426427 transfer_task.cpp:589] local_ep=10.0.14.1:13966
+W1113 14:51:17.085752 3426427 transfer_task.cpp:591] h.transport_endpoint_=10.0.13.1:13311
+I1113 14:51:17.085811 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.085896 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.085916 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.085927 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.085937 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.085947 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.085955 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.085970 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.085983 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.085992 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.086002 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.086011 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.086021 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.086037 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.086047 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.086056 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.086066 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.086076 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.086089 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.086103 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.086113 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.086122 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.086131 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.086139 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.086155 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.086166 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.086176 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.086185 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.086194 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.086208 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.086223 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.086232 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.086246 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.086287 3426021 worker_pool.cpp:244] daole performPostSend, endpoint=10.0.13.1:13311@rocep26s0f0, connected=1, active=1
+I1113 14:51:17.086315 3426021 worker_pool.cpp:268] Worker[0]: Endpoint already connected: 10.0.13.1:13311@rocep26s0f0
+I1113 14:51:17.086320 3426021 worker_pool.cpp:273] Worker[0]: Submitting 32 slices to endpoint 10.0.13.1:13311@rocep26s0f0 (total submitted: 3)
+W1113 14:51:17.086585 3426427 client.cpp:714] Put time: 948 us
+[32;20m[2025-11-13 14:51:17,087] LMCache INFO:[0m Put time for key KV_2LTD@test_model@4@1@-13d4318236811a6: 2562 us [3m(mooncakestore_connector.py:446:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+W1113 14:51:17.087731 3426427 transfer_task.cpp:394] READ
+W1113 14:51:17.087759 3426427 transfer_task.cpp:589] local_ep=10.0.14.1:13966
+W1113 14:51:17.087769 3426427 transfer_task.cpp:591] h.transport_endpoint_=10.0.13.1:13311
+I1113 14:51:17.087786 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.087814 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.087827 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.087836 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.087846 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.087855 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.087868 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.087883 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.087898 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.087908 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.087916 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.087925 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.087935 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.087951 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.087961 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.087970 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.087980 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.087988 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.088001 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.088016 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.088025 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.088034 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.088043 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.088052 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.088066 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.088079 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.088088 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.088096 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.088105 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.088114 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.088132 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.088142 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.088151 3426427 rdma_transport.cpp:615] selectDevice: chose device 0 from 2 available devices
+I1113 14:51:17.088165 3426021 worker_pool.cpp:244] daole performPostSend, endpoint=10.0.13.1:13311@rocep26s0f0, connected=1, active=1
+I1113 14:51:17.088176 3426021 worker_pool.cpp:268] Worker[0]: Endpoint already connected: 10.0.13.1:13311@rocep26s0f0
+I1113 14:51:17.088178 3426021 worker_pool.cpp:273] Worker[0]: Submitting 32 slices to endpoint 10.0.13.1:13311@rocep26s0f0 (total submitted: 4)
+
+================================================================================
+[Monitor-1] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=    554.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=    886.01 GB, Rate=   0.000 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  23818.03 GB, Rate=   0.000 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+[Main-0] Stopping workers...
+[Monitor-0] Reporter stopped
+[Main-1] Stopping workers...
+[Monitor-1] Reporter stopped
+[KV-0] Worker stopped after 6 iterations
+[KV-1] Worker stopped after 5 iterations
+[32;20m[2025-11-13 14:51:27,192] LMCache INFO:[0m Unregistered buffer: 0x7f9f62000000 [3m(mooncakestore_connector.py:229:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-13 14:51:27,332] LMCache INFO:[0m Unregistered buffer: 0x7f74a6000000 [3m(mooncakestore_connector.py:229:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-13 14:51:28,791] LMCache INFO:[0m Closed the mooncake store connection [3m(mooncakestore_connector.py:525:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[KV-0] Cleanup completed
+E1113 14:51:36.866410 3426097 transfer_task.cpp:304] Failed to complete transfers after 60 seconds for batch 140127401750528
+[Main-0] Warning: All2All thread did not stop gracefully
+[Main-0] Test completed
+================================================================================
+W1113 14:51:38.682000 3424940 site-packages/torch/distributed/elastic/multiprocessing/api.py:900] Sending process 3425750 closing signal SIGTERM
+E1113 14:51:40.105000 3424940 site-packages/torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: -11) local_rank: 1 (pid: 3425751) of binary: /home/jiahuawang/miniconda3/envs/lmcache_env/bin/python3.12
+Traceback (most recent call last):
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/bin/torchrun", line 7, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/run.py", line 892, in main
+    run(args)
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/run.py", line 883, in run
+    elastic_launch(
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 139, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 270, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+=========================================================
+mixed_all2all_kv_with_monitor.py FAILED
+---------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+---------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2025-11-13_14:51:38
+  host      : gpu14.maas
+  rank      : 1 (local_rank: 1)
+  exitcode  : -11 (pid: 3425751)
+  error_file: <N/A>
+  traceback : Signal 11 (SIGSEGV) received by PID 3425751
+=========================================================
+
+==========================================
+节点 0 已停止
+==========================================

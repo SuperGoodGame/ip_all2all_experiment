@@ -1,0 +1,12 @@
+{
+  "local_hostname": "localhost:12345",
+  "metadata_server": "http://127.0.0.1:8080/metadata",
+  "master_server_address": "127.0.0.1:50051",
+  "global_segment_size": 3355443200,
+  "local_buffer_size": 1073741824,
+  "protocol": "tcp",
+  "device_name": "",
+  "transfer_timeout": 5,
+  "storage_root_dir": "",
+  "prefer_local_alloc": false
+}

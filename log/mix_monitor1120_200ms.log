@@ -1,0 +1,2034 @@
+==========================================
+主机 A (节点 0) 启动配置
+==========================================
+分布式配置:
+  MASTER_ADDR: 192.168.1.246
+  MASTER_PORT: 29500
+  NODE_RANK: 0
+  NNODES: 2
+  NPROC_PER_NODE: 2
+  WORLD_SIZE: 4
+
+Mooncake 配置:
+  MASTER_SERVER: 192.168.1.246:50052
+  MC_METADATA_SERVER: http://192.168.1.246:8080/metadata
+  PROTOCOL: rdma
+  LOCAL_HOSTNAME: 192.168.1.246
+  RUN_DURATION: 60
+==========================================
+
+检查 Mooncake master server...
+✅ Mooncake master server 运行正常
+
+准备启动... (3秒后开始)
+W1120 13:43:20.826000 3114468 site-packages/torch/distributed/run.py:766] 
+W1120 13:43:20.826000 3114468 site-packages/torch/distributed/run.py:766] *****************************************
+W1120 13:43:20.826000 3114468 site-packages/torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1120 13:43:20.826000 3114468 site-packages/torch/distributed/run.py:766] *****************************************
+================================================================================
+Mixed All2All and KV Cache Test with RDMA Traffic Monitor
+================================================================================
+[Main-0] Distributed setup complete: rank=0/4, device=cuda:0
+RdmaTrafficMonitorClient connected
+[Main-0] Connected to monitor: 4 RDMA devices detected
+[Main-0]   Device 0: rocep62s0f1
+[Main-0]   Device 1: rocep26s0f0
+[Main-0]   Device 2: rocep62s0f0
+[Main-0]   Device 3: rocep26s0f1
+[Main-0] Starting worker threads...
+[All2All-0] Worker started
+[All2All-0] Using RDMA device 0: rocep62s0f1
+[KV-0] Setting up MooncakeConnector...[Monitor-0] Reporter started (interval=5s)[Main-0] Running for 60 seconds...
+
+
+[KV-0] Using RDMA device 1: rocep26s0f0 for Mooncake
+[32;20m[2025-11-20 13:43:30,105] LMCache INFO:[0m Initializing LRUCachePolicy [3m(lru.py:20:lmcache.v1.storage_backend.cache_policy.lru)[0m
+[32;20m[2025-11-20 13:43:30,106] LMCache INFO:[0m NUMA mapping None [3m(local_cpu_backend.py:278:lmcache.v1.storage_backend.local_cpu_backend)[0m
+================================================================================
+Mixed All2All and KV Cache Test with RDMA Traffic Monitor
+================================================================================
+[Main-1] Distributed setup complete: rank=1/4, device=cuda:1
+RdmaTrafficMonitorClient connected
+[Main-1] Connected to monitor: 4 RDMA devices detected
+[Main-1]   Device 0: rocep62s0f1
+[Main-1]   Device 1: rocep26s0f0
+[Main-1]   Device 2: rocep62s0f0
+[Main-1]   Device 3: rocep26s0f1
+[Main-1] Starting worker threads...
+[All2All-1] Worker started[KV-1] Setting up MooncakeConnector...
+
+[KV-1] Using RDMA device 1: rocep26s0f0 for Mooncake[All2All-1] Using RDMA device 1: rocep26s0f0[Monitor-1] Reporter started (interval=5s)
+
+[Main-1] Running for 60 seconds...
+[32;20m[2025-11-20 13:43:30,550] LMCache INFO:[0m Initializing LRUCachePolicy [3m(lru.py:20:lmcache.v1.storage_backend.cache_policy.lru)[0m
+
+[32;20m[2025-11-20 13:43:30,551] LMCache INFO:[0m NUMA mapping None [3m(local_cpu_backend.py:278:lmcache.v1.storage_backend.local_cpu_backend)[0m
+[32;20m[2025-11-20 13:43:33,079] LMCache INFO:[0m Mooncake Configuration loaded. config: MooncakeStoreConfig(local_hostname='192.168.1.246', metadata_server='http://192.168.1.246:8080/metadata', global_segment_size=3355443200, local_buffer_size=536870912, protocol='rdma', device_name='', master_server_address='192.168.1.246:50052', transfer_timeout=5, storage_root_dir='', prefer_local_alloc=False) [3m(mooncakestore_connector.py:128:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-20 13:43:33,080] LMCache INFO:[0m Setting up Mooncake store with parameters: [3m(mooncakestore_connector.py:140:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-20 13:43:33,080] LMCache INFO:[0m   local_hostname: 192.168.1.246 [3m(mooncakestore_connector.py:141:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-20 13:43:33,080] LMCache INFO:[0m   metadata_server: http://192.168.1.246:8080/metadata [3m(mooncakestore_connector.py:142:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-20 13:43:33,080] LMCache INFO:[0m   global_segment_size: 3355443200 [3m(mooncakestore_connector.py:143:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-20 13:43:33,080] LMCache INFO:[0m   local_buffer_size: 536870912 [3m(mooncakestore_connector.py:144:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-20 13:43:33,080] LMCache INFO:[0m   protocol: rdma [3m(mooncakestore_connector.py:145:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-20 13:43:33,080] LMCache INFO:[0m   device_name:  [3m(mooncakestore_connector.py:146:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-20 13:43:33,080] LMCache INFO:[0m   master_server_address: 192.168.1.246:50052 [3m(mooncakestore_connector.py:147:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1120 13:43:33.080294 3114657 client_metric.cpp:76] Client metrics enabled (default enabled)
+I1120 13:43:33.080614 3114657 transfer_engine.cpp:488] Metrics reporting is disabled (set MC_TE_METRIC=1 to enable)
+I1120 13:43:33.080787 3114657 client.cpp:46] client_id=6792938665118308630-5076152510000506545
+I1120 13:43:33.080796 3114657 client.cpp:54] Client metrics enabled but reporting disabled (interval=0)
+I1120 13:43:33.082926 3114657 client.cpp:370] Storage root directory is not set. persisting data is disabled.
+I1120 13:43:33.082942 3114657 client.cpp:246] Set auto discovery ON by default for RDMA protocol, since no device names provided
+I1120 13:43:33.082955 3114657 transfer_engine.cpp:91] Transfer Engine parseHostNameWithPort. server_name: 192.168.1.246 port: 12692
+I1120 13:43:33.084507 3114657 transfer_metadata_plugin.cpp:1100] Found active interface eno1 with IP 192.168.1.246
+I1120 13:43:33.084525 3114657 transfer_metadata_plugin.cpp:1100] Found active interface rdma0 with IP 10.0.14.1
+I1120 13:43:33.084530 3114657 transfer_metadata_plugin.cpp:1100] Found active interface rdma2 with IP 10.2.14.1
+I1120 13:43:33.084534 3114657 transfer_metadata_plugin.cpp:1089] Skipping interface docker0 (not UP or not RUNNING)
+I1120 13:43:33.084538 3114657 transfer_metadata_plugin.cpp:1100] Found active interface flannel.1 with IP 10.244.1.0
+I1120 13:43:33.084542 3114657 transfer_metadata_plugin.cpp:1100] Found active interface cni0 with IP 10.244.1.1
+I1120 13:43:33.084558 3114657 transfer_engine.cpp:146] Transfer Engine RPC using new RPC mapping, listening on 192.168.1.246:15787
+I1120 13:43:33.085429 3114657 transfer_engine.cpp:185] Auto-discovering topology...
+I1120 13:43:33.091992 3114657 transfer_engine.cpp:200] Topology discovery complete. Found 4 HCAs.
+I1120 13:43:33.119478 3114657 rdma_context.cpp:513] Find best gid index: 3 on rocep26s0f0/
+I1120 13:43:33.121471 3114657 rdma_context.cpp:133] RDMA device: rocep26s0f0, LID: 0, GID: (GID_Index 3) 00:00:00:00:00:00:00:00:00:00:ff:ff:0a:00:0e:01
+W1120 13:43:33.147177 3114657 rdma_context.cpp:455] Device rocep26s0f1 port not active
+E1120 13:43:33.147670 3114657 rdma_context.cpp:74] Failed to open device rocep26s0f1 on port  with GID 0
+W1120 13:43:33.147729 3114657 rdma_transport.cpp:559] Disable device rocep26s0f1
+[32;20m[2025-11-20 13:43:33,168] LMCache INFO:[0m Mooncake Configuration loaded. config: MooncakeStoreConfig(local_hostname='192.168.1.246', metadata_server='http://192.168.1.246:8080/metadata', global_segment_size=3355443200, local_buffer_size=536870912, protocol='rdma', device_name='', master_server_address='192.168.1.246:50052', transfer_timeout=5, storage_root_dir='', prefer_local_alloc=False) [3m(mooncakestore_connector.py:128:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-20 13:43:33,169] LMCache INFO:[0m Setting up Mooncake store with parameters: [3m(mooncakestore_connector.py:140:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-20 13:43:33,169] LMCache INFO:[0m   local_hostname: 192.168.1.246 [3m(mooncakestore_connector.py:141:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-20 13:43:33,169] LMCache INFO:[0m   metadata_server: http://192.168.1.246:8080/metadata [3m(mooncakestore_connector.py:142:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-20 13:43:33,169] LMCache INFO:[0m   global_segment_size: 3355443200 [3m(mooncakestore_connector.py:143:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-20 13:43:33,169] LMCache INFO:[0m   local_buffer_size: 536870912 [3m(mooncakestore_connector.py:144:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-20 13:43:33,169] LMCache INFO:[0m   protocol: rdma [3m(mooncakestore_connector.py:145:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-20 13:43:33,169] LMCache INFO:[0m   device_name:  [3m(mooncakestore_connector.py:146:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-20 13:43:33,169] LMCache INFO:[0m   master_server_address: 192.168.1.246:50052 [3m(mooncakestore_connector.py:147:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1120 13:43:33.169262 3114668 client_metric.cpp:76] Client metrics enabled (default enabled)
+I1120 13:43:33.169615 3114668 transfer_engine.cpp:488] Metrics reporting is disabled (set MC_TE_METRIC=1 to enable)
+I1120 13:43:33.169777 3114668 client.cpp:46] client_id=15153996837546043957-128521915053115545
+I1120 13:43:33.169799 3114668 client.cpp:54] Client metrics enabled but reporting disabled (interval=0)
+I1120 13:43:33.172094 3114668 client.cpp:370] Storage root directory is not set. persisting data is disabled.
+I1120 13:43:33.172111 3114668 client.cpp:246] Set auto discovery ON by default for RDMA protocol, since no device names provided
+I1120 13:43:33.172122 3114668 transfer_engine.cpp:91] Transfer Engine parseHostNameWithPort. server_name: 192.168.1.246 port: 13832
+I1120 13:43:33.173641 3114668 transfer_metadata_plugin.cpp:1100] Found active interface eno1 with IP 192.168.1.246
+I1120 13:43:33.173656 3114668 transfer_metadata_plugin.cpp:1100] Found active interface rdma0 with IP 10.0.14.1
+I1120 13:43:33.173661 3114668 transfer_metadata_plugin.cpp:1100] Found active interface rdma2 with IP 10.2.14.1
+I1120 13:43:33.173666 3114668 transfer_metadata_plugin.cpp:1089] Skipping interface docker0 (not UP or not RUNNING)
+I1120 13:43:33.173669 3114668 transfer_metadata_plugin.cpp:1100] Found active interface flannel.1 with IP 10.244.1.0
+I1120 13:43:33.173673 3114668 transfer_metadata_plugin.cpp:1100] Found active interface cni0 with IP 10.244.1.1
+I1120 13:43:33.173689 3114668 transfer_engine.cpp:146] Transfer Engine RPC using new RPC mapping, listening on 192.168.1.246:15446
+I1120 13:43:33.174297 3114668 transfer_engine.cpp:185] Auto-discovering topology...
+I1120 13:43:33.175393 3114657 rdma_context.cpp:513] Find best gid index: 3 on rocep62s0f0/
+I1120 13:43:33.176200 3114668 transfer_engine.cpp:200] Topology discovery complete. Found 4 HCAs.
+I1120 13:43:33.177526 3114657 rdma_context.cpp:133] RDMA device: rocep62s0f0, LID: 0, GID: (GID_Index 3) 00:00:00:00:00:00:00:00:00:00:ff:ff:0a:02:0e:01
+W1120 13:43:33.182045 3114657 rdma_context.cpp:455] Device rocep62s0f1 port not active
+E1120 13:43:33.182413 3114657 rdma_context.cpp:74] Failed to open device rocep62s0f1 on port  with GID 0
+W1120 13:43:33.182435 3114657 rdma_transport.cpp:559] Disable device rocep62s0f1
+RdmaTrafficMonitorClient connected
+I1120 13:43:33.183053 3114657 rdma_transport.cpp:96] [Monitor] Connected to traffic monitor successfully
+I1120 13:43:33.183082 3114657 multi_transport.cpp:256] Successfully installed transport: rdma
+I1120 13:43:33.183126 3114657 client.cpp:263] Transfer engine auto discovery is enabled for protocol: rdma
+I1120 13:43:33.203109 3114668 rdma_context.cpp:513] Find best gid index: 3 on rocep26s0f0/
+I1120 13:43:33.204169 3114668 rdma_context.cpp:133] RDMA device: rocep26s0f0, LID: 0, GID: (GID_Index 3) 00:00:00:00:00:00:00:00:00:00:ff:ff:0a:00:0e:01
+W1120 13:43:33.207734 3114668 rdma_context.cpp:455] Device rocep26s0f1 port not active
+E1120 13:43:33.208086 3114668 rdma_context.cpp:74] Failed to open device rocep26s0f1 on port  with GID 0
+W1120 13:43:33.208103 3114668 rdma_transport.cpp:559] Disable device rocep26s0f1
+I1120 13:43:33.211972 3114668 rdma_context.cpp:513] Find best gid index: 3 on rocep62s0f0/
+I1120 13:43:33.213550 3114668 rdma_context.cpp:133] RDMA device: rocep62s0f0, LID: 0, GID: (GID_Index 3) 00:00:00:00:00:00:00:00:00:00:ff:ff:0a:02:0e:01
+W1120 13:43:33.275013 3114668 rdma_context.cpp:455] Device rocep62s0f1 port not active
+E1120 13:43:33.275385 3114668 rdma_context.cpp:74] Failed to open device rocep62s0f1 on port  with GID 0
+W1120 13:43:33.275404 3114668 rdma_transport.cpp:559] Disable device rocep62s0f1
+RdmaTrafficMonitorClient connected
+I1120 13:43:33.275913 3114668 rdma_transport.cpp:96] [Monitor] Connected to traffic monitor successfully
+I1120 13:43:33.275921 3114668 multi_transport.cpp:256] Successfully installed transport: rdma
+I1120 13:43:33.275928 3114668 client.cpp:263] Transfer engine auto discovery is enabled for protocol: rdma
+I1120 13:43:33.427353 3114657 pybind_client.cpp:217] Mounting segment: 3355443200 bytes, 3355443200 of 3355443200
+I1120 13:43:33.427430 3114657 pybind_client.cpp:221] finish allocate_buffer_allocator_memory
+I1120 13:43:33.520005 3114668 pybind_client.cpp:217] Mounting segment: 3355443200 bytes, 3355443200 of 3355443200
+I1120 13:43:33.520076 3114668 pybind_client.cpp:221] finish allocate_buffer_allocator_memory
+[32;20m[2025-11-20 13:43:34,679] LMCache INFO:[0m Mooncake store setup completed successfully [3m(mooncakestore_connector.py:158:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-20 13:43:34,786] LMCache INFO:[0m Mooncake store setup completed successfully [3m(mooncakestore_connector.py:158:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+
+================================================================================
+[Monitor-0] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=   1343.09 GB, Rate=   0.000 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  24278.48 GB, Rate=   0.000 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+[32;20m[2025-11-20 13:43:35,081] LMCache INFO:[0m Registered: 0x7f2c8c000000, 5368709120 bytes [3m(mooncakestore_connector.py:212:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-20 13:43:35,083] LMCache INFO:[0m MooncakeConnector initialized successfully. [3m(mooncakestore_connector.py:182:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-20 13:43:35,085] LMCache INFO:[0m init remote connector metadata info, shape: torch.Size([2, 32, 256, 1024]), dtype: torch.float16, fmt: MemoryFormat.KV_2LTD, full chunk size: 33554432, single token size: 131072 [3m(base_connector.py:67:lmcache.v1.storage_backend.connector.base_connector)[0m
+[32;20m[2025-11-20 13:43:35,085] LMCache INFO:[0m MooncakeConnector using optimized mode [3m(mooncakestore_connector.py:193:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[KV-0] MooncakeConnector setup completed
+[KV-0] Worker started
+[32;20m[2025-11-20 13:43:35,101] LMCache INFO:[0m Registered: 0x7f45a2000000, 5368709120 bytes [3m(mooncakestore_connector.py:212:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-20 13:43:35,101] LMCache INFO:[0m MooncakeConnector initialized successfully. [3m(mooncakestore_connector.py:182:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-20 13:43:35,103] LMCache INFO:[0m init remote connector metadata info, shape: torch.Size([2, 32, 256, 1024]), dtype: torch.float16, fmt: MemoryFormat.KV_2LTD, full chunk size: 33554432, single token size: 131072 [3m(base_connector.py:67:lmcache.v1.storage_backend.connector.base_connector)[0m
+[32;20m[2025-11-20 13:43:35,103] LMCache INFO:[0m MooncakeConnector using optimized mode [3m(mooncakestore_connector.py:193:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[KV-1] MooncakeConnector setup completed
+[KV-1] Worker started
+daole put lmcache before check metadata handling mode
+W1120 13:43:35.174273 3114976 transfer_task.cpp:392] WRITE
+W1120 13:43:35.174335 3114976 transfer_task.cpp:589] local_ep=192.168.1.246:13832
+W1120 13:43:35.174347 3114976 transfer_task.cpp:591] h.transport_endpoint_=10.0.13.1:12674
+I1120 13:43:35.175267 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175316 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175323 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175328 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175331 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175335 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175339 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175343 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175347 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175351 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175355 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175359 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175364 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175367 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175371 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175375 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175379 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175382 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175386 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175390 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175395 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175408 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175412 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175416 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175420 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175424 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175428 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175431 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175436 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175439 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175443 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175447 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.175451 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.181712 3114871 worker_pool.cpp:244] daole performPostSend, endpoint=10.0.13.1:12674@rocep26s0f0, connected=0, active=1
+I1120 13:43:35.181753 3114871 worker_pool.cpp:248] Worker[1]: Endpoint not connected, calling setupConnectionsByActive for 10.0.13.1:12674@rocep26s0f0
+I1120 13:43:35.181766 3114871 rdma_endpoint.cpp:114] setupConnectionsByActive10.0.13.1:12674@rocep26s0f0
+I1120 13:43:35.181782 3114871 rdma_endpoint.cpp:145] setupConnectionsByActive4: calling sendHandshake, peer_nic_path=10.0.13.1:12674@rocep26s0f0, peer_server_name=10.0.13.1:12674, local_desc.local_nic_path=192.168.1.246:13832@rocep26s0f0, local_desc.peer_nic_path=10.0.13.1:12674@rocep26s0f0, local_desc.qp_num.size=2
+I1120 13:43:35.181793 3114871 transfer_metadata.cpp:712] sendHandshake: peer_server_name=10.0.13.1:12674
+I1120 13:43:35.181804 3114871 transfer_metadata.cpp:659] getRpcMetaEntry: not in cache, server_name=10.0.13.1:12674, p2p_mode=0
+I1120 13:43:35.182479 3114871 transfer_metadata.cpp:674] getRpcMetaEntry: got from metadata server, ip=192.168.1.243, port=16183
+I1120 13:43:35.182507 3114871 transfer_metadata.cpp:677] getRpcMetaEntry: caching result, server_name=10.0.13.1:12674, ip=192.168.1.243, port=16183
+I1120 13:43:35.182519 3114871 transfer_metadata.cpp:718] sendHandshake: will connect to 192.168.1.243:16183
+I1120 13:43:35.182538 3114871 transfer_metadata.cpp:722] sendHandshake: calling handshake_plugin_->send()...
+daole put lmcache before check metadata handling mode
+W1120 13:43:35.193140 3114978 transfer_task.cpp:392] WRITE
+W1120 13:43:35.193202 3114978 transfer_task.cpp:589] local_ep=192.168.1.246:12692
+W1120 13:43:35.193217 3114978 transfer_task.cpp:591] h.transport_endpoint_=10.0.13.1:14140
+I1120 13:43:35.194386 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194505 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194525 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194540 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194556 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194571 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194607 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194622 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194638 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194653 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194669 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194684 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194698 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194713 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194729 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194744 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194759 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194774 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194789 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194804 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194819 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194835 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194850 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194866 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194881 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194896 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194911 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194926 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194941 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194957 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194972 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.194988 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.195003 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.197034 3114765 worker_pool.cpp:244] daole performPostSend, endpoint=10.0.13.1:14140@rocep26s0f0, connected=0, active=1
+I1120 13:43:35.197086 3114765 worker_pool.cpp:248] Worker[1]: Endpoint not connected, calling setupConnectionsByActive for 10.0.13.1:14140@rocep26s0f0
+I1120 13:43:35.197103 3114765 rdma_endpoint.cpp:114] setupConnectionsByActive10.0.13.1:14140@rocep26s0f0
+I1120 13:43:35.197121 3114765 rdma_endpoint.cpp:145] setupConnectionsByActive4: calling sendHandshake, peer_nic_path=10.0.13.1:14140@rocep26s0f0, peer_server_name=10.0.13.1:14140, local_desc.local_nic_path=192.168.1.246:12692@rocep26s0f0, local_desc.peer_nic_path=10.0.13.1:14140@rocep26s0f0, local_desc.qp_num.size=2
+I1120 13:43:35.197150 3114765 transfer_metadata.cpp:712] sendHandshake: peer_server_name=10.0.13.1:14140
+I1120 13:43:35.197163 3114765 transfer_metadata.cpp:659] getRpcMetaEntry: not in cache, server_name=10.0.13.1:14140, p2p_mode=0
+I1120 13:43:35.198009 3114765 transfer_metadata.cpp:674] getRpcMetaEntry: got from metadata server, ip=192.168.1.243, port=16640
+I1120 13:43:35.198041 3114765 transfer_metadata.cpp:677] getRpcMetaEntry: caching result, server_name=10.0.13.1:14140, ip=192.168.1.243, port=16640
+I1120 13:43:35.198057 3114765 transfer_metadata.cpp:718] sendHandshake: will connect to 192.168.1.243:16640
+I1120 13:43:35.198081 3114765 transfer_metadata.cpp:722] sendHandshake: calling handshake_plugin_->send()...
+I1120 13:43:35.204291 3114765 transfer_metadata.cpp:725] sendHandshake: handshake_plugin_->send() returned: 0
+I1120 13:43:35.204362 3114765 rdma_endpoint.cpp:154] sendHandshake returned normally: rc=0, peer_nic_path=10.0.13.1:14140@rocep26s0f0
+I1120 13:43:35.204378 3114765 rdma_endpoint.cpp:176] Checking peer_desc.reply_msg, empty=1
+I1120 13:43:35.204403 3114765 rdma_endpoint.cpp:184] setupConnectionsByActive510.0.13.1:14140@rocep26s0f0
+I1120 13:43:35.204411 3114765 rdma_endpoint.cpp:195] OK request  local.local_nic_path: 192.168.1.246:12692@rocep26s0f0, local.peer_nic_path: 10.0.13.1:14140@rocep26s0f0, peer.local_nic_path: 10.0.13.1:14140@rocep26s0f0, peer.peer_nic_path: 192.168.1.246:12692@rocep26s0f0
+I1120 13:43:35.204417 3114765 rdma_endpoint.cpp:202] setupConnectionsByActive610.0.13.1:14140@rocep26s0f0
+I1120 13:43:35.208679 3114765 worker_pool.cpp:250] Worker[1]: setupConnectionsByActive returned: 0
+I1120 13:43:35.208705 3114765 worker_pool.cpp:273] Worker[1]: Submitting 32 slices to endpoint 10.0.13.1:14140@rocep26s0f0 (total submitted: 1)
+W1120 13:43:35.209039 3114978 client.cpp:714] Put time: 15944 us
+[32;20m[2025-11-20 13:43:35,210] LMCache INFO:[0m Put time for key KV_2LTD@test_model@4@0@-785832912e6b0cf5: 19707 us [3m(mooncakestore_connector.py:446:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[KV-0] Put iteration 0: key=KV_2LTD@test_model@4@0@-785832912e6b0cf5..., size=2.00MB, time=20.06ms
+W1120 13:43:35.211879 3114978 transfer_task.cpp:394] READ
+W1120 13:43:35.211902 3114978 transfer_task.cpp:589] local_ep=192.168.1.246:12692
+W1120 13:43:35.211908 3114978 transfer_task.cpp:591] h.transport_endpoint_=10.0.13.1:14140
+I1120 13:43:35.211926 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.211947 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.211954 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.211961 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.211966 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.211972 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.211978 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.211984 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.211990 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.211995 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.212002 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.212016 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.212023 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.212028 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.212033 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.212039 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.212044 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.212050 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.212057 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.212064 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.212069 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.212074 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.212080 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.212085 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.212091 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.212097 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.212102 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.212108 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.212114 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.212119 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.212126 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.212131 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.212136 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:43:35.212174 3114765 worker_pool.cpp:244] daole performPostSend, endpoint=10.0.13.1:14140@rocep26s0f0, connected=1, active=1
+I1120 13:43:35.212188 3114765 worker_pool.cpp:268] Worker[1]: Endpoint already connected: 10.0.13.1:14140@rocep26s0f0
+I1120 13:43:35.212195 3114765 worker_pool.cpp:273] Worker[1]: Submitting 32 slices to endpoint 10.0.13.1:14140@rocep26s0f0 (total submitted: 2)
+[KV-0] Get iteration 0: time=2.81ms
+/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py:4631: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py:4631: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+All2All loop
+
+================================================================================
+[Monitor-1] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      2.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=   1343.09 GB, Rate=   0.035 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  24278.48 GB, Rate=   0.000 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+I1120 13:43:36.362733 3114871 transfer_metadata.cpp:725] sendHandshake: handshake_plugin_->send() returned: 0
+I1120 13:43:36.362823 3114871 rdma_endpoint.cpp:154] sendHandshake returned normally: rc=0, peer_nic_path=10.0.13.1:12674@rocep26s0f0
+I1120 13:43:36.362839 3114871 rdma_endpoint.cpp:176] Checking peer_desc.reply_msg, empty=1
+I1120 13:43:36.362854 3114871 rdma_endpoint.cpp:184] setupConnectionsByActive510.0.13.1:12674@rocep26s0f0
+I1120 13:43:36.362865 3114871 rdma_endpoint.cpp:195] OK request  local.local_nic_path: 192.168.1.246:13832@rocep26s0f0, local.peer_nic_path: 10.0.13.1:12674@rocep26s0f0, peer.local_nic_path: 10.0.13.1:12674@rocep26s0f0, peer.peer_nic_path: 192.168.1.246:13832@rocep26s0f0
+I1120 13:43:36.362879 3114871 rdma_endpoint.cpp:202] setupConnectionsByActive610.0.13.1:12674@rocep26s0f0
+I1120 13:43:36.364367 3114871 worker_pool.cpp:250] Worker[1]: setupConnectionsByActive returned: 0
+I1120 13:43:36.364387 3114871 worker_pool.cpp:273] Worker[1]: Submitting 32 slices to endpoint 10.0.13.1:12674@rocep26s0f0 (total submitted: 1)
+W1120 13:43:36.365027 3114976 client.cpp:714] Put time: 1190799 us
+[32;20m[2025-11-20 13:43:36,366] LMCache INFO:[0m Put time for key KV_2LTD@test_model@4@1@6ed084bd586e760b: 1193976 us [3m(mooncakestore_connector.py:446:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[KV-1] Put iteration 0: key=KV_2LTD@test_model@4@1@6ed084bd586e760b..., size=2.00MB, time=1194.28ms
+W1120 13:43:36.367404 3114976 transfer_task.cpp:394] READ
+W1120 13:43:36.367431 3114976 transfer_task.cpp:589] local_ep=192.168.1.246:13832
+W1120 13:43:36.367435 3114976 transfer_task.cpp:591] h.transport_endpoint_=10.0.13.1:12674
+I1120 13:43:36.367453 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367465 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367470 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367475 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367478 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367481 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367486 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367488 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367492 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367496 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367499 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367502 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367516 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367520 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367523 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367527 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367530 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367534 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367537 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367542 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367544 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367548 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367551 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367555 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367558 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367563 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367565 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367568 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367573 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367575 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367579 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367583 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.367586 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:36.369273 3114873 worker_pool.cpp:244] daole performPostSend, endpoint=10.0.13.1:12674@rocep62s0f0, connected=0, active=1
+I1120 13:43:36.369306 3114873 worker_pool.cpp:248] Worker[0]: Endpoint not connected, calling setupConnectionsByActive for 10.0.13.1:12674@rocep62s0f0
+I1120 13:43:36.369316 3114873 rdma_endpoint.cpp:114] setupConnectionsByActive10.0.13.1:12674@rocep62s0f0
+I1120 13:43:36.369331 3114873 rdma_endpoint.cpp:145] setupConnectionsByActive4: calling sendHandshake, peer_nic_path=10.0.13.1:12674@rocep62s0f0, peer_server_name=10.0.13.1:12674, local_desc.local_nic_path=192.168.1.246:13832@rocep62s0f0, local_desc.peer_nic_path=10.0.13.1:12674@rocep62s0f0, local_desc.qp_num.size=2
+I1120 13:43:36.369341 3114873 transfer_metadata.cpp:712] sendHandshake: peer_server_name=10.0.13.1:12674
+I1120 13:43:36.369351 3114873 transfer_metadata.cpp:652] getRpcMetaEntry: found in cache, server_name=10.0.13.1:12674, cached_ip=192.168.1.243, cached_port=16183
+I1120 13:43:36.369359 3114873 transfer_metadata.cpp:718] sendHandshake: will connect to 192.168.1.243:16183
+I1120 13:43:36.369382 3114873 transfer_metadata.cpp:722] sendHandshake: calling handshake_plugin_->send()...
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+I1120 13:43:38.408561 3114873 transfer_metadata.cpp:725] sendHandshake: handshake_plugin_->send() returned: 0
+I1120 13:43:38.408694 3114873 rdma_endpoint.cpp:154] sendHandshake returned normally: rc=0, peer_nic_path=10.0.13.1:12674@rocep62s0f0
+I1120 13:43:38.408711 3114873 rdma_endpoint.cpp:176] Checking peer_desc.reply_msg, empty=1
+I1120 13:43:38.408725 3114873 rdma_endpoint.cpp:184] setupConnectionsByActive510.0.13.1:12674@rocep62s0f0
+I1120 13:43:38.408737 3114873 rdma_endpoint.cpp:195] OK request  local.local_nic_path: 192.168.1.246:13832@rocep62s0f0, local.peer_nic_path: 10.0.13.1:12674@rocep62s0f0, peer.local_nic_path: 10.0.13.1:12674@rocep62s0f0, peer.peer_nic_path: 192.168.1.246:13832@rocep62s0f0
+I1120 13:43:38.408751 3114873 rdma_endpoint.cpp:202] setupConnectionsByActive610.0.13.1:12674@rocep62s0f0
+I1120 13:43:38.410251 3114873 worker_pool.cpp:250] Worker[0]: setupConnectionsByActive returned: 0
+I1120 13:43:38.410274 3114873 worker_pool.cpp:273] Worker[0]: Submitting 32 slices to endpoint 10.0.13.1:12674@rocep62s0f0 (total submitted: 2)
+[KV-1] Get iteration 0: time=2045.33ms
+All2All loop
+[All2All-0] Iteration 10: 639.96MB transferred in 300.02ms
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+
+================================================================================
+[Monitor-0] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      4.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=   1348.25 GB, Rate=   8.172 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  24283.78 GB, Rate=  10.420 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+
+================================================================================
+[Monitor-1] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      4.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=   1349.06 GB, Rate=  13.671 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  24284.41 GB, Rate=  10.729 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+[All2All-0] Iteration 20: 735.73MB transferred in 332.04ms
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+
+================================================================================
+[Monitor-0] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      4.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=   1354.51 GB, Rate=  10.399 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  24289.36 GB, Rate=   9.724 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+All2All loop
+[All2All-0] Iteration 30: 693.07MB transferred in 355.32ms
+All2All loop
+daole put lmcache before check metadata handling mode
+W1120 13:43:45.322130 3114978 transfer_task.cpp:392] WRITE
+W1120 13:43:45.322207 3114978 transfer_task.cpp:589] local_ep=192.168.1.246:12692
+W1120 13:43:45.322223 3114978 transfer_task.cpp:591] h.transport_endpoint_=192.168.1.246:13832
+I1120 13:43:45.323225 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323277 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323295 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323312 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323328 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323343 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323359 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323374 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323390 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323405 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323421 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323436 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323451 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323467 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323482 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323498 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323513 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323527 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323542 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323558 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323573 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323588 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323603 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323639 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323655 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323670 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323685 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323701 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323716 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323731 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323746 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323762 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.323778 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.325973 3114842 worker_pool.cpp:244] daole performPostSend, endpoint=192.168.1.246:13832@rocep62s0f0, connected=0, active=1
+I1120 13:43:45.326031 3114842 worker_pool.cpp:248] Worker[1]: Endpoint not connected, calling setupConnectionsByActive for 192.168.1.246:13832@rocep62s0f0
+I1120 13:43:45.326047 3114842 rdma_endpoint.cpp:114] setupConnectionsByActive192.168.1.246:13832@rocep62s0f0
+I1120 13:43:45.326067 3114842 rdma_endpoint.cpp:145] setupConnectionsByActive4: calling sendHandshake, peer_nic_path=192.168.1.246:13832@rocep62s0f0, peer_server_name=192.168.1.246:13832, local_desc.local_nic_path=192.168.1.246:12692@rocep62s0f0, local_desc.peer_nic_path=192.168.1.246:13832@rocep62s0f0, local_desc.qp_num.size=2
+I1120 13:43:45.326081 3114842 transfer_metadata.cpp:712] sendHandshake: peer_server_name=192.168.1.246:13832
+I1120 13:43:45.326097 3114842 transfer_metadata.cpp:659] getRpcMetaEntry: not in cache, server_name=192.168.1.246:13832, p2p_mode=0
+I1120 13:43:45.327036 3114842 transfer_metadata.cpp:674] getRpcMetaEntry: got from metadata server, ip=192.168.1.246, port=15446
+I1120 13:43:45.327072 3114842 transfer_metadata.cpp:677] getRpcMetaEntry: caching result, server_name=192.168.1.246:13832, ip=192.168.1.246, port=15446
+I1120 13:43:45.327095 3114842 transfer_metadata.cpp:718] sendHandshake: will connect to 192.168.1.246:15446
+I1120 13:43:45.327119 3114842 transfer_metadata.cpp:722] sendHandshake: calling handshake_plugin_->send()...
+I1120 13:43:45.329560 3114882 rdma_endpoint.cpp:223] setupConnectionsByPassive2: Verifying nic paths - peer_nic_path=192.168.1.246:13832@rocep62s0f0, local_nic_path=192.168.1.246:12692@rocep62s0f0
+I1120 13:43:45.330175 3114882 rdma_endpoint.cpp:248] setupConnectionsByPassive3: Parsed peer_server_name=192.168.1.246:12692, peer_nic_name=rocep62s0f0
+I1120 13:43:45.331348 3114882 rdma_endpoint.cpp:256] setupConnectionsByPassive4: Found peer device, calling doSetupConnection with gid=00:00:00:00:00:00:00:00:00:00:ff:ff:0a:02:0e:01, lid=0
+I1120 13:43:45.332731 3114882 rdma_endpoint.cpp:260] setupConnectionsByPassive5: doSetupConnection returned 0
+I1120 13:43:45.333012 3114842 transfer_metadata.cpp:725] sendHandshake: handshake_plugin_->send() returned: 0
+I1120 13:43:45.333082 3114842 rdma_endpoint.cpp:154] sendHandshake returned normally: rc=0, peer_nic_path=192.168.1.246:13832@rocep62s0f0
+I1120 13:43:45.333099 3114842 rdma_endpoint.cpp:176] Checking peer_desc.reply_msg, empty=1
+I1120 13:43:45.333113 3114842 rdma_endpoint.cpp:184] setupConnectionsByActive5192.168.1.246:13832@rocep62s0f0
+I1120 13:43:45.333127 3114842 rdma_endpoint.cpp:195] OK request  local.local_nic_path: 192.168.1.246:12692@rocep62s0f0, local.peer_nic_path: 192.168.1.246:13832@rocep62s0f0, peer.local_nic_path: 192.168.1.246:13832@rocep62s0f0, peer.peer_nic_path: 192.168.1.246:12692@rocep62s0f0
+I1120 13:43:45.333160 3114842 rdma_endpoint.cpp:202] setupConnectionsByActive6192.168.1.246:13832@rocep62s0f0
+I1120 13:43:45.334326 3114842 worker_pool.cpp:250] Worker[1]: setupConnectionsByActive returned: 0
+I1120 13:43:45.334338 3114842 worker_pool.cpp:273] Worker[1]: Submitting 32 slices to endpoint 192.168.1.246:13832@rocep62s0f0 (total submitted: 3)
+W1120 13:43:45.334753 3114978 client.cpp:714] Put time: 12632 us
+[32;20m[2025-11-20 13:43:45,335] LMCache INFO:[0m Put time for key KV_2LTD@test_model@4@0@-43ab530a63cf2a15: 14732 us [3m(mooncakestore_connector.py:446:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+W1120 13:43:45.336627 3114978 transfer_task.cpp:394] READ
+W1120 13:43:45.336642 3114978 transfer_task.cpp:589] local_ep=192.168.1.246:12692
+W1120 13:43:45.336647 3114978 transfer_task.cpp:591] h.transport_endpoint_=192.168.1.246:13832
+I1120 13:43:45.336663 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336678 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336684 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336690 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336697 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336702 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336709 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336714 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336719 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336725 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336730 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336736 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336742 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336748 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336755 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336759 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336766 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336771 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336777 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336782 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336788 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336794 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336799 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336805 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336822 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336827 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336833 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336839 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336845 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336851 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336856 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336862 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336867 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:45.336881 3114842 worker_pool.cpp:244] daole performPostSend, endpoint=192.168.1.246:13832@rocep62s0f0, connected=1, active=1
+I1120 13:43:45.336895 3114842 worker_pool.cpp:268] Worker[1]: Endpoint already connected: 192.168.1.246:13832@rocep62s0f0
+I1120 13:43:45.336900 3114842 worker_pool.cpp:273] Worker[1]: Submitting 32 slices to endpoint 192.168.1.246:13832@rocep62s0f0 (total submitted: 4)
+All2All loop
+All2All loop
+
+================================================================================
+[Monitor-1] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      6.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=   1354.98 GB, Rate=   7.914 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  24289.96 GB, Rate=  10.044 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+I1120 13:43:47.470604 3114882 rdma_endpoint.cpp:223] setupConnectionsByPassive2: Verifying nic paths - peer_nic_path=192.168.1.246:13832@rocep62s0f0, local_nic_path=10.0.13.1:14140@rocep26s0f0
+I1120 13:43:47.470677 3114882 rdma_endpoint.cpp:248] setupConnectionsByPassive3: Parsed peer_server_name=10.0.13.1:14140, peer_nic_name=rocep26s0f0
+I1120 13:43:47.471575 3114882 rdma_endpoint.cpp:256] setupConnectionsByPassive4: Found peer device, calling doSetupConnection with gid=00:00:00:00:00:00:00:00:00:00:ff:ff:0a:02:0d:01, lid=0
+I1120 13:43:47.473075 3114882 rdma_endpoint.cpp:260] setupConnectionsByPassive5: doSetupConnection returned 0
+I1120 13:43:47.475348 3114882 rdma_endpoint.cpp:223] setupConnectionsByPassive2: Verifying nic paths - peer_nic_path=192.168.1.246:13832@rocep26s0f0, local_nic_path=10.0.13.1:14140@rocep26s0f0
+I1120 13:43:47.475371 3114882 rdma_endpoint.cpp:248] setupConnectionsByPassive3: Parsed peer_server_name=10.0.13.1:14140, peer_nic_name=rocep26s0f0
+I1120 13:43:47.475379 3114882 rdma_endpoint.cpp:256] setupConnectionsByPassive4: Found peer device, calling doSetupConnection with gid=00:00:00:00:00:00:00:00:00:00:ff:ff:0a:02:0d:01, lid=0
+I1120 13:43:47.476598 3114882 rdma_endpoint.cpp:260] setupConnectionsByPassive5: doSetupConnection returned 0
+I1120 13:43:47.484651 3114882 rdma_endpoint.cpp:223] setupConnectionsByPassive2: Verifying nic paths - peer_nic_path=192.168.1.246:13832@rocep26s0f0, local_nic_path=10.0.13.1:14140@rocep62s0f0
+I1120 13:43:47.484714 3114882 rdma_endpoint.cpp:248] setupConnectionsByPassive3: Parsed peer_server_name=10.0.13.1:14140, peer_nic_name=rocep62s0f0
+I1120 13:43:47.484736 3114882 rdma_endpoint.cpp:256] setupConnectionsByPassive4: Found peer device, calling doSetupConnection with gid=00:00:00:00:00:00:00:00:00:00:ff:ff:0a:00:0d:01, lid=0
+I1120 13:43:47.485941 3114882 rdma_endpoint.cpp:260] setupConnectionsByPassive5: doSetupConnection returned 0
+I1120 13:43:47.487820 3114882 rdma_endpoint.cpp:223] setupConnectionsByPassive2: Verifying nic paths - peer_nic_path=192.168.1.246:13832@rocep62s0f0, local_nic_path=10.0.13.1:14140@rocep62s0f0
+I1120 13:43:47.487852 3114882 rdma_endpoint.cpp:248] setupConnectionsByPassive3: Parsed peer_server_name=10.0.13.1:14140, peer_nic_name=rocep62s0f0
+I1120 13:43:47.487864 3114882 rdma_endpoint.cpp:256] setupConnectionsByPassive4: Found peer device, calling doSetupConnection with gid=00:00:00:00:00:00:00:00:00:00:ff:ff:0a:00:0d:01, lid=0
+I1120 13:43:47.489041 3114882 rdma_endpoint.cpp:260] setupConnectionsByPassive5: doSetupConnection returned 0
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+[All2All-0] Iteration 40: 783.46MB transferred in 368.12ms
+All2All loop
+daole put lmcache before check metadata handling mode
+W1120 13:43:48.494279 3114976 transfer_task.cpp:392] WRITE
+W1120 13:43:48.494359 3114976 transfer_task.cpp:589] local_ep=192.168.1.246:13832
+W1120 13:43:48.494375 3114976 transfer_task.cpp:591] h.transport_endpoint_=10.0.13.1:12674
+I1120 13:43:48.494444 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494483 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494503 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494517 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494534 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494549 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494565 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494580 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494596 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494611 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494628 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494643 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494658 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494673 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494688 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494704 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494719 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494736 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494776 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494791 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494807 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494822 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494836 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494851 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494867 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494882 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494897 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494912 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494928 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494943 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494958 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494973 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.494988 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.495069 3114873 worker_pool.cpp:244] daole performPostSend, endpoint=10.0.13.1:12674@rocep62s0f0, connected=1, active=1
+I1120 13:43:48.495121 3114873 worker_pool.cpp:268] Worker[0]: Endpoint already connected: 10.0.13.1:12674@rocep62s0f0
+I1120 13:43:48.495136 3114873 worker_pool.cpp:273] Worker[0]: Submitting 32 slices to endpoint 10.0.13.1:12674@rocep62s0f0 (total submitted: 3)
+W1120 13:43:48.495553 3114976 client.cpp:714] Put time: 1282 us
+[32;20m[2025-11-20 13:43:48,496] LMCache INFO:[0m Put time for key KV_2LTD@test_model@4@1@23b6fbb4995ae7a3: 3262 us [3m(mooncakestore_connector.py:446:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+W1120 13:43:48.497227 3114976 transfer_task.cpp:394] READ
+W1120 13:43:48.497259 3114976 transfer_task.cpp:589] local_ep=192.168.1.246:13832
+W1120 13:43:48.497270 3114976 transfer_task.cpp:591] h.transport_endpoint_=10.0.13.1:12674
+I1120 13:43:48.497298 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497328 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497344 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497357 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497370 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497385 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497399 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497412 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497426 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497457 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497470 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497483 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497498 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497510 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497524 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497537 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497550 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497565 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497579 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497592 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497606 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497619 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497632 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497645 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497659 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497673 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497685 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497699 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497711 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497725 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497740 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497752 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497766 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:43:48.497792 3114873 worker_pool.cpp:244] daole performPostSend, endpoint=10.0.13.1:12674@rocep62s0f0, connected=1, active=1
+I1120 13:43:48.497812 3114873 worker_pool.cpp:268] Worker[0]: Endpoint already connected: 10.0.13.1:12674@rocep62s0f0
+I1120 13:43:48.497823 3114873 worker_pool.cpp:273] Worker[0]: Submitting 32 slices to endpoint 10.0.13.1:12674@rocep62s0f0 (total submitted: 4)
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+
+================================================================================
+[Monitor-0] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      8.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=   1360.48 GB, Rate=  11.197 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  24295.13 GB, Rate=   5.766 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+All2All loop
+All2All loop
+
+================================================================================
+[Monitor-1] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      8.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=   1360.48 GB, Rate=  11.197 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  24295.13 GB, Rate=   5.766 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+[All2All-0] Iteration 50: 722.35MB transferred in 352.93ms
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+[All2All-0] Iteration 60: 719.26MB transferred in 316.75ms
+All2All loop
+All2All loop
+All2All loop
+
+================================================================================
+[Monitor-0] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      8.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=   1365.78 GB, Rate=   7.294 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  24300.26 GB, Rate=   7.528 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+All2All loop
+All2All loop
+daole put lmcache before check metadata handling mode
+W1120 13:43:55.409561 3114978 transfer_task.cpp:392] WRITE
+W1120 13:43:55.409638 3114978 transfer_task.cpp:589] local_ep=192.168.1.246:12692
+W1120 13:43:55.409653 3114978 transfer_task.cpp:591] h.transport_endpoint_=192.168.1.246:12692
+W1120 13:43:55.410420 3114978 client.cpp:714] Put time: 870 us
+[32;20m[2025-11-20 13:43:55,411] LMCache INFO:[0m Put time for key KV_2LTD@test_model@4@0@4d464998205913bc: 2650 us [3m(mooncakestore_connector.py:446:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+W1120 13:43:55.412024 3114978 transfer_task.cpp:394] READ
+W1120 13:43:55.412052 3114978 transfer_task.cpp:589] local_ep=192.168.1.246:12692
+W1120 13:43:55.412065 3114978 transfer_task.cpp:591] h.transport_endpoint_=192.168.1.246:12692
+All2All loop
+All2All loop
+
+================================================================================
+[Monitor-1] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=     10.00 MB, Rate=   0.166 Gbit/s
+  Hardware : Total=   1366.47 GB, Rate=  11.855 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  24300.91 GB, Rate=  11.195 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+[All2All-0] Iteration 70: 695.21MB transferred in 306.53ms
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+daole put lmcache before check metadata handling mode
+W1120 13:43:58.581472 3114976 transfer_task.cpp:392] WRITE
+W1120 13:43:58.581552 3114976 transfer_task.cpp:589] local_ep=192.168.1.246:13832
+W1120 13:43:58.581569 3114976 transfer_task.cpp:591] h.transport_endpoint_=192.168.1.246:13832
+W1120 13:43:58.582348 3114976 client.cpp:714] Put time: 888 us
+[32;20m[2025-11-20 13:43:58,583] LMCache INFO:[0m Put time for key KV_2LTD@test_model@4@1@-231d9f7fa53f1d06: 3943 us [3m(mooncakestore_connector.py:446:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+W1120 13:43:58.585361 3114976 transfer_task.cpp:394] READ
+W1120 13:43:58.585417 3114976 transfer_task.cpp:589] local_ep=192.168.1.246:13832
+W1120 13:43:58.585430 3114976 transfer_task.cpp:591] h.transport_endpoint_=192.168.1.246:13832
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+
+================================================================================
+[Monitor-0] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=     12.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=   1371.51 GB, Rate=   8.347 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  24306.01 GB, Rate=  11.865 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+
+================================================================================
+[Monitor-1] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=     12.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=   1372.00 GB, Rate=   8.388 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  24306.51 GB, Rate=   8.391 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+I1120 13:44:00.625137 3114882 rdma_endpoint.cpp:223] setupConnectionsByPassive2: Verifying nic paths - peer_nic_path=192.168.1.246:13832@rocep26s0f0, local_nic_path=10.0.13.1:12674@rocep62s0f0
+I1120 13:44:00.625209 3114882 rdma_endpoint.cpp:248] setupConnectionsByPassive3: Parsed peer_server_name=10.0.13.1:12674, peer_nic_name=rocep62s0f0
+I1120 13:44:00.625234 3114882 rdma_endpoint.cpp:256] setupConnectionsByPassive4: Found peer device, calling doSetupConnection with gid=00:00:00:00:00:00:00:00:00:00:ff:ff:0a:00:0d:01, lid=0
+I1120 13:44:00.626647 3114882 rdma_endpoint.cpp:260] setupConnectionsByPassive5: doSetupConnection returned 0
+I1120 13:44:00.634995 3114882 rdma_endpoint.cpp:223] setupConnectionsByPassive2: Verifying nic paths - peer_nic_path=192.168.1.246:13832@rocep62s0f0, local_nic_path=10.0.13.1:12674@rocep26s0f0
+I1120 13:44:00.635038 3114882 rdma_endpoint.cpp:248] setupConnectionsByPassive3: Parsed peer_server_name=10.0.13.1:12674, peer_nic_name=rocep26s0f0
+I1120 13:44:00.635051 3114882 rdma_endpoint.cpp:256] setupConnectionsByPassive4: Found peer device, calling doSetupConnection with gid=00:00:00:00:00:00:00:00:00:00:ff:ff:0a:02:0d:01, lid=0
+I1120 13:44:00.636232 3114882 rdma_endpoint.cpp:260] setupConnectionsByPassive5: doSetupConnection returned 0
+All2All loop
+All2All loop
+All2All loop
+[All2All-0] Iteration 80: 679.72MB transferred in 326.08ms
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+[All2All-0] Iteration 90: 632.24MB transferred in 289.09ms
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+
+================================================================================
+[Monitor-0] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=     12.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=   1377.58 GB, Rate=  12.717 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  24311.96 GB, Rate=  11.511 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+All2All loop
+All2All loop
+daole put lmcache before check metadata handling mode
+W1120 13:44:05.520947 3114978 transfer_task.cpp:392] WRITE
+W1120 13:44:05.521112 3114978 transfer_task.cpp:589] local_ep=192.168.1.246:12692
+W1120 13:44:05.521162 3114978 transfer_task.cpp:591] h.transport_endpoint_=192.168.1.246:13832
+I1120 13:44:05.521318 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.521454 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.521522 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.521559 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.521615 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.521725 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.521780 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.521832 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.521865 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.521914 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.521960 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.522014 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.522068 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.522100 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.522135 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.522185 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.522238 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.522281 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.522337 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.522388 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.522441 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.522490 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.522543 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.522594 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.522629 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.522683 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.522732 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.522775 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.522831 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.522882 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.522934 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.522979 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.523027 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.523331 3114842 worker_pool.cpp:244] daole performPostSend, endpoint=192.168.1.246:13832@rocep62s0f0, connected=1, active=1
+I1120 13:44:05.523473 3114842 worker_pool.cpp:268] Worker[1]: Endpoint already connected: 192.168.1.246:13832@rocep62s0f0
+I1120 13:44:05.523507 3114842 worker_pool.cpp:273] Worker[1]: Submitting 32 slices to endpoint 192.168.1.246:13832@rocep62s0f0 (total submitted: 5)
+W1120 13:44:05.523947 3114978 client.cpp:714] Put time: 3025 us
+[32;20m[2025-11-20 13:44:05,525] LMCache INFO:[0m Put time for key KV_2LTD@test_model@4@0@538bbe846c5e90ef: 6438 us [3m(mooncakestore_connector.py:446:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+W1120 13:44:05.527346 3114978 transfer_task.cpp:394] READ
+W1120 13:44:05.527442 3114978 transfer_task.cpp:589] local_ep=192.168.1.246:12692
+W1120 13:44:05.527458 3114978 transfer_task.cpp:591] h.transport_endpoint_=192.168.1.246:13832
+I1120 13:44:05.527539 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.527632 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.527684 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.527731 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.527778 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.527829 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.527881 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.527910 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.527951 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.527971 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.528004 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.528044 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.528091 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.528131 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.528179 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.528231 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.528357 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.528416 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.528463 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.528515 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.528559 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.528606 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.528653 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.528702 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.528714 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.528728 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.528740 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.528750 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.528774 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.528784 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.528796 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.528803 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.528815 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:05.528914 3114842 worker_pool.cpp:244] daole performPostSend, endpoint=192.168.1.246:13832@rocep62s0f0, connected=1, active=1
+I1120 13:44:05.529039 3114842 worker_pool.cpp:268] Worker[1]: Endpoint already connected: 192.168.1.246:13832@rocep62s0f0
+I1120 13:44:05.529075 3114842 worker_pool.cpp:273] Worker[1]: Submitting 32 slices to endpoint 192.168.1.246:13832@rocep62s0f0 (total submitted: 6)
+
+================================================================================
+[Monitor-1] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=     14.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=   1378.10 GB, Rate=   8.654 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  24312.39 GB, Rate=   7.305 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+[All2All-0] Iteration 100: 624.20MB transferred in 287.95ms
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+daole put lmcache before check metadata handling mode
+W1120 13:44:08.667562 3114976 transfer_task.cpp:392] WRITE
+W1120 13:44:08.667635 3114976 transfer_task.cpp:589] local_ep=192.168.1.246:13832
+W1120 13:44:08.667651 3114976 transfer_task.cpp:591] h.transport_endpoint_=10.0.13.1:14140
+I1120 13:44:08.667725 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.667771 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.667794 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.667811 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.667826 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.667841 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.667857 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.667872 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.667887 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.667905 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.667944 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.667963 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.667977 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.667992 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.668007 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.668023 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.668038 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.668056 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.668072 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.668087 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.668103 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.668119 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.668135 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.668150 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.668165 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.668180 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.668195 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.668211 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.668226 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.668241 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.668283 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.668314 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.668340 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.668448 3114871 worker_pool.cpp:244] daole performPostSend, endpoint=10.0.13.1:14140@rocep26s0f0, connected=1, active=1
+I1120 13:44:08.668479 3114871 worker_pool.cpp:268] Worker[1]: Endpoint already connected: 10.0.13.1:14140@rocep26s0f0
+I1120 13:44:08.668486 3114871 worker_pool.cpp:273] Worker[1]: Submitting 32 slices to endpoint 10.0.13.1:14140@rocep26s0f0 (total submitted: 5)
+W1120 13:44:08.668869 3114976 client.cpp:714] Put time: 1317 us
+[32;20m[2025-11-20 13:44:08,669] LMCache INFO:[0m Put time for key KV_2LTD@test_model@4@1@33c59973b56949c1: 3383 us [3m(mooncakestore_connector.py:446:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+W1120 13:44:08.670792 3114976 transfer_task.cpp:394] READ
+W1120 13:44:08.670828 3114976 transfer_task.cpp:589] local_ep=192.168.1.246:13832
+W1120 13:44:08.670841 3114976 transfer_task.cpp:591] h.transport_endpoint_=10.0.13.1:14140
+I1120 13:44:08.670872 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.670904 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.670938 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.670954 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.670979 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.670994 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671011 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671026 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671041 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671056 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671072 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671087 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671103 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671118 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671133 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671149 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671164 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671178 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671195 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671209 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671224 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671239 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671255 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671270 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671285 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671300 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671315 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671331 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671346 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671361 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671376 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671392 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671409 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:08.671468 3114871 worker_pool.cpp:244] daole performPostSend, endpoint=10.0.13.1:14140@rocep26s0f0, connected=1, active=1
+I1120 13:44:08.671492 3114871 worker_pool.cpp:268] Worker[1]: Endpoint already connected: 10.0.13.1:14140@rocep26s0f0
+I1120 13:44:08.671499 3114871 worker_pool.cpp:273] Worker[1]: Submitting 32 slices to endpoint 10.0.13.1:14140@rocep26s0f0 (total submitted: 6)
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+I1120 13:44:09.710704 3114858 rdma_endpoint.cpp:223] setupConnectionsByPassive2: Verifying nic paths - peer_nic_path=192.168.1.246:12692@rocep62s0f0, local_nic_path=10.0.13.1:14140@rocep26s0f0
+I1120 13:44:09.710846 3114858 rdma_endpoint.cpp:248] setupConnectionsByPassive3: Parsed peer_server_name=10.0.13.1:14140, peer_nic_name=rocep26s0f0
+I1120 13:44:09.710913 3114858 rdma_endpoint.cpp:256] setupConnectionsByPassive4: Found peer device, calling doSetupConnection with gid=00:00:00:00:00:00:00:00:00:00:ff:ff:0a:02:0d:01, lid=0
+I1120 13:44:09.712692 3114858 rdma_endpoint.cpp:260] setupConnectionsByPassive5: doSetupConnection returned 0
+I1120 13:44:09.720546 3114858 rdma_endpoint.cpp:223] setupConnectionsByPassive2: Verifying nic paths - peer_nic_path=192.168.1.246:12692@rocep62s0f0, local_nic_path=10.0.13.1:14140@rocep62s0f0
+I1120 13:44:09.720569 3114858 rdma_endpoint.cpp:248] setupConnectionsByPassive3: Parsed peer_server_name=10.0.13.1:14140, peer_nic_name=rocep62s0f0
+I1120 13:44:09.720577 3114858 rdma_endpoint.cpp:256] setupConnectionsByPassive4: Found peer device, calling doSetupConnection with gid=00:00:00:00:00:00:00:00:00:00:ff:ff:0a:00:0d:01, lid=0
+I1120 13:44:09.721719 3114858 rdma_endpoint.cpp:260] setupConnectionsByPassive5: doSetupConnection returned 0
+I1120 13:44:09.723609 3114858 rdma_endpoint.cpp:223] setupConnectionsByPassive2: Verifying nic paths - peer_nic_path=192.168.1.246:12692@rocep26s0f0, local_nic_path=10.0.13.1:14140@rocep62s0f0
+I1120 13:44:09.723625 3114858 rdma_endpoint.cpp:248] setupConnectionsByPassive3: Parsed peer_server_name=10.0.13.1:14140, peer_nic_name=rocep62s0f0
+I1120 13:44:09.723631 3114858 rdma_endpoint.cpp:256] setupConnectionsByPassive4: Found peer device, calling doSetupConnection with gid=00:00:00:00:00:00:00:00:00:00:ff:ff:0a:00:0d:01, lid=0
+I1120 13:44:09.725013 3114858 rdma_endpoint.cpp:260] setupConnectionsByPassive5: doSetupConnection returned 0
+All2All loop
+All2All loop
+
+================================================================================
+[Monitor-0] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=     16.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=   1382.97 GB, Rate=   8.219 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  24317.42 GB, Rate=   6.835 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+All2All loop
+All2All loop
+
+================================================================================
+[Monitor-1] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=     16.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=   1383.54 GB, Rate=   9.734 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  24317.98 GB, Rate=   9.461 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+All2All loop
+All2All loop
+All2All loop
+[All2All-0] Iteration 110: 865.41MB transferred in 264.26ms
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+[All2All-0] Iteration 120: 691.40MB transferred in 316.33ms
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+
+================================================================================
+[Monitor-0] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=     16.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=   1389.10 GB, Rate=   9.682 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  24322.98 GB, Rate=  12.674 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+All2All loop
+All2All loop
+
+================================================================================
+[Monitor-1] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=     16.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=   1389.64 GB, Rate=   9.217 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  24323.50 GB, Rate=   9.039 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+daole put lmcache before check metadata handling mode
+W1120 13:44:15.612061 3114978 transfer_task.cpp:392] WRITE
+W1120 13:44:15.612138 3114978 transfer_task.cpp:589] local_ep=192.168.1.246:12692
+W1120 13:44:15.612152 3114978 transfer_task.cpp:591] h.transport_endpoint_=192.168.1.246:13832
+I1120 13:44:15.612212 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612272 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612293 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612309 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612324 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612340 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612388 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612403 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612418 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612433 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612447 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612462 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612478 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612491 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612509 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612522 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612537 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612552 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612568 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612582 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612598 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612612 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612627 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612641 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612656 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612670 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612686 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612700 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612715 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612730 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612744 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612759 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612774 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.612988 3114842 worker_pool.cpp:244] daole performPostSend, endpoint=192.168.1.246:13832@rocep62s0f0, connected=1, active=1
+I1120 13:44:15.613061 3114842 worker_pool.cpp:268] Worker[1]: Endpoint already connected: 192.168.1.246:13832@rocep62s0f0
+I1120 13:44:15.613077 3114842 worker_pool.cpp:273] Worker[1]: Submitting 32 slices to endpoint 192.168.1.246:13832@rocep62s0f0 (total submitted: 7)
+W1120 13:44:15.613445 3114978 client.cpp:714] Put time: 1395 us
+[32;20m[2025-11-20 13:44:15,614] LMCache INFO:[0m Put time for key KV_2LTD@test_model@4@0@-799fba05e6007bb0: 3372 us [3m(mooncakestore_connector.py:446:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+W1120 13:44:15.615022 3114978 transfer_task.cpp:394] READ
+W1120 13:44:15.615041 3114978 transfer_task.cpp:589] local_ep=192.168.1.246:12692
+W1120 13:44:15.615048 3114978 transfer_task.cpp:591] h.transport_endpoint_=192.168.1.246:13832
+I1120 13:44:15.615065 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615084 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615093 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615103 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615111 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615120 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615128 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615137 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615145 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615154 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615162 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615170 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615178 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615187 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615195 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615203 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615212 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615221 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615231 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615239 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615247 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615255 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615264 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615272 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615280 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615289 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615298 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615305 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615334 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615342 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615350 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615360 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615367 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:15.615481 3114842 worker_pool.cpp:244] daole performPostSend, endpoint=192.168.1.246:13832@rocep62s0f0, connected=1, active=1
+I1120 13:44:15.615532 3114842 worker_pool.cpp:268] Worker[1]: Endpoint already connected: 192.168.1.246:13832@rocep62s0f0
+I1120 13:44:15.615547 3114842 worker_pool.cpp:273] Worker[1]: Submitting 32 slices to endpoint 192.168.1.246:13832@rocep62s0f0 (total submitted: 8)
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+[All2All-0] Iteration 130: 775.95MB transferred in 356.07ms
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+daole put lmcache before check metadata handling mode
+W1120 13:44:18.754779 3114976 transfer_task.cpp:392] WRITE
+W1120 13:44:18.754854 3114976 transfer_task.cpp:589] local_ep=192.168.1.246:13832
+W1120 13:44:18.754868 3114976 transfer_task.cpp:591] h.transport_endpoint_=10.0.13.1:12674
+I1120 13:44:18.754945 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.754994 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755013 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755028 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755044 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755059 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755074 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755089 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755105 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755120 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755134 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755148 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755164 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755179 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755194 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755208 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755223 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755239 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755254 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755291 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755307 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755321 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755336 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755350 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755366 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755381 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755396 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755410 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755425 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755440 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755455 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755470 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755486 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.755621 3114871 worker_pool.cpp:244] daole performPostSend, endpoint=10.0.13.1:12674@rocep26s0f0, connected=1, active=1
+I1120 13:44:18.755676 3114871 worker_pool.cpp:268] Worker[1]: Endpoint already connected: 10.0.13.1:12674@rocep26s0f0
+I1120 13:44:18.755690 3114871 worker_pool.cpp:273] Worker[1]: Submitting 32 slices to endpoint 10.0.13.1:12674@rocep26s0f0 (total submitted: 7)
+W1120 13:44:18.755985 3114976 client.cpp:714] Put time: 1218 us
+[32;20m[2025-11-20 13:44:18,757] LMCache INFO:[0m Put time for key KV_2LTD@test_model@4@1@-58762fc43922dc20: 3562 us [3m(mooncakestore_connector.py:446:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+W1120 13:44:18.758769 3114976 transfer_task.cpp:394] READ
+W1120 13:44:18.758813 3114976 transfer_task.cpp:589] local_ep=192.168.1.246:13832
+W1120 13:44:18.758828 3114976 transfer_task.cpp:591] h.transport_endpoint_=10.0.13.1:12674
+I1120 13:44:18.758860 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.758893 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.758911 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.758927 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.758944 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.758958 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.758973 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.758989 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.759004 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.759019 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.759053 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.759069 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.759084 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.759099 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.759114 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.759130 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.759145 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.759159 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.759174 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.759191 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.759205 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.759220 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.759234 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.759250 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.759265 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.759280 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.759295 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.759310 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.759325 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.759341 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.759354 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.759370 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.759385 3114976 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep26s0f0 (id=0) from 2 candidates
+I1120 13:44:18.759442 3114871 worker_pool.cpp:244] daole performPostSend, endpoint=10.0.13.1:12674@rocep26s0f0, connected=1, active=1
+I1120 13:44:18.759480 3114871 worker_pool.cpp:268] Worker[1]: Endpoint already connected: 10.0.13.1:12674@rocep26s0f0
+I1120 13:44:18.759493 3114871 worker_pool.cpp:273] Worker[1]: Submitting 32 slices to endpoint 10.0.13.1:12674@rocep26s0f0 (total submitted: 8)
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+
+================================================================================
+[Monitor-0] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=     20.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=   1394.56 GB, Rate=   9.414 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  24329.31 GB, Rate=  13.279 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+All2All loop
+All2All loop
+
+================================================================================
+[Monitor-1] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=     20.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=   1395.09 GB, Rate=   8.934 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  24329.84 GB, Rate=   9.011 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+All2All loop
+[All2All-0] Iteration 140: 739.82MB transferred in 368.67ms
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+[All2All-0] Iteration 150: 706.59MB transferred in 372.37ms
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+
+================================================================================
+[Monitor-0] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=     20.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=   1399.95 GB, Rate=  12.569 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  24334.28 GB, Rate=   8.810 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+All2All loop
+All2All loop
+
+================================================================================
+[Monitor-1] Traffic Statistics Report
+================================================================================
+Device 0 (rocep62s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+Device 1 (rocep26s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=     20.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=   1400.61 GB, Rate=  11.147 Gbit/s
+
+Device 2 (rocep62s0f0):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=  24334.79 GB, Rate=   8.698 Gbit/s
+
+Device 3 (rocep26s0f1):
+  NCCL     : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Mooncake : Total=      0.00 MB, Rate=   0.000 Gbit/s
+  Hardware : Total=      0.00 GB, Rate=   0.000 Gbit/s
+
+================================================================================
+
+All2All loop
+All2All loop
+daole put lmcache before check metadata handling mode
+W1120 13:44:25.705821 3114978 transfer_task.cpp:392] WRITE
+W1120 13:44:25.705897 3114978 transfer_task.cpp:589] local_ep=192.168.1.246:12692
+W1120 13:44:25.705912 3114978 transfer_task.cpp:591] h.transport_endpoint_=192.168.1.246:13832
+I1120 13:44:25.705972 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706013 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706032 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706049 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706064 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706079 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706095 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706110 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706125 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706139 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706154 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706169 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706185 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706200 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706214 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706229 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706244 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706259 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706274 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706290 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706305 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706319 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706334 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706349 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706364 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706379 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706394 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706408 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706423 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706465 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706481 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706496 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706511 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.706674 3114842 worker_pool.cpp:244] daole performPostSend, endpoint=192.168.1.246:13832@rocep62s0f0, connected=1, active=1
+I1120 13:44:25.706737 3114842 worker_pool.cpp:268] Worker[1]: Endpoint already connected: 192.168.1.246:13832@rocep62s0f0
+I1120 13:44:25.706753 3114842 worker_pool.cpp:273] Worker[1]: Submitting 32 slices to endpoint 192.168.1.246:13832@rocep62s0f0 (total submitted: 9)
+W1120 13:44:25.707213 3114978 client.cpp:714] Put time: 1402 us
+[32;20m[2025-11-20 13:44:25,707] LMCache INFO:[0m Put time for key KV_2LTD@test_model@4@0@7d63f0396f29ee95: 3259 us [3m(mooncakestore_connector.py:446:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+W1120 13:44:25.708896 3114978 transfer_task.cpp:394] READ
+W1120 13:44:25.708926 3114978 transfer_task.cpp:589] local_ep=192.168.1.246:12692
+W1120 13:44:25.708938 3114978 transfer_task.cpp:591] h.transport_endpoint_=192.168.1.246:13832
+I1120 13:44:25.708966 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.708995 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709012 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709028 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709043 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709056 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709071 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709087 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709101 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709116 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709131 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709146 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709160 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709174 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709189 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709204 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709220 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709235 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709251 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709265 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709297 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709312 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709327 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709342 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709357 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709372 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709386 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709401 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709416 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709430 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709445 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709460 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709475 3114978 rdma_transport.cpp:635] [Monitor] Selected least loaded device: rocep62s0f0 (id=1) from 2 candidates
+I1120 13:44:25.709601 3114842 worker_pool.cpp:244] daole performPostSend, endpoint=192.168.1.246:13832@rocep62s0f0, connected=1, active=1
+I1120 13:44:25.709659 3114842 worker_pool.cpp:268] Worker[1]: Endpoint already connected: 192.168.1.246:13832@rocep62s0f0
+I1120 13:44:25.709674 3114842 worker_pool.cpp:273] Worker[1]: Submitting 32 slices to endpoint 192.168.1.246:13832@rocep62s0f0 (total submitted: 10)
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+[All2All-0] Iteration 160: 739.71MB transferred in 411.28ms
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+daole put lmcache before check metadata handling mode
+W1120 13:44:28.839339 3114976 transfer_task.cpp:392] WRITE
+W1120 13:44:28.839407 3114976 transfer_task.cpp:589] local_ep=192.168.1.246:13832
+W1120 13:44:28.839423 3114976 transfer_task.cpp:591] h.transport_endpoint_=192.168.1.246:13832
+W1120 13:44:28.840189 3114976 client.cpp:714] Put time: 860 us
+[32;20m[2025-11-20 13:44:28,840] LMCache INFO:[0m Put time for key KV_2LTD@test_model@4@1@5c448b7ad72fa53e: 2547 us [3m(mooncakestore_connector.py:446:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+W1120 13:44:28.841795 3114976 transfer_task.cpp:394] READ
+W1120 13:44:28.841825 3114976 transfer_task.cpp:589] local_ep=192.168.1.246:13832
+W1120 13:44:28.841838 3114976 transfer_task.cpp:591] h.transport_endpoint_=192.168.1.246:13832
+All2All loop
+All2All loop
+All2All loop
+All2All loop
+[Main-0] Stopping workers...
+[Monitor-0] Reporter stopped
+[Main-1] Stopping workers...
+[Monitor-1] Reporter stopped
+[KV-0] Worker stopped after 6 iterations
+[32;20m[2025-11-20 13:44:36,083] LMCache INFO:[0m Unregistered buffer: 0x7f2c8c000000 [3m(mooncakestore_connector.py:229:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-20 13:44:37,579] LMCache INFO:[0m Closed the mooncake store connection [3m(mooncakestore_connector.py:525:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[KV-0] Cleanup completed
+[KV-1] Worker stopped after 6 iterations
+[32;20m[2025-11-20 13:44:38,943] LMCache INFO:[0m Unregistered buffer: 0x7f45a2000000 [3m(mooncakestore_connector.py:229:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[32;20m[2025-11-20 13:44:39,715] LMCache INFO:[0m Closed the mooncake store connection [3m(mooncakestore_connector.py:525:lmcache.v1.storage_backend.connector.mooncakestore_connector)[0m
+[KV-1] Cleanup completed
+[Main-0] Warning: All2All thread did not stop gracefully
+[Main-1] Warning: All2All thread did not stop gracefully
+W1120 13:47:28.561000 3114468 site-packages/torch/distributed/elastic/agent/server/api.py:719] Received 2 death signal, shutting down workers
+W1120 13:47:28.564000 3114468 site-packages/torch/distributed/elastic/multiprocessing/api.py:900] Sending process 3114577 closing signal SIGINT
+W1120 13:47:28.565000 3114468 site-packages/torch/distributed/elastic/multiprocessing/api.py:900] Sending process 3114578 closing signal SIGINT
+W1120 13:47:30.830000 3114468 site-packages/torch/distributed/elastic/multiprocessing/api.py:900] Sending process 3114577 closing signal SIGTERM
+W1120 13:47:30.832000 3114468 site-packages/torch/distributed/elastic/multiprocessing/api.py:900] Sending process 3114578 closing signal SIGTERM
+Traceback (most recent call last):
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 711, in run
+    result = self._invoke_run(role)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 870, in _invoke_run
+    time.sleep(monitor_interval)
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 84, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 3114468 got signal: 2
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 720, in run
+    self._shutdown(e.sigval)
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/local_elastic_agent.py", line 372, in _shutdown
+    self._pcontext.close(death_sig)
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 577, in close
+    self._close(death_sig=death_sig, timeout=timeout)
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 912, in _close
+    handler.proc.wait(time_to_wait)
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/subprocess.py", line 2040, in _wait
+    time.sleep(delay)
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 84, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 3114468 got signal: 2
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/bin/torchrun", line 7, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/run.py", line 892, in main
+    run(args)
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/run.py", line 883, in run
+    elastic_launch(
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 139, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 261, in launch_agent
+    result = agent.run()
+             ^^^^^^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/metrics/api.py", line 138, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 725, in run
+    self._shutdown()
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/local_elastic_agent.py", line 372, in _shutdown
+    self._pcontext.close(death_sig)
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 577, in close
+    self._close(death_sig=death_sig, timeout=timeout)
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 912, in _close
+    handler.proc.wait(time_to_wait)
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/subprocess.py", line 2040, in _wait
+    time.sleep(delay)
+  File "/home/jiahuawang/miniconda3/envs/lmcache_env/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 84, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 3114468 got signal: 2
